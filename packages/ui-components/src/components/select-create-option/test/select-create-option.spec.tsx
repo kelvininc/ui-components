@@ -7,6 +7,7 @@ import { KvTextField } from '../../text-field/text-field';
 import { KvSelectCreateOption } from '../select-create-option';
 import { KvActionButtonIcon } from '../../action-button-icon/action-button-icon';
 import { KvActionButton } from '../../action-button/action-button';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('Select Create Option (unit tests)', () => {
 	let page: SpecPage;
@@ -588,6 +589,43 @@ describe('Select Create Option (unit tests)', () => {
 
 			expect(button?.getAttribute('role')).toBe('button');
 			expect(button?.getAttribute('aria-label')).toBe(name);
+		});
+	});
+});
+
+describe('Select Create Option (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({ components: [KvSelectCreateOption, KvTextField], html: `<kv-select-create-option></kv-select-create-option>` });
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({ components: [KvSelectCreateOption, KvTextField], html: `<kv-select-create-option data-test-id="create"></kv-select-create-option>` });
+		});
+
+		it('should forward its test id to the text field and derive the cancel and confirm ids', () => {
+			expect(getTestIds(page.root)).toEqual(['create-input', 'create-cancel', 'create-confirm']);
+			expect(queryTestId(page.root, 'create-input').tagName).toBe('INPUT');
+			expect(queryTestId(page.root, 'create-confirm').getAttribute('part')).toBe('create-button');
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-input', 'other-cancel', 'other-confirm']);
+			});
 		});
 	});
 });

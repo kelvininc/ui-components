@@ -1,5 +1,6 @@
 import { EventEmitter } from '@stencil/core';
 import { IIllustrationMessage, ISelectCreateOption, ISelectEvents, ISelectOption } from '../../types';
+import { ITestId } from '../../utils/types';
 
 export interface ISelectOptionWithChildren extends ISelectOption {
 	options?: ISelectOptionsWithChildren;
@@ -37,7 +38,7 @@ export interface ISelectNavigationConfig {
 }
 
 /** The configuration of `kv-select-multi-options`, shared with the dropdowns that render it. */
-export interface ISelectMultiOptionsConfig extends ISelectNavigationConfig {
+export interface ISelectMultiOptionsConfig extends ISelectNavigationConfig, ITestId {
 	/** (optional) The object with the dropdown options */
 	options?: ISelectMultiOptions;
 	/** (optional) Externally filtered dropdown options. When defined, these override the default local search results. */

@@ -9,6 +9,7 @@ import { getValueAsString } from './text-field.utils';
 import { getUTF8StringLength, isValidLabel } from '../../utils/string.helper';
 import { HostAttributes, Method } from '@stencil/core/internal';
 import { setAccessibleDescriptionElements } from '../../utils/accessible-description.helper';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part input-container - container that includes the input, right and left slot
@@ -91,6 +92,8 @@ export class KvTextField implements ITextField, ITextFieldEvents {
 	@Prop({ reflect: true }) customStyle?: HostAttributes['style'];
 	/** @inheritdoc */
 	@Prop({ reflect: true }) hideBadge?: boolean = false;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/**
 	 * Focuses the input.
@@ -358,6 +361,10 @@ export class KvTextField implements ITextField, ITextFieldEvents {
 
 	private hasVisiblePrefix = (value: string): boolean => !isEmpty(this.valuePrefix) && (!isEmpty(value) || this.prefixWhenEmpty);
 
+	/**
+	 * Renders the label, the input with its left and right slots, icons and value prefix (or a loading placeholder),
+	 * the help text and the examples datalist, all within the field's tooltip.
+	 */
 	render() {
 		const id = this.el.getAttribute('id');
 		const value = this.getValue();
@@ -367,7 +374,7 @@ export class KvTextField implements ITextField, ITextFieldEvents {
 			<Host onClick={this.onHostClick} style={{ ...this.customStyle }}>
 				<kv-tooltip {...this.getTooltipConfig()}>
 					<div class="text-field-container">
-						{this.label && <kv-form-label label={this.label} required={this.inputRequired}></kv-form-label>}
+						{this.label && <kv-form-label label={this.label} required={this.inputRequired} {...getTestIdAttributes(this.testId, 'label')}></kv-form-label>}
 						{!this.loading ? (
 							<div
 								part="input-container"
@@ -445,6 +452,7 @@ export class KvTextField implements ITextField, ITextFieldEvents {
 											class={{ 'resize-input': true, 'forced-focus': this.focused }}
 											readonly={this.inputReadonly}
 											part="input-text"
+											{...getTestIdAttributes(this.testId, 'input')}
 										/>
 									</slot>
 								</div>
@@ -463,6 +471,7 @@ export class KvTextField implements ITextField, ITextFieldEvents {
 										<kv-icon
 											name={this.actionIcon}
 											onClick={this.onRightActionClick}
+											{...getTestIdAttributes(this.testId, 'action')}
 											class={{
 												disabled: this.inputDisabled,
 												focus: this.focused,
@@ -475,7 +484,9 @@ export class KvTextField implements ITextField, ITextFieldEvents {
 						) : (
 							<div class={{ 'input-container-loading': true, [`input-container-loading--size-${this.size}`]: true }} />
 						)}
-						{!isEmpty(this._helpTexts) && <kv-form-help-text helpText={this._helpTexts} state={this.state}></kv-form-help-text>}
+						{!isEmpty(this._helpTexts) && (
+							<kv-form-help-text helpText={this._helpTexts} state={this.state} {...getTestIdAttributes(this.testId, 'help-text')}></kv-form-help-text>
+						)}
 					</div>
 					{!isEmpty(this.examples) ? (
 						<datalist id={`examples_${id}`}>

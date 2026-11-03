@@ -1,8 +1,8 @@
 import { newSpecPage } from '@stencil/core/testing';
 import type { SpecPage } from '@stencil/core/testing';
-
 import { KvDropdownBase } from '../dropdown-base';
 import { KvPortal } from '../../portal/portal';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 const OUTER_DROPDOWN = `
 	<kv-dropdown-base id="outer">
@@ -261,6 +261,53 @@ describe('KvDropdownBase (unit tests)', () => {
 			await pressEscape();
 
 			expect(events).toEqual([['openStateChange', false]]);
+		});
+	});
+});
+
+/** Markup of an open dropdown base with an action and a list, with extra host attributes such as a test id. */
+const HTML = (attributes = '') => `
+	<kv-dropdown-base ${attributes} is-open>
+		<button slot="action">Open</button>
+		<div slot="list">List content</div>
+	</kv-dropdown-base>
+`;
+
+describe('Dropdown Base (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({ components: [KvDropdownBase, KvPortal], html: HTML() });
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.body)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({ components: [KvDropdownBase, KvPortal], html: HTML('data-test-id="dropdown"') });
+		});
+
+		it('should derive the list id on the content moved into the portal', () => {
+			const list = queryTestId(page.body, 'dropdown-list');
+
+			expect(list.classList.contains('dropdown-base-list')).toBe(true);
+			expect(list.closest('#kv-portal')).not.toBeNull();
+			expect(page.root.contains(list)).toBe(false);
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the list id in the portal', () => {
+				expect(getTestIds(page.body).sort()).toEqual(['other', 'other-list']);
+			});
 		});
 	});
 });

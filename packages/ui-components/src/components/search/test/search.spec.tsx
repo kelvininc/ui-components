@@ -3,6 +3,8 @@ import { h } from '@stencil/core';
 import { EComponentSize } from '../../../types';
 import { EIconName } from '../../icon/icon.types';
 import { KvSearch } from '../search';
+import { getTestIds } from '../../../utils/testing/test-ids';
+import { KvTextField } from '../../text-field/text-field';
 
 describe('Search (unit tests)', () => {
 	let page: SpecPage;
@@ -112,6 +114,48 @@ describe('Search (unit tests)', () => {
 
 		it('should emit the reset click', () => {
 			expect(clickResetButton).toHaveBeenCalled();
+		});
+	});
+});
+
+describe('Search (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvSearch, KvTextField],
+				html: `<kv-search value="pump"></kv-search>`
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvSearch, KvTextField],
+				html: `<kv-search data-test-id="search" value="pump"></kv-search>`
+			});
+		});
+
+		it('should forward its test id to the text field, so the input and clear icon derive from it', () => {
+			expect(getTestIds(page.root)).toEqual(['search-input', 'search-action']);
+			expect(page.root.shadowRoot.querySelector('kv-text-field').hasAttribute('data-test-id')).toBe(false);
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-input', 'other-action']);
+			});
 		});
 	});
 });

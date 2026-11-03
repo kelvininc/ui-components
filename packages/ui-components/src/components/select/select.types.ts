@@ -1,6 +1,8 @@
 import { EventEmitter } from '@stencil/core';
+import { ITestId } from '../../utils/types';
 
-export interface ISelect {
+/** Properties of `kv-select`. */
+export interface ISelect extends ITestId {
 	/** (optional) If `true` the list has a search text field */
 	searchable?: boolean;
 	/** (optional) The search value on the list. The search text field is controlled: when `searchable`, update it from `searchChange` */

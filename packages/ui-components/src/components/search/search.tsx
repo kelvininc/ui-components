@@ -6,6 +6,7 @@ import { EInputFieldType, EValidationState } from '../text-field/text-field.type
 import { getValueAsString } from '../text-field/text-field.utils';
 import { ISearch, ISearchEvents } from './search.types';
 
+/** A search text field with a search icon and a reset action that clears the value. */
 @Component({
 	tag: 'kv-search',
 	styleUrl: 'search.scss',
@@ -54,6 +55,8 @@ export class KvSearch implements ISearch, ISearchEvents {
 	@Prop({ reflect: true }) tooltipConfig?: Partial<ITooltip>;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) value!: string | number | null | undefined;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() textChange: EventEmitter<string>;
@@ -87,6 +90,7 @@ export class KvSearch implements ISearch, ISearchEvents {
 		this.textChange.emit('');
 	};
 
+	/** Renders a `kv-text-field` with the search icon and, while it has a value and is enabled, the reset icon. */
 	render() {
 		const shouldShowResetIcon = !isEmpty(getValueAsString(this.value)) && !this.inputDisabled;
 		return (
@@ -119,6 +123,7 @@ export class KvSearch implements ISearch, ISearchEvents {
 					tooltipConfig={this.tooltipConfig}
 					value={this.value}
 					fitContent={false}
+					testId={this.testId}
 				/>
 			</Host>
 		);

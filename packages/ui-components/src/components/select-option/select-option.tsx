@@ -5,6 +5,7 @@ import { LEVEL_OFFSET_PX } from './select-option.config';
 import { EIconName } from '../icon/icon.types';
 import { CustomCssClass, EActionButtonType, EComponentSize } from '../../types';
 import { getClassMap } from '../../utils/css-class.helper';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part select-option-content - The option's content container
@@ -63,6 +64,8 @@ export class KvSelectOption implements ISelectOption, ISelectOptionEvents {
 	@Prop({ reflect: true }) action?: ISelectOptionAction;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) customAttributes?: Record<string, string> = {};
+	/** (optional) Test id of the option, set with the `data-test-id` attribute. Its checkbox and action button get derived test ids. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() itemSelected: EventEmitter<string>;
@@ -87,6 +90,7 @@ export class KvSelectOption implements ISelectOption, ISelectOptionEvents {
 		if (detail.type === 'keydown' && !this.disabled) this.optionContainer?.click();
 	};
 
+	/** Renders the option row: its checkbox when selectable and togglable, icon, label, right icon, description and action. */
 	render() {
 		return (
 			<Host class={getClassMap(this.customClass)} style={{ ...this.customStyle }}>
@@ -116,6 +120,7 @@ export class KvSelectOption implements ISelectOption, ISelectOptionEvents {
 								accessibleLabel={this.label}
 								onClickCheckbox={this.onCheckboxClick}
 								part="checkbox"
+								{...getTestIdAttributes(this.testId, 'checkbox')}
 							/>
 						)}
 						{this.icon && (
@@ -157,6 +162,7 @@ export class KvSelectOption implements ISelectOption, ISelectOptionEvents {
 												onClickButton={this.action.onClick}
 												active={this.action.active}
 												onClick={event => event.stopPropagation()}
+												{...getTestIdAttributes(this.testId, 'action')}
 											/>
 										</div>
 									)}
