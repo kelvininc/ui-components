@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Shows the progress through a list of steps: a label, a step counter and a progress bar with a clickable indicator per step.
+
 ## Usage
 
 ### React
@@ -60,13 +64,14 @@ export const StepBarExample: React.FC = () => {
 
 ## Properties
 
-| Property                          | Attribute             | Description                                                                                  | Type             | Default         |
-| --------------------------------- | --------------------- | -------------------------------------------------------------------------------------------- | ---------------- | --------------- |
-| `currentStep` _(required)_        | `current-step`        | (required) Defines the current step index                                                    | `number`         | `undefined`     |
-| `hasError`                        | `has-error`           | (optional) Defines if the progress bar should be in an error state                           | `boolean`        | `false`         |
-| `label`                           | `label`               | (optional) Defines the label to display next to the step counter (defaults to: "Progress: ") | `string`         | `DEFAULT_LABEL` |
-| `progressPercentage` _(required)_ | `progress-percentage` | (required) Defines the percentage of steps completed                                         | `number`         | `undefined`     |
-| `steps` _(required)_              | `steps`               | (required) Defines the steps array to render                                                 | `IStepBarStep[]` | `undefined`     |
+| Property                          | Attribute             | Description                                                                                                                                    | Type             | Default         |
+| --------------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- | --------------- |
+| `currentStep` _(required)_        | `current-step`        | (required) Defines the current step index                                                                                                      | `number`         | `undefined`     |
+| `hasError`                        | `has-error`           | (optional) Defines if the progress bar should be in an error state                                                                             | `boolean`        | `false`         |
+| `label`                           | `label`               | (optional) Defines the label to display next to the step counter (defaults to: "Progress: ")                                                   | `string`         | `DEFAULT_LABEL` |
+| `progressPercentage` _(required)_ | `progress-percentage` | (required) Defines the percentage of steps completed                                                                                           | `number`         | `undefined`     |
+| `steps` _(required)_              | `steps`               | (required) Defines the steps array to render                                                                                                   | `IStepBarStep[]` | `undefined`     |
+| `testId`                          | `data-test-id`        | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. | `string`         | `undefined`     |
 
 
 ## Events
