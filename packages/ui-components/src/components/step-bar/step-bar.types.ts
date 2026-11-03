@@ -1,12 +1,14 @@
 import { EventEmitter } from '@stencil/core';
 import { IStepIndicator } from '../step-indicator/step-indicator.types';
+import { ITestId } from '../../utils/types';
 
 export interface IStepBarStep extends IStepIndicator {
 	/** (required) A unique identifier for the step */
 	stepKey: number | string;
 }
 
-export interface IStepBar {
+/** Properties of `kv-step-bar`. */
+export interface IStepBar extends ITestId {
 	/** (optional) Defines the label to display next to the step counter (defaults to: "Progress: ") */
 	label?: string;
 	/** (required) Defines the steps array to render */

@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+The header of a wizard step: the step label, its description, an optional tip and additional actions.
+
 ## Usage
 
 ### React
@@ -29,11 +33,12 @@ export const WizardHeaderExamples = () => (
 
 ## Properties
 
-| Property                   | Attribute     | Description                                                           | Type     | Default     |
-| -------------------------- | ------------- | --------------------------------------------------------------------- | -------- | ----------- |
-| `description` _(required)_ | `description` | (required) A description of the state (e.g the description of a step) | `string` | `undefined` |
-| `label` _(required)_       | `label`       | (required) A title to describe a state (e.g step)                     | `string` | `undefined` |
-| `tip`                      | `tip`         | (optional) An extra information for the step                          | `string` | `undefined` |
+| Property                   | Attribute      | Description                                                                                                                                    | Type     | Default     |
+| -------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| `description` _(required)_ | `description`  | (required) A description of the state (e.g the description of a step)                                                                          | `string` | `undefined` |
+| `label` _(required)_       | `label`        | (required) A title to describe a state (e.g step)                                                                                              | `string` | `undefined` |
+| `testId`                   | `data-test-id` | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. | `string` | `undefined` |
+| `tip`                      | `tip`          | (optional) An extra information for the step                                                                                                   | `string` | `undefined` |
 
 
 ## CSS Custom Properties
