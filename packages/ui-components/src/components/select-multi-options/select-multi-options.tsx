@@ -53,6 +53,7 @@ import type { ISelectCreateOption } from '../select-create-option/select-create-
 import { EValidationState } from '../text-field/text-field.types';
 import type { ITextField } from '../text-field/text-field.types';
 import { EComponentSize } from '../../utils/types';
+import { getItemTestIdAttributes, getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part select - The select container.
@@ -196,6 +197,8 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 	@Prop() keyboardTarget?: HTMLElement;
 	/** @inheritdoc */
 	@Prop() preserveFocus = false;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 	/** @inheritdoc */
 	@Event() highlightedOptionChange: EventEmitter<string | null>;
 	@State() debouncedSearchValue?: string;
@@ -854,11 +857,21 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 						disabled={this.createOptionConfig?.disabled ?? false}
 						size={this.createOptionConfig?.size ?? EComponentSize.Small}
 						inputConfig={{ placeholder: this.createInputPlaceholder, ...this.createOptionConfig?.inputConfig, ...this.getCreateErrorInputConfig() }}
+						{...getTestIdAttributes(this.testId, 'create-form')}
 					/>
 				</div>
 			</slot>
 		</div>
 	);
+
+	private getOptionTestIdAttributes = ({ value, customAttributes }: ISelectOptionWithChildren) => {
+		// The add option row is part of the list; it gets a role-based id rather than one from its generated value
+		if (isAddOption(value)) {
+			return getTestIdAttributes(this.testId, 'create-option');
+		}
+
+		return getItemTestIdAttributes(this.testId, 'option', value, customAttributes);
+	};
 
 	private renderOptions = (): HTMLKvVirtualizedListElement => {
 		const items = this.selectOptions.currentFlatten;
@@ -874,6 +887,7 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 					<kv-select-option
 						key={items[index].value}
 						{...items[index]}
+						{...this.getOptionTestIdAttributes(items[index])}
 						onClick={event => this.onOptionClick(event, items[index].value)}
 						onPointerDown={this.onOptionPointerDown}
 						onMouseDown={this.onOptionPointerDown}
@@ -917,6 +931,10 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		return searchAvailable ? selectHelper.searchDropdownOptions(searchTerm, this.options) : this.options;
 	}
 
+	/**
+	 * Renders a `kv-select` with the header actions and labels, the empty state for no data or no results, the
+	 * option rows, the create form while creating and the shortcuts footer.
+	 */
 	render() {
 		const selectedOptions = this.selectedOptions ?? {};
 
@@ -981,6 +999,7 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 				onClearSelection={this.onClearSelection}
 				part="select"
 				exportparts="select-option-icon"
+				testId={this.testId}
 			>
 				<slot name="select-header-actions" slot="select-header-actions" />
 				{hasEmptyStateMessage && (

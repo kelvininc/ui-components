@@ -20,6 +20,10 @@ import { KvSelectCreateOption } from '../../select-create-option/select-create-o
 import { EIllustrationName } from '../../illustration/illustration.types';
 import { EValidationState } from '../../text-field/text-field.types';
 import { EComponentSize } from '../../../utils/types';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
+import { KvVirtualizedList } from '../../virtualized-list/virtualized-list';
+import { KvSelectOption } from '../../select-option/select-option';
+import { stubResizeObserver } from '../../../utils/testing/resize-observer';
 
 const OPTIONS: ISelectMultiOptions = {
 	pump: { label: 'Main Pump', value: 'asset-pump' },
@@ -1690,6 +1694,50 @@ describe('KvSelectMultiOptions select all and clear (unit tests)', () => {
 			await triggerAction('clearSelection');
 
 			expect(emittedSelections).toEqual([{}]);
+		});
+	});
+});
+
+describe('KvSelectMultiOptions (test ids)', () => {
+	let page: SpecPage;
+
+	beforeAll(stubResizeObserver);
+
+	describe('when there are no options and items can be added', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvSelectMultiOptions, KvVirtualizedList, KvSelectOption],
+				template: () => <kv-select-multi-options data-test-id="select" options={{}} canAddItems />
+			});
+		});
+
+		it('should derive the create option id instead of an option id', () => {
+			expect(queryTestId(page.root, 'select-create-option').tagName).toBe('KV-SELECT-OPTION');
+			expect(getTestIds(page.root).filter(testId => testId.startsWith('select-option-'))).toEqual([]);
+		});
+
+		describe('and the user starts creating an option', () => {
+			beforeEach(async () => {
+				page.rootInstance.isCreating = true;
+				await page.waitForChanges();
+			});
+
+			it('should derive the create form id', () => {
+				expect(queryTestId(page.root, 'select-create-form').tagName).toBe('KV-SELECT-CREATE-OPTION');
+			});
+		});
+	});
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvSelectMultiOptions],
+				template: () => <kv-select-multi-options options={{}} canAddItems />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
 		});
 	});
 });

@@ -28,22 +28,23 @@ export const KvSelectExample: React.FC = () => {
 
 ## Properties
 
-| Property                | Attribute                 | Description                                                                                                                    | Type      | Default                 |
-| ----------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------- | ----------------------- |
-| `clearSelectionLabel`   | `clear-selection-label`   | (optional) The clear search action text                                                                                        | `string`  | `CLEAR_SELECTION_LABEL` |
-| `hasLabelContent`       | `has-label-content`       | (optional) If `true` the header label section is forced to be visible                                                          | `boolean` | `false`                 |
-| `maxHeight`             | `max-height`              | (optional) The dropdown's max-height                                                                                           | `string`  | `undefined`             |
-| `maxWidth`              | `max-width`               | (optional) The dropdown's max-width                                                                                            | `string`  | `undefined`             |
-| `minHeight`             | `min-height`              | (optional) The dropdown's min-height                                                                                           | `string`  | `undefined`             |
-| `minWidth`              | `min-width`               | (optional) The dropdown's min-width                                                                                            | `string`  | `undefined`             |
-| `searchPlaceholder`     | `search-placeholder`      | (optional) The list search text field placeholder                                                                              | `string`  | `undefined`             |
-| `searchValue`           | `search-value`            | (optional) The search value on the list. The search text field is controlled: when `searchable`, update it from `searchChange` | `string`  | `undefined`             |
-| `searchable`            | `searchable`              | (optional) If `true` the list has a search text field                                                                          | `boolean` | `false`                 |
-| `selectAllLabel`        | `select-all-label`        | (optional) The selection all action text                                                                                       | `string`  | `SELECT_ALL_LABEL`      |
-| `selectionAll`          | `selection-all`           | (optional) If `true` the list has an action to select all items                                                                | `boolean` | `false`                 |
-| `selectionAllEnabled`   | `selection-all-enabled`   | (optional) If `true` the selection action is enabled                                                                           | `boolean` | `undefined`             |
-| `selectionClearEnabled` | `selection-clear-enabled` | (optional) If `true` the list can be cleared                                                                                   | `boolean` | `undefined`             |
-| `selectionClearable`    | `selection-clearable`     | (optional) If `true` the list has an action to unselect all items                                                              | `boolean` | `false`                 |
+| Property                | Attribute                 | Description                                                                                                                                    | Type      | Default                 |
+| ----------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------- |
+| `clearSelectionLabel`   | `clear-selection-label`   | (optional) The clear search action text                                                                                                        | `string`  | `CLEAR_SELECTION_LABEL` |
+| `hasLabelContent`       | `has-label-content`       | (optional) If `true` the header label section is forced to be visible                                                                          | `boolean` | `false`                 |
+| `maxHeight`             | `max-height`              | (optional) The dropdown's max-height                                                                                                           | `string`  | `undefined`             |
+| `maxWidth`              | `max-width`               | (optional) The dropdown's max-width                                                                                                            | `string`  | `undefined`             |
+| `minHeight`             | `min-height`              | (optional) The dropdown's min-height                                                                                                           | `string`  | `undefined`             |
+| `minWidth`              | `min-width`               | (optional) The dropdown's min-width                                                                                                            | `string`  | `undefined`             |
+| `searchPlaceholder`     | `search-placeholder`      | (optional) The list search text field placeholder                                                                                              | `string`  | `undefined`             |
+| `searchValue`           | `search-value`            | (optional) The search value on the list. The search text field is controlled: when `searchable`, update it from `searchChange`                 | `string`  | `undefined`             |
+| `searchable`            | `searchable`              | (optional) If `true` the list has a search text field                                                                                          | `boolean` | `false`                 |
+| `selectAllLabel`        | `select-all-label`        | (optional) The selection all action text                                                                                                       | `string`  | `SELECT_ALL_LABEL`      |
+| `selectionAll`          | `selection-all`           | (optional) If `true` the list has an action to select all items                                                                                | `boolean` | `false`                 |
+| `selectionAllEnabled`   | `selection-all-enabled`   | (optional) If `true` the selection action is enabled                                                                                           | `boolean` | `undefined`             |
+| `selectionClearEnabled` | `selection-clear-enabled` | (optional) If `true` the list can be cleared                                                                                                   | `boolean` | `undefined`             |
+| `selectionClearable`    | `selection-clearable`     | (optional) If `true` the list has an action to unselect all items                                                                              | `boolean` | `false`                 |
+| `testId`                | `data-test-id`            | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. | `string`  | `undefined`             |
 
 
 ## Events

@@ -7,13 +7,16 @@ import { EComponentSize, ITextField } from '../../types';
 import { ISelectCreateOption, ISelectCreateOptionEvents } from './select-create-option.types';
 import { isImeComposition } from '../../utils/keyboard-event.helper';
 import { isEmpty, isNil } from 'lodash-es';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
+ * An inline form to create a new option: a text field with cancel and create actions, submitted with Enter and
+ * cancelled with Escape.
+ *
  * @part create-button - The create action button element.
  * @part cancel-button - The cancel action button element.
  * @part text-field - The text field element.
  */
-
 @Component({
 	tag: 'kv-select-create-option',
 	styleUrl: 'select-create-option.scss',
@@ -30,6 +33,8 @@ export class KvSelectCreateOption implements ISelectCreateOption, ISelectCreateO
 	@Prop({ reflect: true }) size?: EComponentSize = EComponentSize.Small;
 	/** @inheritdoc */
 	@Prop({ reflect: false }) inputConfig?: Partial<ITextField> = {};
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() clickCreate: EventEmitter<MouseEvent | KeyboardEvent>;
@@ -124,6 +129,7 @@ export class KvSelectCreateOption implements ISelectCreateOption, ISelectCreateO
 		this.input?.focusInput();
 	}
 
+	/** Renders the text field and the cancel and create action buttons. */
 	render() {
 		return (
 			<div class="select-create-option" onKeyDown={this.onKeyDown}>
@@ -133,6 +139,7 @@ export class KvSelectCreateOption implements ISelectCreateOption, ISelectCreateO
 						inputDisabled={this.disabled}
 						size={this.size}
 						value={this.value}
+						testId={this.testId}
 						{...this.inputConfig}
 						// Read-only rather than disabled while submitting, so the field keeps its focus; set
 						// after the config so that no config can unlock it
@@ -150,6 +157,7 @@ export class KvSelectCreateOption implements ISelectCreateOption, ISelectCreateO
 						disabled={this.loading}
 						onClickButton={({ detail: event }) => this.onCancel(event)}
 						part="cancel-button"
+						{...getTestIdAttributes(this.testId, 'cancel')}
 					/>
 					<kv-action-button-icon
 						type={EActionButtonType.Secondary}
@@ -160,6 +168,7 @@ export class KvSelectCreateOption implements ISelectCreateOption, ISelectCreateO
 						loading={this.loading}
 						onClickButton={({ detail: event }) => this.onCreate(event)}
 						part="create-button"
+						{...getTestIdAttributes(this.testId, 'confirm')}
 					/>
 				</div>
 			</div>
