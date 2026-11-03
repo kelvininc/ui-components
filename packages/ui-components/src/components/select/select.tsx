@@ -4,6 +4,7 @@ import { CLEAR_SELECTION_LABEL, SELECT_ALL_LABEL } from './select.config';
 import { ISelect, ISelectEvents } from './select.types';
 import { hasAnyVisibleElement, hasSlottedContent } from './select.helper';
 import { EActionButtonType, EComponentSize } from '../../types';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part select - The select container.
@@ -44,6 +45,8 @@ export class KvSelect implements ISelect, ISelectEvents {
 	@Prop({ reflect: true }) maxWidth?: string;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) hasLabelContent?: boolean = false;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() searchChange: EventEmitter<string>;
@@ -103,6 +106,7 @@ export class KvSelect implements ISelect, ISelectEvents {
 		return hasAnyVisibleElement(this.el, '[slot="select-header-label"]');
 	}
 
+	/** Renders the header with the search and the select all and clear actions, the slotted options and the footer. */
 	render() {
 		const hasLabels = this.selectionAll || this.selectionClearable || this.hasActionsSlot || this.hasLabelSlot || this.hasLabelContent;
 		const hasHeader = this.searchable || hasLabels;
@@ -119,6 +123,7 @@ export class KvSelect implements ISelect, ISelectEvents {
 									value={this.searchValue}
 									placeholder={this.searchPlaceholder}
 									onTextChange={this.onSearchChange}
+									{...getTestIdAttributes(this.testId, 'search')}
 								/>
 							)}
 							{hasLabels && (
@@ -130,6 +135,7 @@ export class KvSelect implements ISelect, ISelectEvents {
 												// The prop default only applies on first render: a caller that later removes its label sets it to `undefined`
 												text={this.selectAllLabel ?? SELECT_ALL_LABEL}
 												onClickButton={this.onSelectAll}
+												{...getTestIdAttributes(this.testId, 'select-all')}
 												disabled={!this.selectionAllEnabled}
 											/>
 										)}
@@ -140,6 +146,7 @@ export class KvSelect implements ISelect, ISelectEvents {
 													type={EActionButtonType.Text}
 													text={this.clearSelectionLabel ?? CLEAR_SELECTION_LABEL}
 													onClickButton={this.onClearSelection}
+													{...getTestIdAttributes(this.testId, 'clear')}
 													disabled={!this.selectionClearEnabled}
 												/>
 												{this.hasActionsSlot && <div class="divider" />}

@@ -1,7 +1,9 @@
 import { ComputePositionConfig } from '@floating-ui/dom';
 import { EventEmitter } from '@stencil/core';
+import { ITestId } from '../../utils/types';
 
-export interface IDropdownBase {
+/** Properties of `kv-dropdown-base`. */
+export interface IDropdownBase extends ITestId {
 	/** (optional) If `true` the list is opened */
 	isOpen?: boolean;
 	/** (optional) The dropdown position config options */

@@ -2,6 +2,7 @@ import { SpecPage } from '@stencil/core/internal';
 import { KvTextField } from '../text-field';
 import { KvTooltip } from '../../tooltip/tooltip';
 import { newSpecPage } from '@stencil/core/testing';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('Text Field (unit tests)', () => {
 	let page: SpecPage;
@@ -75,6 +76,48 @@ describe('Text Field (unit tests)', () => {
 
 		it('should match the snapshot', () => {
 			expect(page.root).toMatchSnapshot();
+		});
+	});
+});
+
+describe('Text Field (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvTextField],
+				html: `<kv-text-field label="Name" action-icon="kv-close" help-text="Help"></kv-text-field>`
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvTextField],
+				html: `<kv-text-field data-test-id="name" label="Name" action-icon="kv-close" help-text="Help"></kv-text-field>`
+			});
+		});
+
+		it('should derive the ids of the label, native input, action icon and help text', () => {
+			expect(getTestIds(page.root)).toEqual(['name-label', 'name-input', 'name-action', 'name-help-text']);
+			expect(queryTestId(page.root, 'name-input').tagName).toBe('INPUT');
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-label', 'other-input', 'other-action', 'other-help-text']);
+			});
 		});
 	});
 });

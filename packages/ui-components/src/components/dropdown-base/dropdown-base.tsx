@@ -7,7 +7,9 @@ import { addOpenDropdown, isInPortalAnchoredWithin, isTopmostOpenDropdown, regis
 import { didClickOnElement } from '../../utils/mouse-event.helper';
 import { isImeComposition } from '../../utils/keyboard-event.helper';
 import { DEFAULT_DROPDOWN_Z_INDEX } from '../../globals/config';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Shows a slotted list in a portal anchored to a slotted action element while `isOpen`, and requests closing it on a click outside or Escape. */
 @Component({
 	tag: 'kv-dropdown-base',
 	styleUrl: 'dropdown-base.scss',
@@ -28,6 +30,8 @@ export class KvDropdownBase implements IDropdownBase, IDropdownBaseEvents {
 	@Prop({ reflect: true }) escapeClose?: boolean = true;
 	/** @inheritdoc */
 	@Prop({ reflect: false }) zIndex?: number = DEFAULT_DROPDOWN_Z_INDEX;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() openStateChange: EventEmitter<boolean>;
@@ -130,6 +134,7 @@ export class KvDropdownBase implements IDropdownBase, IDropdownBaseEvents {
 		});
 	}
 
+	/** Renders the slotted action element and, in a portal positioned against it, the slotted list while open. */
 	render() {
 		return (
 			<Host>
@@ -148,7 +153,7 @@ export class KvDropdownBase implements IDropdownBase, IDropdownBaseEvents {
 					options={this.options}
 					zIndex={this.zIndex}
 				>
-					<div class="dropdown-base-list">
+					<div class="dropdown-base-list" {...getTestIdAttributes(this.testId, 'list')}>
 						{/* Shadow Root should be false to slot work here */}
 						<slot name="list"></slot>
 					</div>

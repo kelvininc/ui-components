@@ -1,7 +1,9 @@
 import { EventEmitter } from '@stencil/core';
 import { EComponentSize, ITextField } from '../../types';
+import { ITestId } from '../../utils/types';
 
-export interface ISelectCreateOption {
+/** Properties of `kv-select-create-option`. */
+export interface ISelectCreateOption extends ITestId {
 	/** (optional) The new option value. */
 	value?: string;
 	/** (optional) If `true` the input and the create action are disabled. The cancel action stays available. Default: `false`. */
@@ -10,7 +12,7 @@ export interface ISelectCreateOption {
 	loading?: boolean;
 	/** (optional) The text field custom config. */
 	inputConfig?: Partial<ITextField>;
-	/** (optional) The input and actions size. Default: `small´ */
+	/** (optional) The input and actions size. Default: `small` */
 	size?: EComponentSize;
 }
 

@@ -116,6 +116,8 @@ export class KvSingleSelectDropdown implements ISingleSelectDropdown, ISingleSel
 	@Prop({ reflect: true }) inputConfig?: Partial<ITextField>;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) autoFocus?: boolean = true; // eslint-disable-line @stencil-community/reserved-member-names
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() optionSelected: EventEmitter<string>;
@@ -421,6 +423,7 @@ export class KvSingleSelectDropdown implements ISingleSelectDropdown, ISingleSel
 		}
 	}
 
+	/** Renders a `kv-dropdown` whose list is a `kv-select-multi-options` with the dropdown's options, selection and slots. */
 	render() {
 		return (
 			<Host>
@@ -435,6 +438,7 @@ export class KvSingleSelectDropdown implements ISingleSelectDropdown, ISingleSel
 					escapeClose={!this.keyboardTarget || !this.shortcuts || this.disabled}
 					actionElement={this.actionElement}
 					zIndex={this.zIndex}
+					testId={this.testId}
 				>
 					<slot name="right-slot" slot="right-slot" />
 					<slot name="left-slot" slot="left-slot" />
@@ -482,6 +486,7 @@ export class KvSingleSelectDropdown implements ISingleSelectDropdown, ISingleSel
 							onDismiss={this.onDismiss}
 							canAddItems={this.canAddItems}
 							exportparts="select,select-option-icon"
+							testId={this.testId}
 						>
 							<slot name="create-new-option" slot="create-new-option" />
 							<slot name="select-header-actions" slot="select-header-actions" />

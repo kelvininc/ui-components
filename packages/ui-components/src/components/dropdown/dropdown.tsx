@@ -9,6 +9,7 @@ import { merge } from 'lodash-es';
 import { DEFAULT_DROPDOWN_Z_INDEX } from '../../globals/config';
 import { getDefaultDropdownPositionConfig } from './dropdown.helper';
 
+/** A dropdown whose action is a read-only text field (or a slotted action) that toggles a positioned list of slotted content. */
 @Component({
 	tag: 'kv-dropdown',
 	styleUrl: 'dropdown.scss',
@@ -33,6 +34,8 @@ export class KvDropdown implements IDropdown, IDropdownEvents {
 	@Prop({ reflect: true }) escapeClose?: boolean = true;
 	/** @inheritdoc */
 	@Prop({ reflect: false }) zIndex?: number = DEFAULT_DROPDOWN_Z_INDEX;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event({ bubbles: false }) openStateChange: EventEmitter<boolean>;
@@ -92,6 +95,7 @@ export class KvDropdown implements IDropdown, IDropdownEvents {
 		this._actionElement = this.actionElement ?? null;
 	}
 
+	/** Renders a `kv-dropdown-base` with the text field action, or the slotted `dropdown-action`, and the default slot as its list. */
 	render() {
 		const inputConfig = this.getInputConfig();
 		const defaultPositionOptions = getDefaultDropdownPositionConfig(inputConfig);
@@ -111,11 +115,13 @@ export class KvDropdown implements IDropdown, IDropdownEvents {
 						clickOutsideClose={this.clickOutsideClose}
 						escapeClose={this.escapeClose}
 						zIndex={this.zIndex}
+						testId={this.testId}
 					>
 						<slot name="dropdown-action" slot="action">
 							<div>
 								<kv-text-field
 									ref={element => (this.inputRef = element)}
+									testId={this.testId}
 									{...inputConfig}
 									id="dropdown-input"
 									forcedFocus={this.isOpen}

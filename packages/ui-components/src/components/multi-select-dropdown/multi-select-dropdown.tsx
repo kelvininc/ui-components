@@ -15,6 +15,7 @@ import { DEFAULT_DROPDOWN_Z_INDEX } from '../../globals/config';
 import { isOwnOpenStateRequest } from '../dropdown/dropdown.helper';
 import { isEmpty, merge } from 'lodash-es';
 
+/** A dropdown for selecting several options from a searchable list, with optional select all, clear and option creation. */
 @Component({
 	tag: 'kv-multi-select-dropdown',
 	styleUrl: 'multi-select-dropdown.scss',
@@ -119,6 +120,8 @@ export class KvMultiSelectDropdown implements IMultiSelectDropdown, IMultiSelect
 	@Prop({ reflect: false }) createOptionConfig?: Partial<Omit<ISelectCreateOption, 'value' | 'loading'>>;
 	/** @inheritdoc */
 	@Prop({ reflect: false }) createOptionState?: ICreateOptionState;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() optionsSelected: EventEmitter<Record<string, boolean>>;
@@ -353,6 +356,7 @@ export class KvMultiSelectDropdown implements IMultiSelectDropdown, IMultiSelect
 		}
 	}
 
+	/** Renders a `kv-dropdown` whose list is a `kv-select-multi-options` with the dropdown's options, selection and slots. */
 	render() {
 		return (
 			<Host>
@@ -366,6 +370,7 @@ export class KvMultiSelectDropdown implements IMultiSelectDropdown, IMultiSelect
 					clickOutsideClose={this.clickOutsideClose && !this.isCreateBusy}
 					actionElement={this.actionElement}
 					zIndex={this.zIndex}
+					testId={this.testId}
 				>
 					<slot name="right-slot" slot="right-slot" />
 					<slot name="left-slot" slot="left-slot" />
@@ -409,6 +414,7 @@ export class KvMultiSelectDropdown implements IMultiSelectDropdown, IMultiSelect
 							onCreateFormToggle={this.onCreateFormToggle}
 							onDismiss={this.onDismiss}
 							exportparts="select"
+							testId={this.testId}
 						>
 							<slot name="create-new-option" slot="create-new-option" />
 							<slot name="select-header-actions" slot="select-header-actions" />
