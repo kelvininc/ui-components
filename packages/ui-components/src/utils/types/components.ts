@@ -16,6 +16,15 @@ export interface ICustomCss {
 	customClass?: CustomCssClass;
 }
 
+/** The test id a component derives the test ids of its internal elements from. */
+export interface ITestId {
+	/**
+	 * (optional) Test id of the component. Set it with the `data-test-id` attribute on the host.
+	 * Internal elements get derived test ids (`<testId>-<part>`). See `TEST_IDS.md` for the list.
+	 */
+	testId?: string;
+}
+
 export interface CssClassMap {
 	[className: string]: boolean;
 }

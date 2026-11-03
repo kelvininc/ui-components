@@ -1,4 +1,5 @@
 import { EventEmitter } from '@stencil/core';
+import { ITestId } from '../../utils/types';
 
 export interface IWizardStep {
 	title: string;
@@ -7,7 +8,8 @@ export interface IWizardStep {
 	tip?: string;
 }
 
-export interface IWizard {
+/** Properties of `kv-wizard`. */
+export interface IWizard extends ITestId {
 	/** (required) Defines the wizard steps */
 	steps: IWizardStep[];
 	/** (required) Defines the current step index */

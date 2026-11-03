@@ -4,7 +4,9 @@ import { IWizardHeader } from '../wizard-header/wizard-header.types';
 import { buildFooterConfig, buildHeaderConfig, ownsEnterKey } from './wizard.helper';
 import { IWizard, IWizardEvents, IWizardStep, StepState, EStepState } from './wizard.types';
 import { isImeComposition } from '../../utils/keyboard-event.helper';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Steps the user through a multi-step flow, with a header, the current step's content and a footer with navigation. */
 @Component({
 	tag: 'kv-wizard',
 	styleUrl: 'wizard.scss',
@@ -27,6 +29,8 @@ export class KvWizard implements IWizard, IWizardEvents {
 	@Prop({ reflect: true }) cancelDisabled: boolean = false;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) completeBtnLabel?: string;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() goToStep: EventEmitter<number>;
@@ -148,19 +152,20 @@ export class KvWizard implements IWizard, IWizardEvents {
 		return this.goToStep.emit(this.currentStep + 1);
 	}
 
+	/** Renders the header for the current step, the slotted step content and the footer with the step bar and navigation. */
 	render() {
 		return (
 			<div class="wizard">
 				{this.showHeader && (
 					<div class="wizard-header">
 						{this.currentHeader && (
-							<kv-wizard-header {...this.currentHeader}>
+							<kv-wizard-header {...this.currentHeader} {...getTestIdAttributes(this.testId, 'header')}>
 								<slot slot="additional-header-actions" name="additional-header-actions" />
 							</kv-wizard-header>
 						)}
 					</div>
 				)}
-				<div class={{ 'wizard-content': true, 'has-header': this.showHeader }}>
+				<div class={{ 'wizard-content': true, 'has-header': this.showHeader }} {...getTestIdAttributes(this.testId, 'content')}>
 					<slot name="step-content"></slot>
 				</div>
 				<div class="wizard-footer">
@@ -172,6 +177,7 @@ export class KvWizard implements IWizard, IWizardEvents {
 						completeBtnLabel={this.completeBtnLabel}
 						exportparts="footer-actions-container"
 						{...this.currentFooter}
+						{...getTestIdAttributes(this.testId, 'footer')}
 					>
 						<slot slot="additional-actions" name="additional-actions" />
 					</kv-wizard-footer>
