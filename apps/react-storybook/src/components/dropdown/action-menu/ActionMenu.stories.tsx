@@ -59,6 +59,30 @@ export const LastItem: Story = {
 	}
 };
 
+/** A disabled action that explains itself, and a separated danger action with an icon and a tooltip */
+export const ItemTooltips: Story = {
+	args: {
+		items: [
+			{
+				id: "move-up",
+				label: "Move up",
+				icon: EIconName.ArrowUpward,
+				disabled: true,
+				tooltip: "Topic 1 is already first"
+			},
+			{ id: "move-down", label: "Move down", icon: EIconName.ArrowDownward },
+			{
+				id: "remove",
+				label: "Remove Topic 1",
+				icon: EIconName.Delete,
+				destructive: true,
+				separatorBefore: true,
+				tooltip: "Deletes the topic and its messages"
+			}
+		]
+	}
+};
+
 export const ReorderGrip: Story = {
 	args: {
 		accessibleLabel: "Reorder Topic 1",

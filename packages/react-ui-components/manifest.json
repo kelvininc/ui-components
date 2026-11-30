@@ -414,7 +414,7 @@
       {
         "name": "IActionMenuItem",
         "kind": "type",
-        "description": ""
+        "description": "One action of a `KvActionMenu`"
       },
       {
         "name": "IActionMenuProps",
@@ -1144,7 +1144,7 @@
       {
         "name": "KvActionMenu",
         "kind": "type",
-        "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones."
+        "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology\nreads as the description of the action in focus.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones."
       },
       {
         "name": "KvAlertCustomEvent",
@@ -2451,7 +2451,7 @@
       {
         "name": "IActionMenuItem",
         "kind": "type",
-        "description": ""
+        "description": "One action of a `KvActionMenu`"
       },
       {
         "name": "IActionMenuProps",
@@ -3221,7 +3221,7 @@
       {
         "name": "KvActionMenu",
         "kind": "value",
-        "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones."
+        "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology\nreads as the description of the action in focus.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones."
       },
       {
         "name": "KvAlert",
@@ -4893,7 +4893,7 @@
       {
         "name": "IActionMenuItem",
         "kind": "type",
-        "description": ""
+        "description": "One action of a `KvActionMenu`"
       },
       {
         "name": "IActionMenuProps",
@@ -5623,7 +5623,7 @@
       {
         "name": "KvActionMenu",
         "kind": "type",
-        "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones."
+        "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology\nreads as the description of the action in focus.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones."
       },
       {
         "name": "KvAlertCustomEvent",
@@ -6930,7 +6930,7 @@
       {
         "name": "IActionMenuItem",
         "kind": "type",
-        "description": ""
+        "description": "One action of a `KvActionMenu`"
       },
       {
         "name": "IActionMenuProps",
@@ -7660,7 +7660,7 @@
       {
         "name": "KvActionMenu",
         "kind": "type",
-        "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones."
+        "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology\nreads as the description of the action in focus.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones."
       },
       {
         "name": "KvAlertCustomEvent",
@@ -12147,7 +12147,7 @@
     },
     "KvActionMenu": {
       "source": "src/components/ActionMenu/ActionMenu.tsx",
-      "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones.",
+      "description": "An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown\nopen it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab\nclose it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology\nreads as the description of the action in focus.\n\n`kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated\nevents never arrive. So the panel's listeners are native ones.",
       "signature": "(props: IActionMenuProps & RefAttributes<IActionMenuHandle>): ReactNode",
       "props": [
         {

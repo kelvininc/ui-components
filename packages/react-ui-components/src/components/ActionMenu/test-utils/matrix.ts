@@ -24,6 +24,13 @@ MENU_SHAPES.forEach(row => {
 	Object.freeze(row);
 });
 
+/** A disabled action that explains itself, an action without a tooltip, and an enabled action with one */
+export const MENU_TOOLTIP_ITEMS: readonly IActionMenuItem[] = Object.freeze([
+	Object.freeze({ ...MENU_ITEMS[0], disabled: true, tooltip: 'Topic 1 is already first' }),
+	MENU_ITEMS[1],
+	Object.freeze({ ...MENU_ITEMS[2], tooltip: 'Deletes the topic and its messages' })
+]);
+
 export const MENU_OPEN_KEYS = Object.freeze(['Enter', 'Space', 'ArrowDown'] as const);
 export const MENU_ACTIVATION_KEYS = Object.freeze(['Enter', 'Space'] as const);
 export const MENU_NAVIGATION_KEYS = Object.freeze(['ArrowDown', 'ArrowDown', 'ArrowUp', 'End', 'Home'] as const);
