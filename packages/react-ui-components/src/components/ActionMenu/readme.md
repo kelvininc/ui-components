@@ -15,7 +15,7 @@ export const TopicActions: React.FC<{ onAction: (id: string) => void }> = ({ onA
 			accessibleLabel="Topic 1 actions"
 			icon={EIconName.More}
 			items={[
-				{ id: 'move-up', label: 'Move up', icon: EIconName.ArrowUpward, disabled: true },
+				{ id: 'move-up', label: 'Move up', icon: EIconName.ArrowUpward, disabled: true, tooltip: 'Topic 1 is already first' },
 				{ id: 'move-down', label: 'Move down', icon: EIconName.ArrowDownward },
 				{ id: 'remove', label: 'Remove Topic 1', icon: EIconName.Delete, destructive: true, separatorBefore: true }
 			]}
@@ -24,6 +24,10 @@ export const TopicActions: React.FC<{ onAction: (id: string) => void }> = ({ onA
 	);
 };
 ```
+
+An item can combine an `icon`, the danger colors (`destructive`), a separator above it (`separatorBefore`) and a `tooltip`.
+
+A `tooltip` explains an enabled or a disabled action. It opens beside the menu while the pointer is on the action; keyboard focus alone doesn't open it. Assistive technology reads it as the description of the action in focus. Focus skips a disabled action, so keyboard navigation doesn't announce that action's tooltip. The tooltip uses the tooltip layer (`TOOLTIP_Z_INDEX`) whatever the menu's `zIndex`.
 
 Item ids must be unique within the menu. The menu returns focus to its trigger before it calls `onItemSelected` with the action's id, so your handler can choose another focus destination.
 

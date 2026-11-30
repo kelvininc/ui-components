@@ -88,7 +88,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | IActionButtonSplitConfig | type |  |
 | IActionButtonTextConfig | type |  |
 | IActionMenuHandle | type |  |
-| IActionMenuItem | type |  |
+| IActionMenuItem | type | One action of a \`KvActionMenu\` |
 | IActionMenuProps | type |  |
 | IAlertConfig | type |  |
 | IAlertEvents | type |  |
@@ -234,7 +234,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | KvActionButtonMagicCustomEvent | type |  |
 | KvActionButtonSplitCustomEvent | type |  |
 | KvActionButtonTextCustomEvent | type |  |
-| KvActionMenu | type | An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab close it from the trigger.  \`kv-dropdown-base\` moves the menu panel into a body portal, outside React's root, where React's delegated events never arrive. So the panel's listeners are native ones. |
+| KvActionMenu | type | An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab close it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology reads as the description of the action in focus.  \`kv-dropdown-base\` moves the menu panel into a body portal, outside React's root, where React's delegated events never arrive. So the panel's listeners are native ones. |
 | KvAlertCustomEvent | type |  |
 | KvBreadcrumbCustomEvent | type |  |
 | KvBreadcrumbItemCustomEvent | type |  |
@@ -500,7 +500,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | IActionButtonSplitConfig | type |  |
 | IActionButtonTextConfig | type |  |
 | IActionMenuHandle | type |  |
-| IActionMenuItem | type |  |
+| IActionMenuItem | type | One action of a \`KvActionMenu\` |
 | IActionMenuProps | type |  |
 | IAlertConfig | type |  |
 | IAlertEvents | type |  |
@@ -654,7 +654,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | KvActionButtonSplitCustomEvent | type |  |
 | KvActionButtonText | value |  |
 | KvActionButtonTextCustomEvent | type |  |
-| KvActionMenu | value | An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab close it from the trigger.  \`kv-dropdown-base\` moves the menu panel into a body portal, outside React's root, where React's delegated events never arrive. So the panel's listeners are native ones. |
+| KvActionMenu | value | An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab close it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology reads as the description of the action in focus.  \`kv-dropdown-base\` moves the menu panel into a body portal, outside React's root, where React's delegated events never arrive. So the panel's listeners are native ones. |
 | KvAlert | value |  |
 | KvAlertCustomEvent | type |  |
 | KvBadge | value |  |
@@ -993,7 +993,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | IActionButtonSplitConfig | type |  |
 | IActionButtonTextConfig | type |  |
 | IActionMenuHandle | type |  |
-| IActionMenuItem | type |  |
+| IActionMenuItem | type | One action of a \`KvActionMenu\` |
 | IActionMenuProps | type |  |
 | IAlertConfig | type |  |
 | IAlertEvents | type |  |
@@ -1139,7 +1139,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | KvActionButtonMagicCustomEvent | type |  |
 | KvActionButtonSplitCustomEvent | type |  |
 | KvActionButtonTextCustomEvent | type |  |
-| KvActionMenu | type | An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab close it from the trigger.  \`kv-dropdown-base\` moves the menu panel into a body portal, outside React's root, where React's delegated events never arrive. So the panel's listeners are native ones. |
+| KvActionMenu | type | An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab close it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology reads as the description of the action in focus.  \`kv-dropdown-base\` moves the menu panel into a body portal, outside React's root, where React's delegated events never arrive. So the panel's listeners are native ones. |
 | KvAlertCustomEvent | type |  |
 | KvBreadcrumbCustomEvent | type |  |
 | KvBreadcrumbItemCustomEvent | type |  |
@@ -1405,7 +1405,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | IActionButtonSplitConfig | type |  |
 | IActionButtonTextConfig | type |  |
 | IActionMenuHandle | type |  |
-| IActionMenuItem | type |  |
+| IActionMenuItem | type | One action of a \`KvActionMenu\` |
 | IActionMenuProps | type |  |
 | IAlertConfig | type |  |
 | IAlertEvents | type |  |
@@ -1551,7 +1551,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | KvActionButtonMagicCustomEvent | type |  |
 | KvActionButtonSplitCustomEvent | type |  |
 | KvActionButtonTextCustomEvent | type |  |
-| KvActionMenu | type | An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab close it from the trigger.  \`kv-dropdown-base\` moves the menu panel into a body portal, outside React's root, where React's delegated events never arrive. So the panel's listeners are native ones. |
+| KvActionMenu | type | An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab close it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology reads as the description of the action in focus.  \`kv-dropdown-base\` moves the menu panel into a body portal, outside React's root, where React's delegated events never arrive. So the panel's listeners are native ones. |
 | KvAlertCustomEvent | type |  |
 | KvBreadcrumbCustomEvent | type |  |
 | KvBreadcrumbItemCustomEvent | type |  |
@@ -1819,7 +1819,8 @@ Import: `@kelvininc/react-ui-components/client`. [Source](https://github.com/kel
 
 An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown
 open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab
-close it from the trigger.
+close it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology
+reads as the description of the action in focus.
 
 `kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated
 events never arrive. So the panel's listeners are native ones.
