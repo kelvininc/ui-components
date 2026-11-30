@@ -1,5 +1,6 @@
 import type { EComponentSize, EIconName } from '@kelvininc/ui-components';
 
+/** One action of a `KvActionMenu` */
 export interface IActionMenuItem {
 	/** Unique action identifier within this menu, passed to `onItemSelected` */
 	id: string;
@@ -13,6 +14,11 @@ export interface IActionMenuItem {
 	destructive?: boolean;
 	/** Adds a noninteractive separator before this action */
 	separatorBefore?: boolean;
+	/**
+	 * Explains the action, enabled or disabled, in a tooltip beside the menu while the pointer is on it. Assistive
+	 * technology reads it as the description of the action in focus, and focus skips a disabled action.
+	 */
+	tooltip?: string;
 }
 
 export interface IActionMenuProps {

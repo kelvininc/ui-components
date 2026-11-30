@@ -1,8 +1,8 @@
 import { DEFAULT_DROPDOWN_POSITION_CONFIG, DEFAULT_DROPDOWN_Z_INDEX, EActionButtonType, EComponentSize, getNextEnabledIndex } from '@kelvininc/ui-components';
 import classNames from 'classnames';
-import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
-import { KvActionButtonIcon, KvDropdownBase, KvIcon } from '../../stencil-generated';
-import { DEFAULT_ACTION_MENU_ICON, FOCUS_WAIT_MS, MENU_NAVIGATION_KEYS, NO_ACTIONS } from './config';
+import React, { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
+import { KvActionButtonIcon, KvDropdownBase, KvIcon, KvTooltip } from '../../stencil-generated';
+import { DEFAULT_ACTION_MENU_ICON, FOCUS_WAIT_MS, ITEM_TOOLTIP_OPTIONS, ITEM_TOOLTIP_POSITIONS, MENU_NAVIGATION_KEYS, NO_ACTIONS } from './config';
 import type { IActionMenuHandle, IActionMenuProps } from './types';
 import styles from './ActionMenu.module.scss';
 
@@ -14,7 +14,8 @@ const ignoresKey = (event: KeyboardEvent | React.KeyboardEvent) => event.default
 /**
  * An icon button that opens a menu of actions, with the menu button keyboard pattern: Enter, Space or ArrowDown
  * open it on the first enabled action, the arrows, Home and End move between enabled actions, and Escape or Tab
- * close it from the trigger.
+ * close it from the trigger. An action can explain itself with a tooltip for the pointer, which assistive technology
+ * reads as the description of the action in focus.
  *
  * `kv-dropdown-base` moves the menu panel into a body portal, outside React's root, where React's delegated
  * events never arrive. So the panel's listeners are native ones.
@@ -37,6 +38,7 @@ export const KvActionMenu = forwardRef<IActionMenuHandle, IActionMenuProps>(func
 	const [focusRequest, setFocusRequest] = useState<{ id?: string }>();
 	const [trigger, setTrigger] = useState<HTMLKvActionButtonIconElement | null>(null);
 	const [menu, setMenu] = useState<HTMLDivElement | null>(null);
+	const descriptionsId = useId();
 	const hostRef = useRef<HTMLDivElement>(null);
 	const triggerFocusGeneration = useRef(0);
 	const focusFrame = useRef<number | undefined>(undefined);
@@ -271,23 +273,43 @@ export const KvActionMenu = forwardRef<IActionMenuHandle, IActionMenuProps>(func
 					tabIndex={-1}
 					aria-hidden={!isOpen}
 				>
-					{items.map(item => (
-						<React.Fragment key={item.id}>
-							{item.separatorBefore && <div className={styles.Separator} role="separator" />}
+					{items.map((item, index) => {
+						const descriptionId = item.tooltip ? `${descriptionsId}-${index}` : undefined;
+						const action = (
 							<button
 								type="button"
 								role="menuitem"
 								tabIndex={-1}
 								disabled={item.disabled}
 								aria-disabled={!!item.disabled}
+								aria-describedby={descriptionId}
 								data-action-id={item.id}
 								className={classNames(styles.Item, { [styles.Destructive]: item.destructive })}
 							>
 								{item.icon && <KvIcon name={item.icon} aria-hidden="true" />}
 								{item.label}
 							</button>
-						</React.Fragment>
-					))}
+						);
+						return (
+							<React.Fragment key={item.id}>
+								{item.separatorBefore && <div className={styles.Separator} role="separator" />}
+								{/* Tooltips exist only while the menu is open: a closed menu holds none, and closing it removes the one on screen */}
+								{isOpen && item.tooltip ? (
+									<KvTooltip text={item.tooltip} allowedPositions={ITEM_TOOLTIP_POSITIONS} options={ITEM_TOOLTIP_OPTIONS}>
+										{action}
+									</KvTooltip>
+								) : (
+									action
+								)}
+								{/* Outside the action, whose name is its content */}
+								{item.tooltip && (
+									<span id={descriptionId} hidden>
+										{item.tooltip}
+									</span>
+								)}
+							</React.Fragment>
+						);
+					})}
 				</div>
 			</KvDropdownBase>
 		</div>
