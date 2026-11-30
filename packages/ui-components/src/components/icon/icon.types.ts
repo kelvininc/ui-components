@@ -100,6 +100,8 @@ export enum EIconName {
 	List = 'kv-list',
 	Log = 'kv-log',
 	Lock = 'kv-lock',
+	/** A rounded square with a padlock cut out of it, for a locked item or permission. Drawn on a 24 px grid. */
+	LockBox = 'kv-lock-box',
 	LogoKelvin = 'kv-logo-kelvin',
 	Magictip = 'kv-magictip',
 	Mail = 'kv-mail',
