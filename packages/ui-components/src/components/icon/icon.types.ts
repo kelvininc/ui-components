@@ -44,6 +44,8 @@ export enum EIconName {
 	ContentExpand = 'kv-content-expand',
 	Control = 'kv-control',
 	ControlChange = 'kv-control-change',
+	/** A box moving on a conveyor belt. Material Symbols filled, drawn on a 24 px grid. */
+	ConveyorBelt = 'kv-conveyor-belt',
 	Copy = 'kv-copy',
 	CopyClipboard = 'kv-copy-clipboard',
 	CustomAction = 'kv-custom-action',
@@ -69,12 +71,20 @@ export enum EIconName {
 	/** A copy with a plus sign, for duplicating an item. Drawn on a 24 px grid. */
 	Duplicate = 'kv-duplicate',
 	Edit = 'kv-edit',
+	/** A round electric meter with a bolt. Material Symbols filled, drawn on a 24 px grid. */
+	ElectricMeter = 'kv-electric-meter',
+	/** A person in a hard hat with two gears (Material `engineering`). Material Symbols filled, drawn on a 24 px grid. */
+	Engineer = 'kv-engineer',
 	Error = 'kv-error',
 	Exit = 'kv-exit',
 	Expand = 'kv-expand',
 	ExternalLink = 'kv-external-link',
 	Eye = 'kv-eye',
 	EyeClosed = 'kv-eye-closed',
+	/** A factory with a saw-tooth roof and a chimney. Material Symbols filled, drawn on a 24 px grid. */
+	Factory = 'kv-factory',
+	/** A four-blade fan. Material Symbols filled, drawn on a 24 px grid. */
+	Fan = 'kv-fan',
 	File = 'kv-file',
 	FileCheck = 'kv-file-check',
 	FilePicker = 'kv-file-picker',
@@ -83,11 +93,27 @@ export enum EIconName {
 	/** Two vertical bars with dots between them, for fitting content to the width. Drawn on a 20 px grid. */
 	FitWidth = 'kv-fit-width',
 	Fixed = 'kv-fixed',
+	/** A flame. Material Symbols filled, drawn on a 24 px grid. */
+	Flame = 'kv-flame',
 	Flowchart = 'kv-flowchart',
+	/** A forklift truck. Material Symbols filled, drawn on a 24 px grid. */
+	Forklift = 'kv-forklift',
 	Fullscreen = 'kv-fullscreen',
+	/** A gas meter with a drop on its face. Material Symbols filled, drawn on a 24 px grid. */
+	GasMeter = 'kv-gas-meter',
+	/** A speedometer gauge with its needle (Material `speed`). Material Symbols filled, drawn on a 24 px grid. */
+	Gauge = 'kv-gauge',
+	/** Two gears set diagonally. Material Symbols filled, drawn on a 24 px grid. */
+	Gears = 'kv-gears',
 	Guardrails = 'kv-guardrails',
 	Group = 'kv-group',
+	/** A square unit with a fan grille. Material Symbols filled, drawn on a 24 px grid. */
+	HeatPump = 'kv-heat-pump',
 	HelpCircle = 'kv-help-circle',
+	/** A horizontal capsule tank on legs (Material `propane`). Material Symbols filled, drawn on a 24 px grid. */
+	HorizontalTank = 'kv-horizontal-tank',
+	/** A square unit with a round vent, for heating, ventilation and air conditioning. Material Symbols filled, drawn on a 24 px grid. */
+	Hvac = 'kv-hvac',
 	Impact = 'kv-impact',
 	Included = 'kv-included',
 	IndeterminateState = 'kv-indeterminate-state',
@@ -119,15 +145,25 @@ export enum EIconName {
 	Notes = 'kv-notes',
 	NotIncluded = 'kv-not-included',
 	Notifications = 'kv-notifications',
+	/** A barrel with a drop on it. Material Symbols filled, drawn on a 24 px grid. */
+	OilBarrel = 'kv-oil-barrel',
 	Orchestration = 'kv-orchestration',
+	/** A box on a pallet. Material Symbols filled, drawn on a 24 px grid. */
+	Pallet = 'kv-pallet',
 	Pause = 'kv-pause',
 	Person = 'kv-person',
 	PersonOff = 'kv-person-off',
+	/** A pipe wrench (Material `plumbing`). Material Symbols filled, drawn on a 24 px grid. */
+	PipeWrench = 'kv-pipe-wrench',
 	Plan = 'kv-plan',
 	Play = 'kv-play',
+	/** A power plug. Material Symbols filled, drawn on a 24 px grid. */
+	Plug = 'kv-plug',
 	/** The `ProcessManagement` flowchart without its gear, for a process. Drawn on a 24 px grid. */
 	Process = 'kv-process',
 	ProcessManagement = 'kv-process-management',
+	/** An upright gas cylinder with a handle. Material Symbols filled, drawn on a 24 px grid. */
+	PropaneTank = 'kv-propane-tank',
 	Properties = 'kv-properties',
 	Protip = 'kv-protip',
 	PushPin = 'kv-push-pin',
@@ -139,6 +175,8 @@ export enum EIconName {
 	Reply = 'kv-reply',
 	Reset = 'kv-reset',
 	ResetZoom = 'kv-reset-zoom',
+	/** An industrial robotic arm with a gripper. Material Symbols filled, drawn on a 24 px grid. */
+	RoboticArm = 'kv-robotic-arm',
 	Role = 'kv-role',
 	RunAnswer = 'kv-run-answer',
 	RunSuccess = 'kv-run-success',
@@ -160,6 +198,8 @@ export enum EIconName {
 	SmileNeutral = 'kv-smile-neutral',
 	SmileUnhappy = 'kv-smile-unhappy',
 	Snooze = 'kv-snooze',
+	/** A solar panel under the sun. Material Symbols filled, drawn on a 24 px grid. */
+	SolarPower = 'kv-solar-power',
 	SortAz = 'kv-sort-az',
 	SortHover = 'kv-sort-hover',
 	SortZa = 'kv-sort-za',
@@ -180,19 +220,37 @@ export enum EIconName {
 	Tasks = 'kv-tasks',
 	TaskCheckmark = 'kv-task-checkmark',
 	Telemetry = 'kv-telemetry',
+	/** A thermometer with scale lines. Material Symbols filled, drawn on a 24 px grid. */
+	Thermostat = 'kv-thermostat',
 	ThumbDown = 'kv-thumb-down',
 	ThumbUp = 'kv-thumb-up',
 	Time = 'kv-time',
+	/** A crossed hammer and wrench (Material `construction`). Material Symbols filled, drawn on a 24 px grid. */
+	Tools = 'kv-tools',
 	TrafficLights = 'kv-traffic-lights',
 	TrendingDown = 'kv-trending-down',
 	TrendingUp = 'kv-trending-up',
+	/** A delivery truck seen from the side. Material Symbols filled, drawn on a 24 px grid. */
+	Truck = 'kv-truck',
 	Undo = 'kv-undo',
 	UncheckState = 'kv-uncheck-state',
 	Uncompress = 'kv-uncompress',
 	Upload = 'kv-upload',
 	Uptime = 'kv-uptime',
 	Users = 'kv-users',
+	/** A pipe valve with a handwheel. Material Symbols filled, drawn on a 24 px grid. */
+	Valve = 'kv-valve',
+	/** A warehouse with a pitched roof and a loading door. Material Symbols filled, drawn on a 24 px grid. */
+	Warehouse = 'kv-warehouse',
 	Warning = 'kv-warning',
+	/** A water drop. Material Symbols filled, drawn on a 24 px grid. */
+	WaterDrop = 'kv-water-drop',
+	/** A water heater with a flame. Material Symbols filled, drawn on a 24 px grid. */
+	WaterHeater = 'kv-water-heater',
+	/** A centrifugal pump with an inlet and an outlet pipe. Material Symbols filled, drawn on a 24 px grid. */
+	WaterPump = 'kv-water-pump',
+	/** A wind turbine with motion lines. Material Symbols filled, drawn on a 24 px grid. */
+	WindPower = 'kv-wind-power',
 	World = 'kv-world',
 	ZoomIn = 'kv-zoom-in',
 	ZoomOut = 'kv-zoom-out'
