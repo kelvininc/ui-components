@@ -1740,4 +1740,22 @@ describe('KvSelectMultiOptions (test ids)', () => {
 			expect(getTestIds(page.root)).toEqual([]);
 		});
 	});
+	describe('when a filter shows only one of two options whose values only differ in case', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvSelectMultiOptions, KvVirtualizedList, KvSelectOption],
+				template: () => (
+					<kv-select-multi-options
+						data-test-id="select"
+						options={{ upper: { label: 'Pump', value: 'Pump' }, lower: { label: 'pump', value: 'pump' }, valve: { label: 'Valve', value: 'valve' } }}
+						filteredOptions={{ upper: { label: 'Pump', value: 'Pump' }, valve: { label: 'Valve', value: 'valve' } }}
+					/>
+				)
+			});
+		});
+
+		it('should still give it no derived id, so the id never depends on the filter', () => {
+			expect(getTestIds(page.root).filter(testId => testId.startsWith('select-option-'))).toEqual(['select-option-valve']);
+		});
+	});
 });
