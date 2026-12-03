@@ -2,6 +2,7 @@ import { SpecPage } from '@stencil/core/internal';
 import { KvDateTimeInput } from '../date-time-input';
 import { newSpecPage } from '@stencil/core/testing';
 import Inputmask from 'inputmask';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('Date Time Input (unit tests)', () => {
 	let page: SpecPage;
@@ -120,6 +121,54 @@ describe('Date Time Input (unit tests)', () => {
 			await page.waitForChanges();
 
 			expect(input.value).toBe('15-03-2024 10:30:0');
+		});
+	});
+});
+
+describe('Date Time Input (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvDateTimeInput],
+				html: `<kv-date-time-input label="Date" right-icon="kv-calendar"></kv-date-time-input>`
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvDateTimeInput],
+				html: `<kv-date-time-input data-test-id="date" label="Date" right-icon="kv-calendar"></kv-date-time-input>`
+			});
+		});
+
+		it('should derive the label, input, action and help text ids', () => {
+			expect(getTestIds(page.root)).toEqual(['date-label', 'date-input', 'date-action', 'date-help-text']);
+		});
+
+		it('should put each id on the right element', () => {
+			expect(queryTestId(page.root, 'date-label').tagName).toBe('KV-FORM-LABEL');
+			expect(queryTestId(page.root, 'date-input').tagName).toBe('INPUT');
+			expect(queryTestId(page.root, 'date-action').classList.contains('right-container')).toBe(true);
+			expect(queryTestId(page.root, 'date-help-text').tagName).toBe('KV-FORM-HELP-TEXT');
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update every derived id', () => {
+				expect(getTestIds(page.root)).toEqual(['other-label', 'other-input', 'other-action', 'other-help-text']);
+			});
 		});
 	});
 });

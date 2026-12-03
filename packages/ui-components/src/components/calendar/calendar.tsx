@@ -24,7 +24,9 @@ import { CALENDAR_DEFAULT_MIN_DATE, DATE_FORMAT } from './calendar.config';
 import dayjs from 'dayjs';
 import { EAbsoluteTimePickerMode } from '../../types';
 import { isEmpty } from 'lodash-es';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Month calendar for selecting a single day or a date range, with optional month navigation and min/max date limits. */
 @Component({
 	tag: 'kv-calendar',
 	styleUrl: 'calendar.scss',
@@ -51,6 +53,8 @@ export class KvCalendar implements ICalendar, ICalendarEvents {
 	@Prop({ reflect: false }) displayNextMonthArrow?: boolean = true;
 	/** @inheritdoc */
 	@Prop({ reflect: false }) mode?: EAbsoluteTimePickerMode = EAbsoluteTimePickerMode.Range;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() changeMonth: EventEmitter<IChangeMonthEvent>;
@@ -147,10 +151,16 @@ export class KvCalendar implements ICalendar, ICalendarEvents {
 		return false;
 	};
 
+	/**
+	 * Emits `clickDate` with the clicked day of the displayed month as a date string.
+	 *
+	 * @param day - Day of the displayed month, starting at 1.
+	 */
 	public onClickDay = (day: number): void => {
-		const clickedDateMoment = fromDateFields(day, this.month, this.year);
-		this.clickDate.emit({ date: formatDate(clickedDateMoment) });
+		this.clickDate.emit({ date: this.getDayDate(day) });
 	};
+
+	private getDayDate = (day: number): string => formatDate(fromDateFields(day, this.month, this.year));
 
 	public isDayActive = (day: number): boolean => {
 		const date = fromDateFields(day, this.month, this.year);
@@ -251,6 +261,7 @@ export class KvCalendar implements ICalendar, ICalendarEvents {
 		return dayDate.isAfter(maxDateFormatted);
 	};
 
+	/** Renders the month header with its navigation arrows, the weekday names and the days grid, padded with disabled days from the adjacent months. */
 	render() {
 		const previousMonthLastDays = getCalendarStartDisabledDays(this.month, this.year);
 		const currentMonthDays = getArrayOfIndexes(getNumberOfDaysInMonth(this.month, this.year));
@@ -263,13 +274,17 @@ export class KvCalendar implements ICalendar, ICalendarEvents {
 						<div
 							class={{ 'navigator': true, 'navigator--hidden': !this.displayPreviousMonthArrow, 'navigator--disabled': this.isBackNavigationDisabled() }}
 							onClick={this.displayPreviousMonthArrow ? this.onClickPreviousMonth : undefined}
+							{...getTestIdAttributes(this.testId, 'prev')}
 						>
 							{this.displayPreviousMonthArrow && <kv-icon name={EIconName.NavClose} />}
 						</div>
-						<div class="month">{getMonthAndYearTitle(this.month, this.year)}</div>
+						<div class="month" {...getTestIdAttributes(this.testId, 'title')}>
+							{getMonthAndYearTitle(this.month, this.year)}
+						</div>
 						<div
 							class={{ 'navigator': true, 'navigator--hidden': !this.displayNextMonthArrow, 'navigator--disabled': this.isNextNavigationDisabled() }}
 							onClick={this.displayNextMonthArrow ? this.onClickNextMonth : undefined}
+							{...getTestIdAttributes(this.testId, 'next')}
 						>
 							{this.displayNextMonthArrow && <kv-icon name={EIconName.NavOpen} />}
 						</div>
@@ -301,6 +316,7 @@ export class KvCalendar implements ICalendar, ICalendarEvents {
 										isBetweenSelectedDates={this.isInsideDataRange(index + 1)}
 										onMouseEnterDay={this.onMouseEnter.bind(this, index + 1)}
 										onMouseLeaveDay={this.onMouseLeave.bind(this, index + 1)}
+										{...getTestIdAttributes(this.testId, 'day', this.getDayDate(index + 1))}
 									/>
 								))}
 								{nextMonthStartDays.map(id => (

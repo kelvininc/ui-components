@@ -2,8 +2,10 @@ import { EventEmitter } from '@stencil/core';
 import { ITextField } from '../text-field/text-field.types';
 import { EAbsoluteTimePickerMode, ETooltipPosition, ITimePickerTimezone, ITimezoneOffset, SelectedTimestamp } from '../../types';
 import { ComputePositionConfig } from '@floating-ui/dom';
+import { ITestId } from '../../utils/types';
 
-export interface IAbsoluteTimePickerDropdown {
+/** Properties of `kv-absolute-time-picker-dropdown`. */
+export interface IAbsoluteTimePickerDropdown extends ITestId {
 	/** (optional) Defines if the calendar is in single date or range mode */
 	mode?: EAbsoluteTimePickerMode;
 	/** (optional) Enables the back button displayed on top */
