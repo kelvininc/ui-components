@@ -1,8 +1,10 @@
 import { ComputePositionConfig } from '@floating-ui/dom';
 import { ETooltipPosition, ICustomCss } from '../../types';
 import { HostAttributes } from '@stencil/core/internal';
+import { ITestId } from '../../utils/types';
 
-export interface ITooltip extends ICustomCss {
+/** Properties of `kv-tooltip`. */
+export interface ITooltip extends ICustomCss, ITestId {
 	/** (optional) Text of tooltip */
 	text: string;
 	/** (optional) Position of tooltip */

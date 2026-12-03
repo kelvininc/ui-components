@@ -10,6 +10,7 @@ import { getClassMap } from '../../utils/css-class.helper';
 import { mergeComputePositionConfigs } from '../../utils/floating-ui.helper';
 import { TOOLTIP_Z_INDEX } from '../../globals/config';
 import { HostAttributes } from '@stencil/core/internal';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part content - The tooltip content.
@@ -43,6 +44,8 @@ export class KvTooltip implements ITooltip {
 	@Prop({ reflect: true }) customClass?: CustomCssClass = '';
 	/** @inheritdoc */
 	@Prop({ reflect: true }) customStyle?: HostAttributes['style'];
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** The Host's element reference */
 	@Element() el: HTMLKvTooltipElement;
@@ -98,6 +101,7 @@ export class KvTooltip implements ITooltip {
 		this.showTooltip = false;
 	}
 
+	/** Renders the slotted content and, while hovered and there is `text` or `tooltip-text` slot content, a portal with the tooltip next to it. */
 	render() {
 		const tooltipSlotElement = this.getTooltipSlotElement();
 
@@ -156,6 +160,7 @@ export class KvTooltip implements ITooltip {
 								this.hoverTooltip = false;
 								this.hideTooltipHandler();
 							}}
+							{...getTestIdAttributes(this.testId, 'content')}
 						>
 							{tooltipSlotElement && <div innerHTML={tooltipSlotElement.innerHTML}></div>}
 						</kv-tooltip-text>

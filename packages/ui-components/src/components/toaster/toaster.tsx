@@ -4,7 +4,9 @@ import { isEmpty } from 'lodash-es';
 import { EToasterType, EToasterIconTypeClass, IToaster, IToasterEvents } from './toaster.types';
 import { TOASTER_ANIMATION_DURATION, TYPE_ICONS } from './toaster.config';
 import { EActionButtonType, EComponentSize, EIconName } from '../../types';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Toast notification with a type icon, a message and an optional description; it can close itself after `ttl` milliseconds and fades in and out. */
 @Component({
 	tag: 'kv-toaster',
 	styleUrl: 'toaster.scss',
@@ -21,6 +23,8 @@ export class KvToaster implements IToaster, IToasterEvents {
 	@Prop({ reflect: true }) ttl?: number;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) closable: boolean = true;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 	/** @inheritdoc */
 	@Event() clickCloseButton: EventEmitter<MouseEvent>;
 	/** @inheritdoc */
@@ -97,6 +101,7 @@ export class KvToaster implements IToaster, IToasterEvents {
 		this.clearTTL();
 	}
 
+	/** Renders the type icon, the header and optional description, the default slot and, when `closable`, the close button. */
 	render() {
 		return (
 			<Host>
@@ -113,7 +118,9 @@ export class KvToaster implements IToaster, IToasterEvents {
 						<kv-icon name={this.iconType.icon}></kv-icon>
 					</div>
 					<div class="message-content">
-						<span class="main-message">{this.header}</span>
+						<span class="main-message" {...getTestIdAttributes(this.testId, 'message')}>
+							{this.header}
+						</span>
 						{!isEmpty(this.description) && <span class="secondary-message">{this.description}</span>}
 					</div>
 					<slot></slot>
@@ -125,6 +132,7 @@ export class KvToaster implements IToaster, IToasterEvents {
 							type={EActionButtonType.Text}
 							icon={EIconName.Close}
 							onClick={this.onCloseClick}
+							{...getTestIdAttributes(this.testId, 'close')}
 						/>
 					)}
 				</div>

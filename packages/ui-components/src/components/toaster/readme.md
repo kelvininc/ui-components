@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Toast notification with a type icon, a message and an optional description; it can close itself after `ttl` milliseconds and fades in and out.
+
 ## Usage
 
 ### React
@@ -35,13 +39,14 @@ export const ToasterExample: React.FC = () => (
 
 ## Properties
 
-| Property              | Attribute     | Description                                       | Type                                                                                      | Default     |
-| --------------------- | ------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------- |
-| `closable`            | `closable`    | (optional) If true the toaster has a close button | `boolean`                                                                                 | `true`      |
-| `description`         | `description` | (optional) Secondary message to display           | `string`                                                                                  | `undefined` |
-| `header` _(required)_ | `header`      | (required) Main message to display                | `string`                                                                                  | `undefined` |
-| `ttl`                 | `ttl`         | (optional) Time to live of the toaster            | `number`                                                                                  | `undefined` |
-| `type` _(required)_   | `type`        | (required) Type of toaster                        | `EToasterType.Error \| EToasterType.Info \| EToasterType.Success \| EToasterType.Warning` | `undefined` |
+| Property              | Attribute      | Description                                                                                                                                    | Type                                                                                      | Default     |
+| --------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------- |
+| `closable`            | `closable`     | (optional) If true the toaster has a close button                                                                                              | `boolean`                                                                                 | `true`      |
+| `description`         | `description`  | (optional) Secondary message to display                                                                                                        | `string`                                                                                  | `undefined` |
+| `header` _(required)_ | `header`       | (required) Main message to display                                                                                                             | `string`                                                                                  | `undefined` |
+| `testId`              | `data-test-id` | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. | `string`                                                                                  | `undefined` |
+| `ttl`                 | `ttl`          | (optional) Time to live of the toaster                                                                                                         | `number`                                                                                  | `undefined` |
+| `type` _(required)_   | `type`         | (required) Type of toaster                                                                                                                     | `EToasterType.Error \| EToasterType.Info \| EToasterType.Success \| EToasterType.Warning` | `undefined` |
 
 
 ## Events

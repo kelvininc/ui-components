@@ -1,5 +1,6 @@
 import { EventEmitter } from '@stencil/core';
 import { EIconName } from '../icon/icon.types';
+import { ITestId } from '../../utils/types';
 
 export enum EToasterType {
 	Info = 'info',
@@ -12,7 +13,8 @@ export interface EToasterIconTypeClass {
 	icon: EIconName;
 }
 
-export interface IToaster {
+/** Properties of `kv-toaster`. */
+export interface IToaster extends ITestId {
 	/** (required) Main message to display */
 	header: string;
 	/** (optional) Secondary message to display */
