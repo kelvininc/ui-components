@@ -1,5 +1,6 @@
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { KvRadio } from '../radio';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('radio control defaults', () => {
 	it('keeps a radio role when controlType is explicitly undefined', async () => {
@@ -168,6 +169,63 @@ describe('Radio Button (unit tests)', () => {
 
 			expect(onCheckedChange).toHaveBeenCalledTimes(1);
 			expect(repeat.defaultPrevented).toBe(true);
+		});
+	});
+});
+
+describe('Radio (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvRadio],
+				html: '<kv-radio label="Option"></kv-radio>'
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvRadio],
+				html: '<kv-radio data-test-id="radio" label="Option"></kv-radio>'
+			});
+		});
+
+		it('should derive the input and label ids', () => {
+			expect(getTestIds(page.root)).toEqual(['radio-input', 'radio-label']);
+			expect(queryTestId(page.root, 'radio-input').classList.contains('radio-container')).toBe(true);
+			expect(queryTestId(page.root, 'radio-label').getAttribute('part')).toBe('label');
+			expect(queryTestId(page.root, 'radio-label').textContent).toBe('Option');
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-input', 'other-label']);
+			});
+		});
+	});
+
+	describe('when the host has a test id and no label', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvRadio],
+				html: '<kv-radio data-test-id="radio"></kv-radio>'
+			});
+		});
+
+		it('should only derive the input id', () => {
+			expect(getTestIds(page.root)).toEqual(['radio-input']);
 		});
 	});
 });

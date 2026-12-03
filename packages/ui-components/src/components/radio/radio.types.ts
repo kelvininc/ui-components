@@ -1,7 +1,9 @@
 import { EventEmitter } from '@stencil/core';
 import { EComponentSize } from '../../types';
+import { ITestId } from '../../utils/types';
 
-export interface IRadio {
+/** Properties of `kv-radio`. */
+export interface IRadio extends ITestId {
 	/** (optional) The label text for the radio. */
 	label?: string;
 	/** (optional) Sets this component item to a different styling configuration */
@@ -14,9 +16,17 @@ export interface IRadio {
 	accessibleLabel?: string;
 	/** Elements describing the control, including help in an ancestor tree. Clear with an empty array. */
 	accessibleDescriptionElements?: readonly Element[];
-	/** @internal What the control is to assistive tech. Default: `radio` */
+	/**
+	 * What the control is to assistive tech. Default: `radio`
+	 *
+	 * @internal
+	 */
 	controlType?: ERadioControlType;
-	/** @internal With `controlType` `checkbox`, reports the mixed state. Default: false */
+	/**
+	 * With `controlType` `checkbox`, reports the mixed state. Default: false
+	 *
+	 * @internal
+	 */
 	indeterminate?: boolean;
 	/** (optional) If `true` Tab skips this radio. A radio group keeps one Tab stop (its selection, or the first option) and moves between options with the arrow keys. Default: false */
 	skipTabStop?: boolean;

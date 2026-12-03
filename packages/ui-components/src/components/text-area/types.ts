@@ -1,8 +1,10 @@
 import { EventEmitter } from '@stencil/core';
 import { EIconName } from '../icon/icon.types';
 import { EValidationState } from '../text-field/text-field.types';
+import { ITestId } from '../../utils/types';
 
-export interface ITextArea {
+/** Properties of `kv-text-area`. */
+export interface ITextArea extends ITestId {
 	/** (optional) Icon to show to the left of the text field */
 	icon?: EIconName;
 	/** (optional) The text to show inside the text area */

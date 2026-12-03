@@ -4,6 +4,7 @@ import { throttle } from 'lodash-es';
 import { EIconName } from '../icon/icon.types';
 import { DEFAULT_THROTTLE_WAIT } from '../../config';
 import { ISwitchButton, ISwitchButtonEvents } from './switch-button.types';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part icon-svg - The switch icon.
@@ -24,6 +25,8 @@ export class KvSwitchButton implements ISwitchButton, ISwitchButtonEvents {
 	@Prop({ reflect: true, mutable: true }) checked: boolean = false;
 	/** @inheritdoc */
 	@Prop() size: EComponentSize = EComponentSize.Large;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() switchChange: EventEmitter<boolean>;
@@ -42,6 +45,7 @@ export class KvSwitchButton implements ISwitchButton, ISwitchButtonEvents {
 		this.onSwitchClick = throttle(() => this.onStateChange(), DEFAULT_THROTTLE_WAIT);
 	}
 
+	/** Renders the switch button between the left and right slots. */
 	render() {
 		return (
 			<Host>
@@ -60,6 +64,7 @@ export class KvSwitchButton implements ISwitchButton, ISwitchButtonEvents {
 					}}
 					part="button"
 					onClick={this.onSwitchClick}
+					{...getTestIdAttributes(this.testId, 'input')}
 				>
 					<div class="icon-square" part="icon-square">
 						<kv-icon name={EIconName.CheckState} part="icon-svg" />

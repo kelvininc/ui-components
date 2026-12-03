@@ -4,6 +4,7 @@ import { DEFAULT_THROTTLE_WAIT } from '../../config';
 import { EComponentSize, EIconName } from '../../types';
 import { ERadioControlType, IRadio, IRadioEvents } from './radio.types';
 import { setAccessibleDescriptionElements } from '../../utils/accessible-description.helper';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part icon - The icon element.
@@ -34,6 +35,8 @@ export class KvRadio implements IRadio, IRadioEvents {
 	@Prop() indeterminate?: boolean = false;
 	/** @inheritdoc */
 	@Prop() skipTabStop?: boolean = false;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() checkedChange: EventEmitter<Event>;
@@ -74,6 +77,7 @@ export class KvRadio implements IRadio, IRadioEvents {
 		setAccessibleDescriptionElements(this.control, this.accessibleDescriptionElements);
 	}
 
+	/** Renders the focusable control with its icon (overridable through the `action-icon` slot) and the optional visible label. */
 	render() {
 		return (
 			<Host>
@@ -85,6 +89,7 @@ export class KvRadio implements IRadio, IRadioEvents {
 					}}
 					onClick={this.clickThrottler}
 					onKeyDown={this.onKeyDown}
+					{...getTestIdAttributes(this.testId, 'input')}
 				>
 					<div
 						class="circle"
@@ -101,7 +106,7 @@ export class KvRadio implements IRadio, IRadioEvents {
 					</div>
 					{this.label && (
 						// The control already carries the label as its name; this copy is for sight only
-						<span part="label" class="label" aria-hidden="true">
+						<span part="label" class="label" aria-hidden="true" {...getTestIdAttributes(this.testId, 'label')}>
 							{this.label}
 						</span>
 					)}

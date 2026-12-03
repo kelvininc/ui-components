@@ -63,6 +63,7 @@ export const RadioListItemExample: React.FC = () => (
 | `optionId` _(required)_         | `option-id`                       | (required) The unique id that serves as a key for this item                                                                                        | `number \| string`                             | `undefined`            |
 | `size`                          | `size`                            | (optional) Button's size                                                                                                                           | `EComponentSize.Large \| EComponentSize.Small` | `EComponentSize.Large` |
 | `skipTabStop`                   | `skip-tab-stop`                   | (optional) If `true` Tab skips this option's radio. A radio group keeps one Tab stop and moves between options with the arrow keys. Default: false | `boolean`                                      | `false`                |
+| `testId`                        | `data-test-id`                    | (optional) Test id of the option, set with the `data-test-id` attribute. Its radio and the description links get derived test ids.                 | `string`                                       | `undefined`            |
 
 
 ## Events
