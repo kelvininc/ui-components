@@ -1,7 +1,9 @@
 import { EventEmitter } from '@stencil/core';
 import { EIconName, IButton } from '../../types';
+import { ITestId } from '../../utils/types';
 
-export interface IActionButtonSplitConfig extends IButton, IButtonSplitEvents {
+/** Properties of `kv-action-button-split`, including the shared button props, its events and the test id. */
+export interface IActionButtonSplitConfig extends IButton, IButtonSplitEvents, ITestId {
 	/** (required) Right button icon symbol name */
 	splitIcon: EIconName;
 	/** (required) (required) Button's text */

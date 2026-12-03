@@ -1,8 +1,10 @@
 import { ChildType } from '@stencil/core/internal/index';
+import { ITestId } from '../../utils/types';
 
 export type RenderItemFunc = (index: number) => ChildType | Promise<ChildType> | ChildType[] | Promise<ChildType[]> | Promise<ChildType>[];
 
-export interface IVirtualizedList {
+/** Properties of `kv-virtualized-list`. */
+export interface IVirtualizedList extends ITestId {
 	/** (required) Defines the total number of items rendered in the list */
 	itemCount: number;
 	/** (required) Defines the estimated height in pixels of an item */

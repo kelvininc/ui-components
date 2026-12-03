@@ -3,7 +3,9 @@ import { VNode, Watch } from '@stencil/core/internal';
 import { clamp, debounce, throttle } from 'lodash-es';
 import { buildElement } from './virtualized-list.helper';
 import { IVirtualizedList, RenderItemFunc } from './virtualized-list.types';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Virtualized list of fixed-height items: only the items in the viewport, plus `overscanCount` on each side, are rendered. */
 @Component({
 	tag: 'kv-virtualized-list',
 	styleUrl: 'virtualized-list.scss',
@@ -20,6 +22,8 @@ export class KvVirtualizedList implements IVirtualizedList {
 	@Prop({ reflect: true }) renderItem: RenderItemFunc;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) overscanCount: number = 5;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	private containerElement: HTMLDivElement;
 
@@ -53,6 +57,7 @@ export class KvVirtualizedList implements IVirtualizedList {
 	}
 
 	@Watch('renderItem')
+	@Watch('testId')
 	renderItemHandle() {
 		this.updateVisibleElements();
 	}
@@ -126,7 +131,7 @@ export class KvVirtualizedList implements IVirtualizedList {
 				break;
 			}
 
-			elements.push(buildElement(index, itemkey, this.itemHeight, accumulator, this.renderItem));
+			elements.push(buildElement(index, itemkey, this.itemHeight, accumulator, this.renderItem, getTestIdAttributes(this.testId, 'item', itemkey)));
 			accumulator += this.itemHeight;
 		}
 
