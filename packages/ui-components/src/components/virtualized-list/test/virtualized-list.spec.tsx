@@ -63,4 +63,64 @@ describe('Virtualized List (test ids)', () => {
 			});
 		});
 	});
+
+	describe('when the collection changes with the same render callback', () => {
+		const keys = ['pump', 'valve'];
+		/** Renders a row's key; the same function for the whole test, so only the collection changes. */
+		const renderItem = (index: number) => <span>{keys[index]}</span>;
+		/** Reads the key of a row from the mutable `keys` list. */
+		const getItemKey = (index: number) => keys[index];
+
+		beforeEach(async () => {
+			keys.splice(0, keys.length, 'pump', 'valve');
+			page = await newSpecPage({
+				components: [KvVirtualizedList],
+				template: () => (
+					<kv-virtualized-list data-test-id="list" itemCount={keys.length} itemHeight={32} getItemKey={getItemKey} renderItem={renderItem}></kv-virtualized-list>
+				)
+			});
+		});
+
+		it('should drop the ids of rows whose key becomes ambiguous, and restore them when it no longer is', async () => {
+			keys.push('Pump');
+			page.root.itemCount = keys.length;
+			await page.waitForChanges();
+
+			expect(getTestIds(page.root)).toEqual(['list-item-valve']);
+
+			keys.pop();
+			page.root.itemCount = keys.length;
+			await page.waitForChanges();
+
+			expect(getTestIds(page.root)).toEqual(['list-item-pump', 'list-item-valve']);
+		});
+	});
+
+	describe('when a long list refreshes its viewport', () => {
+		const ITEM_COUNT = 1000;
+
+		it('should not read every key again', async () => {
+			const getItemKey = jest.fn((index: number) => `item-${index}`);
+			page = await newSpecPage({
+				components: [KvVirtualizedList],
+				template: () => (
+					<kv-virtualized-list
+						data-test-id="list"
+						itemCount={ITEM_COUNT}
+						itemHeight={32}
+						getItemKey={getItemKey}
+						renderItem={index => <span>{index}</span>}
+					></kv-virtualized-list>
+				)
+			});
+			getItemKey.mockClear();
+
+			// The refresh that scroll and resize run
+			(page.rootInstance as unknown as { updateVisibleElements: () => void }).updateVisibleElements();
+			await page.waitForChanges();
+
+			expect(getItemKey.mock.calls.length).toBeGreaterThan(0);
+			expect(getItemKey.mock.calls.length).toBeLessThan(ITEM_COUNT);
+		});
+	});
 });
