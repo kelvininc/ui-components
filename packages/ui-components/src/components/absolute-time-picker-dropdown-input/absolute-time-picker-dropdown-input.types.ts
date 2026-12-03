@@ -1,6 +1,7 @@
 import { EventEmitter } from '@stencil/core';
 import { EAbsoluteTimePickerMode, ITimePickerTimezone } from '../../types';
 import { IDateTimeInput } from '../date-time-input/date-time-input.types';
+import { ITestId } from '../../utils/types';
 
 export type SelectedTime = [number] | [number, number];
 export type SelectedTimeState = [] | [number] | [number, number];
@@ -22,7 +23,8 @@ export type IAbsoluteTimeDateTimeInputConfig = Omit<
 	'value' | 'dateFormat' | 'useInputMask' | 'inputMaskPattern' | 'forcedFocus' | 'inputStyleType' | 'disabled' | 'rightIcon'
 >;
 
-export interface IAbsoluteTimePickerDropdownInput {
+/** Properties of `kv-absolute-time-picker-dropdown-input`. */
+export interface IAbsoluteTimePickerDropdownInput extends ITestId {
 	/** (optional) Selected time in timestamp */
 	selectedTime?: SelectedTime | SelectedTimeState;
 	/** (optional) Timezone of the provided timestamp */

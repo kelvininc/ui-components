@@ -28,7 +28,9 @@ import {
 import { isEmpty, isNumber, merge } from 'lodash-es';
 import { getRangeCalendarDates, getRangeInputValues, getSingleCalendarDate, getSingleInputDate } from './absolute-time-picker-dropdown-input.utils';
 import { hasRangeChanged } from '../time-picker/time-picker.helper';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Date input field(s) for a single date or a from/to range that open a dropdown of calendars to pick the dates from. */
 @Component({
 	tag: 'kv-absolute-time-picker-dropdown-input',
 	styleUrl: 'absolute-time-picker-dropdown-input.scss',
@@ -59,6 +61,8 @@ export class KvAbsoluteTimePickerDropdownInput implements IAbsoluteTimePickerDro
 	@Prop({ reflect: false }) toInputConfig?: IAbsoluteTimeDateTimeInputConfig;
 	/** @inheritdoc */
 	@Prop({ reflect: false }) numberOfCalendars?: number = DEFAULT_NUMBER_OF_CALENDARS;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() selectedTimeChange: EventEmitter<SelectedTime>;
@@ -281,6 +285,7 @@ export class KvAbsoluteTimePickerDropdownInput implements IAbsoluteTimePickerDro
 		return [];
 	};
 
+	/** Renders the date input(s) as the dropdown action and the configured number of calendars in the dropdown list. */
 	render() {
 		const selectedDates = this.getSelectedCalendarDates();
 		const useFromInputInputMask = this.focusedInput === EInputSource.From;
@@ -302,12 +307,13 @@ export class KvAbsoluteTimePickerDropdownInput implements IAbsoluteTimePickerDro
 		return (
 			<Host>
 				{/* Closed on a click outside only, which commits the typed dates: it doesn't follow openStateChange */}
-				<kv-dropdown-base isOpen={this.isDropdownOpen} escapeClose={false} onClickOutside={this.handleCloseDropdown}>
+				<kv-dropdown-base isOpen={this.isDropdownOpen} escapeClose={false} onClickOutside={this.handleCloseDropdown} testId={this.testId}>
 					<slot name="dropdown-action" slot="action">
 						{this.mode === EAbsoluteTimePickerMode.Range ? (
 							<div class="time-range-input-container">
 								<kv-date-time-input
 									{...fromConfig}
+									{...getTestIdAttributes(this.testId, 'from')}
 									disabled={this.disabled}
 									inputStyleType={EDateTimeInputTypeStyle.MergedLeft}
 									value={this.rangeInputValues?.from}
@@ -320,6 +326,7 @@ export class KvAbsoluteTimePickerDropdownInput implements IAbsoluteTimePickerDro
 								/>
 								<kv-date-time-input
 									{...toConfig}
+									{...getTestIdAttributes(this.testId, 'to')}
 									disabled={this.disabled}
 									inputStyleType={EDateTimeInputTypeStyle.MergedRight}
 									value={this.rangeInputValues?.to}
@@ -337,6 +344,7 @@ export class KvAbsoluteTimePickerDropdownInput implements IAbsoluteTimePickerDro
 							<div class="single-input-container">
 								<kv-date-time-input
 									{...fromConfig}
+									{...getTestIdAttributes(this.testId, 'date')}
 									disabled={this.disabled}
 									value={this.singleTimeInputValue}
 									dateFormat={DATE_TIME_INPUT_DATE_FORMAT}
@@ -373,6 +381,7 @@ export class KvAbsoluteTimePickerDropdownInput implements IAbsoluteTimePickerDro
 										onChangeMonth={isSingleCalendar ? this.handleChangeMonth : isFirst ? this.handleClickBackMonth : this.handleClickForwardMonth}
 										onClickDate={this.onClickDate}
 										minDate={minimumCalendarDate}
+										{...getTestIdAttributes(this.testId, 'calendar', index)}
 									/>
 								);
 							})}

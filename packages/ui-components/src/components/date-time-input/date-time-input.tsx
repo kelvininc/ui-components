@@ -5,7 +5,9 @@ import { isEmpty, isNil, merge } from 'lodash-es';
 import { DATE_TIME_INPUTMASK_CONFIG, DEFAULT_DATE_FORMAT, DEFAULT_PLACEHOLDER, MAX_PENDING_VALUES } from './date-time-input.config';
 import { EDateTimeInputTypeStyle, IDateTimeInput, IDateTimeInputEvents } from './date-time-input.types';
 import Inputmask from 'inputmask';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Text input for a date and time, with an optional label, left and right icons, input mask and help text. */
 @Component({
 	tag: 'kv-date-time-input',
 	styleUrl: 'date-time-input.scss',
@@ -48,6 +50,8 @@ export class KvDateTimeInput implements IDateTimeInput, IDateTimeInputEvents {
 	@Prop({ reflect: true }) leftIcon?: EIconName;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) rightIcon?: EIconName;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	@State() focused = false;
 
@@ -179,6 +183,7 @@ export class KvDateTimeInput implements IDateTimeInput, IDateTimeInputEvents {
 		return (value || '').toString();
 	}
 
+	/** Renders the optional label, the input with its left and right icons and the help text. */
 	render() {
 		const id = this.el.getAttribute('id');
 		const value = this.currentValue;
@@ -186,7 +191,7 @@ export class KvDateTimeInput implements IDateTimeInput, IDateTimeInputEvents {
 		return (
 			<Host>
 				<div class="date-time-input-container">
-					{this.label && <kv-form-label label={this.label} required={this.required} />}
+					{this.label && <kv-form-label label={this.label} required={this.required} {...getTestIdAttributes(this.testId, 'label')} />}
 					<div
 						class={{
 							'input-container-wrapper': true,
@@ -235,6 +240,7 @@ export class KvDateTimeInput implements IDateTimeInput, IDateTimeInputEvents {
 									onBlur={this.onBlurHandler}
 									onFocus={this.onFocusHandler}
 									class={{ 'forced-focus': this.focused || this.forcedFocus }}
+									{...getTestIdAttributes(this.testId, 'input')}
 								/>
 								{this.rightIcon && (
 									<div
@@ -245,6 +251,7 @@ export class KvDateTimeInput implements IDateTimeInput, IDateTimeInputEvents {
 											'filled': !isEmpty(value)
 										}}
 										onClick={this.onRightIconClickHandler}
+										{...getTestIdAttributes(this.testId, 'action')}
 									>
 										<kv-icon
 											name={this.rightIcon}
@@ -261,7 +268,7 @@ export class KvDateTimeInput implements IDateTimeInput, IDateTimeInputEvents {
 						</div>
 						{this.inputStyleType === EDateTimeInputTypeStyle.MergedLeft && <div class="input-separator"></div>}
 					</div>
-					<kv-form-help-text helpText={this.helpText} state={this.state} />
+					<kv-form-help-text helpText={this.helpText} state={this.state} {...getTestIdAttributes(this.testId, 'help-text')} />
 				</div>
 			</Host>
 		);

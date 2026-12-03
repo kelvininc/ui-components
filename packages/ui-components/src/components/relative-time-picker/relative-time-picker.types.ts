@@ -1,5 +1,6 @@
 import { EventEmitter } from '@stencil/core';
 import { ICustomCss, ITimezoneOffset, SelectedTimestamp } from '../../types';
+import { ITestId } from '../../utils/types';
 import { DateTimeCalculation, IDateTimeRangeFormatter, ERelativeTimeRangeKey } from '../../utils/relative-time/relative-time.types';
 
 /**
@@ -7,7 +8,8 @@ import { DateTimeCalculation, IDateTimeRangeFormatter, ERelativeTimeRangeKey } f
  */
 export { EUnitReference, DateTimeCalculation, IDateTimeRangeFormatter } from '../../utils/relative-time/relative-time.types';
 
-export interface IRelativeTimePicker extends ICustomCss {
+/** Properties of `kv-relative-time-picker`. */
+export interface IRelativeTimePicker extends ICustomCss, ITestId {
 	/** (optional) Selected time range key */
 	selectedTimeKey?: string;
 	/** (optional) Selectable relative time options */

@@ -12,6 +12,15 @@ import { BOTTOM_OPTIONS_HEIGHT, MAX_HEIGHT, PADDING_SIZE, SELECT_OPTION_HEIGHT }
 import { CUSTOM_TIME_RANGE_KEY, DEFAULT_RELATIVE_TIME_OPTIONS_GROUPS } from '../../../utils/relative-time';
 import { ITimePickerRelativeTime, ITimePickerTimezone } from '../../relative-time-picker/relative-time-picker.types';
 import { ETimePickerView, SelectedTimestamp } from '../time-picker.types';
+import { KvDropdown } from '../../dropdown/dropdown';
+import { KvDropdownBase } from '../../dropdown-base/dropdown-base';
+import { KvPortal } from '../../portal/portal';
+import { KvTextField } from '../../text-field/text-field';
+import { KvRelativeTimePicker } from '../../relative-time-picker/relative-time-picker';
+import { KvTimePickerSelectOption } from '../../time-picker-select-option/time-picker-select-option';
+import { KvDateTimeInput } from '../../date-time-input/date-time-input';
+import { KvCalendar } from '../../calendar/calendar';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 const TIMEZONE: ITimePickerTimezone = { name: 'UTC', offset: 0 };
 const TOKYO_TIMEZONE: ITimePickerTimezone = { name: 'Asia/Tokyo', offset: 540 };
@@ -760,6 +769,108 @@ describe('KvTimePicker helpers', () => {
 		it('should handle empty or missing options', () => {
 			expect(getRelativeViewHeight([], false, false)).toEqual(2 * PADDING_SIZE);
 			expect(getRelativeViewHeight(undefined, false, false)).toEqual(2 * PADDING_SIZE);
+		});
+	});
+});
+
+describe('KvTimePicker (test ids)', () => {
+	const COMPONENTS = [
+		KvTimePicker,
+		KvDropdown,
+		KvDropdownBase,
+		KvPortal,
+		KvTextField,
+		KvRelativeTimePicker,
+		KvTimePickerSelectOption,
+		KvAbsoluteTimePicker,
+		KvDateTimeInput,
+		KvCalendar
+	];
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-time-picker isOpen showCalendar relativeTimePickerOptions={MOCK_RELATIVE_TIME_OPTIONS_GROUPS} displayTimezoneDropdown={false} />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.body)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => (
+					<kv-time-picker data-test-id="time" isOpen showCalendar relativeTimePickerOptions={MOCK_RELATIVE_TIME_OPTIONS_GROUPS} displayTimezoneDropdown={false} />
+				)
+			});
+		});
+
+		it('should derive the trigger ids from its own host id', () => {
+			expect(queryTestId(page.root, 'time-input').tagName).toBe('INPUT');
+		});
+
+		it('should derive the list id on the content moved into the portal', () => {
+			const list = queryTestId(page.body, 'time-list');
+
+			expect(list.closest('#kv-portal')).not.toBeNull();
+			expect(page.root.contains(list)).toBe(false);
+		});
+
+		it('should derive the relative, absolute, toggle and footer action ids inside the portal list', () => {
+			const list = queryTestId(page.body, 'time-list');
+
+			expect(queryTestId(list, 'time-relative').tagName).toBe('KV-RELATIVE-TIME-PICKER');
+			expect(queryTestId(list, 'time-absolute').tagName).toBe('KV-ABSOLUTE-TIME-PICKER');
+			expect(queryTestId(list, 'time-calendar-toggle').tagName).toBe('KV-SWITCH-BUTTON');
+			expect(queryTestId(list, 'time-cancel').getAttribute('text')).toBe('Cancel');
+			expect(queryTestId(list, 'time-apply').getAttribute('text')).toBe('Apply');
+		});
+
+		it('should chain the ids of the relative and absolute pickers', () => {
+			const list = queryTestId(page.body, 'time-list');
+
+			expect(queryTestId(list, 'time-relative-option-all-time').tagName).toBe('KV-TIME-PICKER-SELECT-OPTION');
+			expect(queryTestId(list, 'time-relative-custom-interval').tagName).toBe('KV-SELECT-OPTION');
+			expect(queryTestId(list, 'time-absolute-from-input').tagName).toBe('INPUT');
+			expect(queryTestId(list, 'time-absolute-calendar-1-next').classList.contains('navigator')).toBe(true);
+		});
+
+		it('should never repeat a test id', () => {
+			const testIds = getTestIds(page.body);
+
+			expect(new Set(testIds).size).toBe(testIds.length);
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update every derived id, in the portal too', () => {
+				const testIds = getTestIds(page.body);
+
+				expect(testIds).toEqual(
+					expect.arrayContaining([
+						'other-input',
+						'other-list',
+						'other-relative',
+						'other-relative-option-all-time',
+						'other-absolute',
+						'other-absolute-to-input',
+						'other-calendar-toggle',
+						'other-cancel',
+						'other-apply'
+					])
+				);
+				expect(testIds.filter(testId => testId.startsWith('time'))).toEqual([]);
+			});
 		});
 	});
 });

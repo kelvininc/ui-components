@@ -1,12 +1,14 @@
 import { EventEmitter } from '@stencil/core';
 import { EAbsoluteTimeError, EValidationState, SelectedRange } from '../../types';
+import { ITestId } from '../../utils/types';
 
 export enum EAbsoluteTimePickerMode {
 	Single = 'single',
 	Range = 'range'
 }
 
-export interface IAbsoluteTimePicker {
+/** Properties of `kv-absolute-time-picker`. */
+export interface IAbsoluteTimePicker extends ITestId {
 	/** (optional) Defines if the calendar is in single date or range mode */
 	mode?: EAbsoluteTimePickerMode;
 	/** (optional) Title displayed on top of the component, "Custom interval" by default or "Custom date" in single mode. An empty title hides it */
