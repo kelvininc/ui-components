@@ -182,12 +182,15 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		this.closeCreateForm(true);
 	}
 
+	/** The options built from `options`: every option, flattened and selectable, and the ones the list currently shows after search and filtering. */
 	@State() selectOptions: {
 		totalFlatten: ISelectOptionsWithChildren;
 		currentFlatten: ISelectOptionWithChildren[];
 		totalSelectable: ISelectOptionsWithChildren;
 		currentSelectable: ISelectOptionWithChildren[];
 		searchAvailable: boolean;
+		/** Option keys that slugify to another option's key, among every configured option, so no derived id names two options. */
+		ambiguousTestIdKeys: ReadonlySet<string>;
 	};
 	/** @inheritdoc */
 	@Prop({ mutable: true }) highlightedOption?: string;
@@ -316,6 +319,7 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		}
 	}
 
+	/** Rebuilds `selectOptions` from the options, the selection, the search and the highlight, and moves the highlight to an option the list still shows. */
 	buildSelectionOptions() {
 		const selectedCount = getSelectedCount(this.selectedOptions);
 		// The add option is only ever a row of the current list, so none of the totals count it
@@ -357,7 +361,9 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 			currentFlatten: selectCurrentFlattenOptions,
 			totalSelectable: selectSelectableOptions,
 			currentSelectable: selectCurrentSelectableOptions,
-			searchAvailable
+			searchAvailable,
+			// Every configured option counts, listed or not, so a search or filter can't change which option an id names
+			ambiguousTestIdKeys: getAmbiguousTestIdKeys(this.getAllOptionValues(this.options))
 		};
 	}
 
@@ -864,6 +870,10 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		</div>
 	);
 
+	/** Every option value in `options`, nested options included, whether or not the list currently shows it. */
+	private getAllOptionValues = (options: ISelectMultiOptions = {}): string[] =>
+		Object.values(options).flatMap(({ value, options: children }) => [value, ...this.getAllOptionValues(children)]);
+
 	private getOptionTestIdAttributes = ({ value, customAttributes }: ISelectOptionWithChildren, ambiguousKeys: ReadonlySet<string>) => {
 		// The add option row is part of the list; it gets a role-based id rather than one from its generated value
 		if (isAddOption(value)) {
@@ -875,7 +885,7 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 
 	private renderOptions = (): HTMLKvVirtualizedListElement => {
 		const items = this.selectOptions.currentFlatten;
-		const ambiguousKeys = getAmbiguousTestIdKeys(items.map(({ value }) => value));
+		const ambiguousKeys = this.selectOptions.ambiguousTestIdKeys;
 
 		return (
 			<kv-virtualized-list
