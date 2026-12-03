@@ -1,7 +1,7 @@
 import { Component, h, Prop, Host, Event, EventEmitter } from '@stencil/core';
 import { IToggleSwitch, IToggleSwitchEvents, IToggleSwitchOption } from './toggle-switch.types';
 import { EComponentSize } from '../../types';
-import { getItemTestIdAttributes } from '../../utils/test-id.helper';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part toggle-switch-option-container - Container of toggle options.
@@ -30,6 +30,8 @@ export class KvToggleSwitch implements IToggleSwitch, IToggleSwitchEvents {
 
 	/** Renders a `kv-toggle-button` per option, checking the selected one. */
 	render() {
+		const ambiguousOptionKeys = getAmbiguousTestIdKeys(this.options.map(({ value }) => value));
+
 		return (
 			<Host>
 				<div class="toggle-switch-container">
@@ -48,7 +50,7 @@ export class KvToggleSwitch implements IToggleSwitch, IToggleSwitchEvents {
 							checked={this.selectedOption === option.value}
 							disabled={this.disabled || this.disabledButtons[option.value] || option.disabled}
 							customAttributes={option.customAttributes}
-							{...getItemTestIdAttributes(this.testId, 'option', option.value, option.customAttributes)}
+							{...getItemTestIdAttributes(this.testId, 'option', option.value, option.customAttributes, ambiguousOptionKeys)}
 						/>
 					))}
 				</div>

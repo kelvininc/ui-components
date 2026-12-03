@@ -296,13 +296,59 @@ describe('Multi Select Dropdown (test ids)', () => {
 			expect(queryTestId(list, 'assets-option-valve').getAttribute('value')).toBe('valve');
 		});
 
-		it('should derive the ids of the option checkboxes', () => {
-			expect(queryTestId(page.body, 'assets-option-pump-checkbox').tagName).toBe('KV-CHECKBOX');
+		it('should derive no ids inside the options', () => {
+			const option = queryTestId(page.body, 'assets-option-pump');
+
+			expect(option.shadowRoot.querySelector('kv-checkbox')).not.toBeNull();
+			expect(getTestIds(option)).toEqual([]);
 		});
 
 		it('should never repeat a test id', () => {
 			const testIds = getTestIds(page.body);
 
+			expect(new Set(testIds).size).toBe(testIds.length);
+		});
+	});
+
+	describe('when an option value starts with another option value', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: TEST_ID_COMPONENTS,
+				template: () => (
+					<kv-multi-select-dropdown
+						data-test-id="assets"
+						options={{ pump: { label: 'Pump', value: 'pump' }, pumpCheckbox: { label: 'Pump checkbox', value: 'pump-checkbox' } }}
+					/>
+				)
+			});
+		});
+
+		it('should give each option its own id and never repeat one', () => {
+			const testIds = getTestIds(page.body);
+
+			expect(testIds.filter(testId => testId.startsWith('assets-option-'))).toEqual(['assets-option-pump', 'assets-option-pump-checkbox']);
+			expect(queryTestId(page.body, 'assets-option-pump-checkbox').getAttribute('value')).toBe('pump-checkbox');
+			expect(new Set(testIds).size).toBe(testIds.length);
+		});
+	});
+
+	describe('when two option values only differ in case', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: TEST_ID_COMPONENTS,
+				template: () => (
+					<kv-multi-select-dropdown
+						data-test-id="assets"
+						options={{ upper: { label: 'Pump', value: 'Pump' }, lower: { label: 'pump', value: 'pump' }, valve: { label: 'Valve', value: 'valve' } }}
+					/>
+				)
+			});
+		});
+
+		it('should give neither of them a derived id, so no id names two options', () => {
+			const testIds = getTestIds(page.body);
+
+			expect(testIds.filter(testId => testId.startsWith('assets-option-'))).toEqual(['assets-option-valve']);
 			expect(new Set(testIds).size).toBe(testIds.length);
 		});
 	});

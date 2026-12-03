@@ -26,7 +26,7 @@ import { isEmpty } from 'lodash-es';
 import { getClassMap } from '../../utils/css-class.helper';
 import { ITimezoneOffset, SelectedTimestamp } from '../time-picker/time-picker.types';
 import { CUSTOM_TIME_RANGE_KEY, DEFAULT_RELATIVE_TIME_OPTIONS_GROUPS } from '../../utils/relative-time';
-import { getTestIdAttributes } from '../../utils/test-id.helper';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes, getTestIdAttributes } from '../../utils/test-id.helper';
 
 /** Lists grouped relative time ranges to choose from, with optional custom interval and timezone selection. */
 @Component({
@@ -185,6 +185,8 @@ export class KvRelativeTimePicker implements IRelativeTimePicker, IRelativeTimeP
 
 	/** Renders the groups of relative time options and, when enabled, the custom interval option and the timezone dropdown. */
 	render() {
+		const ambiguousOptionKeys = getAmbiguousTestIdKeys(this.relativeTimeOptions.flat().map(({ value }) => value));
+
 		return (
 			<Host>
 				<div
@@ -217,7 +219,7 @@ export class KvRelativeTimePicker implements IRelativeTimePicker, IRelativeTimeP
 										description={description}
 										selected={value === this.selectedTimeKey}
 										onItemSelected={detail => this.onSelectRelativeOption(detail, range)}
-										{...getTestIdAttributes(this.testId, 'option', value)}
+										{...getItemTestIdAttributes(this.testId, 'option', value, undefined, ambiguousOptionKeys)}
 									/>
 								))}
 							</div>
