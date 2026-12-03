@@ -12,7 +12,9 @@ import { EActionButtonType } from '../action-button/action-button.types';
 import { EComponentSize, ETooltipPosition, ITimePickerTimezone, ITimezoneOffset, SelectedTimestamp } from '../../types';
 import { IAbsoluteTimePickerDropdown, IAbsoluteTimePickerDropdownEvents } from './absolute-time-picker-dropdown.types';
 import { getSelectedTimestampDates, getFormattedSelectedDates, isAbsoluteTimePickerFilled, getAbsoluteTimePickerError } from './absolute-time-picker-dropdown.utils';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Dropdown that opens an absolute time picker to choose a date or a date range, committed with an Apply action. */
 @Component({
 	tag: 'kv-absolute-time-picker-dropdown',
 	styleUrl: 'absolute-time-picker-dropdown.scss',
@@ -47,6 +49,8 @@ export class KvAbsoluteTimePickerDropdown implements IAbsoluteTimePickerDropdown
 	@Prop({ reflect: true }) disabled: boolean = false;
 	/** @inheritdoc */
 	@Prop({ reflect: false, mutable: true }) dropdownOpen: boolean = false;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	// Defines the calendar initial date if needed
 	@State() calendarInitialDate: string = this.initialDate;
@@ -166,6 +170,7 @@ export class KvAbsoluteTimePickerDropdown implements IAbsoluteTimePickerDropdown
 		}
 	};
 
+	/** Renders the dropdown with the absolute time picker and a footer with Cancel and Apply actions; Apply is disabled while the selection is incomplete, invalid or unchanged. */
 	render() {
 		const dropdownPositionConfig = this.dropdownPositionOptions;
 		const inputConfig = this.getInputConfig();
@@ -186,6 +191,7 @@ export class KvAbsoluteTimePickerDropdown implements IAbsoluteTimePickerDropdown
 					inputConfig={inputConfig}
 					options={dropdownPositionConfig}
 					disabled={this.disabled}
+					testId={this.testId}
 				>
 					<div class="absolute-time-content">
 						<kv-absolute-time-picker
@@ -201,16 +207,24 @@ export class KvAbsoluteTimePickerDropdown implements IAbsoluteTimePickerDropdown
 							calendarInputMaxDate={getCalendarLimitDateFormatted(this.calendarInputMaxDate, timezoneName, CALENDAR_INPUT_MAX_DATE)}
 							// An emptied or partly typed input is not the date the error is about
 							error={this.hasInvalidDateInput ? undefined : error}
+							{...getTestIdAttributes(this.testId, 'absolute')}
 						/>
 						<div class="footer">
 							<div class="actions">
-								<kv-action-button-text type={EActionButtonType.Tertiary} size={EComponentSize.Small} text="Cancel" onClickButton={this.onClickCancel} />
+								<kv-action-button-text
+									type={EActionButtonType.Tertiary}
+									size={EComponentSize.Small}
+									text="Cancel"
+									onClickButton={this.onClickCancel}
+									{...getTestIdAttributes(this.testId, 'cancel')}
+								/>
 								<kv-action-button-text
 									type={EActionButtonType.Primary}
 									size={EComponentSize.Small}
 									text="Apply"
 									disabled={isApplyDisabled}
 									onClickButton={this.onClickApply}
+									{...getTestIdAttributes(this.testId, 'apply')}
 								/>
 							</div>
 						</div>

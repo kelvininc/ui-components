@@ -5,6 +5,9 @@ import { EAbsoluteTimePickerMode, ERelativeTimeInputMode, IAbsoluteSelectedRange
 import { getCustomIntervalTitle, getTypedSelection, parseTypedDateTime } from '../absolute-time-picker.helper';
 import { DEFAULT_HEADER_TITLE, SINGLE_DATE_HEADER_TITLE } from '../absolute-time-picker.config';
 import { EAbsoluteTimeError } from '../../absolute-time-picker-dropdown/absolute-time-picker-dropdown.types';
+import { KvDateTimeInput } from '../../date-time-input/date-time-input';
+import { KvCalendar } from '../../calendar/calendar';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 /**
  * Simulates typing in a date-time input. `kv-date-time-input` is not registered in these spec pages, so
@@ -432,6 +435,112 @@ describe('Absolute Time Picker helpers', () => {
 			[EAbsoluteTimePickerMode.Range, { from: '03-03-2023 1', to: B, single: '' }, undefined]
 		])('in %s mode with %p should resolve %p', (mode, typedDates, expected) => {
 			expect(format(getTypedSelection(mode, typedDates))).toEqual(expected);
+		});
+	});
+});
+
+describe('Absolute Time Picker (test ids)', () => {
+	const COMPONENTS = [KvAbsoluteTimePicker, KvDateTimeInput, KvCalendar];
+	let page: SpecPage;
+
+	/** The test ids without the calendar day ids, whose dates depend on the month shown. */
+	const withoutDays = (testIds: string[]): string[] => testIds.filter(testId => !testId.includes('-day-'));
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-absolute-time-picker initialDate="2023-03-03" displayBackButton />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id in range mode', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-absolute-time-picker data-test-id="absolute" initialDate="2023-03-03" displayBackButton />
+			});
+		});
+
+		it('should derive the back, inputs and calendars ids, chained into the children', () => {
+			expect(withoutDays(getTestIds(page.root))).toEqual([
+				'absolute-back',
+				'absolute-from',
+				'absolute-from-label',
+				'absolute-from-input',
+				'absolute-from-help-text',
+				'absolute-to',
+				'absolute-to-label',
+				'absolute-to-input',
+				'absolute-to-help-text',
+				'absolute-calendar-0',
+				'absolute-calendar-0-prev',
+				'absolute-calendar-0-title',
+				'absolute-calendar-0-next',
+				'absolute-calendar-1',
+				'absolute-calendar-1-prev',
+				'absolute-calendar-1-title',
+				'absolute-calendar-1-next'
+			]);
+		});
+
+		it('should put each id on the right element', () => {
+			expect(queryTestId(page.root, 'absolute-back').classList.contains('navigate-back')).toBe(true);
+			expect(queryTestId(page.root, 'absolute-from').getAttribute('input-name')).toBe('from-input');
+			expect(queryTestId(page.root, 'absolute-to').getAttribute('input-name')).toBe('to-input');
+			expect(queryTestId(page.root, 'absolute-from-input').tagName).toBe('INPUT');
+			expect(queryTestId(page.root, 'absolute-calendar-0').tagName).toBe('KV-CALENDAR');
+			expect(queryTestId(page.root, 'absolute-calendar-1').tagName).toBe('KV-CALENDAR');
+		});
+
+		it('should derive the day ids of each calendar month', () => {
+			const testIds = getTestIds(page.root);
+
+			expect(testIds).toContain('absolute-calendar-0-day-2023-03-03');
+			expect(testIds).toContain('absolute-calendar-1-day-2023-04-30');
+		});
+
+		it('should never repeat a test id', () => {
+			const testIds = getTestIds(page.root);
+
+			expect(new Set(testIds).size).toBe(testIds.length);
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update every derived id', () => {
+				const testIds = getTestIds(page.root);
+
+				expect(testIds).toEqual(expect.arrayContaining(['other-back', 'other-from-input', 'other-to-input', 'other-calendar-0-prev', 'other-calendar-1-day-2023-04-01']));
+				expect(testIds.filter(testId => testId.startsWith('absolute'))).toEqual([]);
+			});
+		});
+	});
+
+	describe('when the host has a test id in single mode', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-absolute-time-picker data-test-id="absolute" mode={EAbsoluteTimePickerMode.Single} initialDate="2023-03-03" />
+			});
+		});
+
+		it('should derive the date input id instead of the range inputs', () => {
+			const testIds = withoutDays(getTestIds(page.root));
+
+			expect(testIds.slice(0, 4)).toEqual(['absolute-date', 'absolute-date-label', 'absolute-date-input', 'absolute-date-help-text']);
+			expect(testIds).not.toContain('absolute-from');
+			expect(testIds).not.toContain('absolute-to');
+			expect(testIds).not.toContain('absolute-back');
 		});
 	});
 });

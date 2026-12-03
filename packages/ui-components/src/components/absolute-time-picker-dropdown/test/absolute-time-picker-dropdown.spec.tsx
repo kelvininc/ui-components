@@ -4,6 +4,14 @@ import { getAbsoluteTimePickerError } from '../absolute-time-picker-dropdown.uti
 import { EAbsoluteTimeError, EAbsoluteTimePickerMode } from '../../../types';
 import { h } from '@stencil/core';
 import type { SelectedTimestamp } from '../../../types';
+import { KvDropdown } from '../../dropdown/dropdown';
+import { KvDropdownBase } from '../../dropdown-base/dropdown-base';
+import { KvPortal } from '../../portal/portal';
+import { KvTextField } from '../../text-field/text-field';
+import { KvAbsoluteTimePicker } from '../../absolute-time-picker/absolute-time-picker';
+import { KvDateTimeInput } from '../../date-time-input/date-time-input';
+import { KvCalendar } from '../../calendar/calendar';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe.each([EAbsoluteTimePickerMode.Single, EAbsoluteTimePickerMode.Range])('Absolute Time Picker Dropdown prop updates (%s)', mode => {
 	let page: SpecPage;
@@ -166,6 +174,74 @@ describe('Absolute Time Picker Dropdown helpers', () => {
 
 		it('should not check a limit that is not set', () => {
 			expect(getAbsoluteTimePickerError([-1000], EAbsoluteTimePickerMode.Single, {})).toBeUndefined();
+		});
+	});
+});
+
+describe('Absolute Time Picker Dropdown (test ids)', () => {
+	const COMPONENTS = [KvAbsoluteTimePickerDropdown, KvDropdown, KvDropdownBase, KvPortal, KvTextField, KvAbsoluteTimePicker, KvDateTimeInput, KvCalendar];
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-absolute-time-picker-dropdown initialDate="2023-03-03" dropdownOpen />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.body)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-absolute-time-picker-dropdown data-test-id="picker" initialDate="2023-03-03" dropdownOpen />
+			});
+		});
+
+		it('should derive the trigger ids from its own host id', () => {
+			expect(queryTestId(page.root, 'picker-input').tagName).toBe('INPUT');
+		});
+
+		it('should derive the list id on the content moved into the portal', () => {
+			const list = queryTestId(page.body, 'picker-list');
+
+			expect(list.closest('#kv-portal')).not.toBeNull();
+			expect(page.root.contains(list)).toBe(false);
+		});
+
+		it('should derive the absolute picker and footer action ids inside the portal list', () => {
+			const list = queryTestId(page.body, 'picker-list');
+
+			expect(queryTestId(list, 'picker-absolute').tagName).toBe('KV-ABSOLUTE-TIME-PICKER');
+			expect(queryTestId(list, 'picker-absolute-date-input').tagName).toBe('INPUT');
+			expect(queryTestId(list, 'picker-absolute-calendar-1-next').classList.contains('navigator')).toBe(true);
+			expect(queryTestId(list, 'picker-cancel').getAttribute('text')).toBe('Cancel');
+			expect(queryTestId(list, 'picker-apply').getAttribute('text')).toBe('Apply');
+		});
+
+		it('should never repeat a test id', () => {
+			const testIds = getTestIds(page.body);
+
+			expect(new Set(testIds).size).toBe(testIds.length);
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update every derived id, in the portal too', () => {
+				const testIds = getTestIds(page.body);
+
+				expect(testIds).toEqual(expect.arrayContaining(['other-input', 'other-list', 'other-absolute', 'other-absolute-date-input', 'other-cancel', 'other-apply']));
+				expect(testIds.filter(testId => testId.startsWith('picker'))).toEqual([]);
+			});
 		});
 	});
 });
