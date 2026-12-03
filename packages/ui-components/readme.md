@@ -10,6 +10,10 @@ Our Storybook is publicly available [here](https://kelvininc.github.io/ui-compon
 
 If you are upgrading to the new design token system, please refer to the [Migration Guide](./MIGRATION.md) for detailed instructions on how to update your application.
 
+## Test IDs
+
+Set `data-test-id` on a component and it derives stable test ids for its internal elements, such as `<id>-footer-next` or `<id>-option-<value>`. See [Test IDs](./TEST_IDS.md) for the convention and the full list.
+
 ## Technological Stack
 
 -   Development: [StencilJS](https://stenciljs.com/docs/introduction)
