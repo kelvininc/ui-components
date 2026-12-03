@@ -1,6 +1,7 @@
 import { EventEmitter } from '@stencil/core';
 import { EBadgeType, EIconName, ETagState } from '../../types';
 import { ETabItemType } from '../tab-item/tab-item.types';
+import { ITestId } from '../../utils/types';
 
 export interface ITabNavigationItem {
 	tabKey: number | string;
@@ -24,7 +25,8 @@ export type ISelectedTabIndicatorConfig = {
 	width: string;
 };
 
-export interface ITabNavigationConfig {
+/** Properties of `kv-tab-navigation`. */
+export interface ITabNavigationConfig extends ITestId {
 	/** (required) The tab items to render in this component */
 	tabs: ITabNavigationItem[];
 	/** (optional) The currently selected tab key */

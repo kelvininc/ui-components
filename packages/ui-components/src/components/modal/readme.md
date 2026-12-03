@@ -38,6 +38,7 @@ export const ModalOverlayExample: React.FC = (args: ModalOverlayProps) => {
 | `headerTitle`     | `header-title`      | (optional) Defines the modal title label                                                                                                                                                | `string`                            | `undefined` |
 | `showCloseButton` | `show-close-button` | (optional) Defines if the modal shows the close button                                                                                                                                  | `boolean`                           | `true`      |
 | `showOverlay`     | `show-overlay`      | (optional) Defines if the modal has an overlay background                                                                                                                               | `boolean`                           | `true`      |
+| `testId`          | `data-test-id`      | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.                                          | `string`                            | `undefined` |
 
 
 ## Events

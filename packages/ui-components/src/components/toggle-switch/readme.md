@@ -5,13 +5,14 @@
 
 ## Properties
 
-| Property          | Attribute          | Description                                                                 | Type                                           | Default                |
-| ----------------- | ------------------ | --------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------- |
-| `disabled`        | `disabled`         | (optional) If `true` all toggle buttons will be disabled                    | `boolean`                                      | `false`                |
-| `disabledButtons` | `disabled-buttons` | (optional) A record with the button's key and its individual disabled state | `{ [x: string]: boolean; }`                    | `{}`                   |
-| `options`         | `options`          | (optional) List of toggle switch options                                    | `IToggleSwitchOption[]`                        | `[]`                   |
-| `selectedOption`  | `selected-option`  | (optional) Toggle switch selected option key                                | `string`                                       | `''`                   |
-| `size`            | `size`             | (optional) Sets the size for all toggle buttons                             | `EComponentSize.Large \| EComponentSize.Small` | `EComponentSize.Small` |
+| Property          | Attribute          | Description                                                                                                                                    | Type                                           | Default                |
+| ----------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------- |
+| `disabled`        | `disabled`         | (optional) If `true` all toggle buttons will be disabled                                                                                       | `boolean`                                      | `false`                |
+| `disabledButtons` | `disabled-buttons` | (optional) A record with the button's key and its individual disabled state                                                                    | `{ [x: string]: boolean; }`                    | `{}`                   |
+| `options`         | `options`          | (optional) List of toggle switch options                                                                                                       | `IToggleSwitchOption[]`                        | `[]`                   |
+| `selectedOption`  | `selected-option`  | (optional) Toggle switch selected option key                                                                                                   | `string`                                       | `''`                   |
+| `size`            | `size`             | (optional) Sets the size for all toggle buttons                                                                                                | `EComponentSize.Large \| EComponentSize.Small` | `EComponentSize.Small` |
+| `testId`          | `data-test-id`     | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. | `string`                                       | `undefined`            |
 
 
 ## Events

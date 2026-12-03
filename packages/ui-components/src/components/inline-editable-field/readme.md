@@ -5,14 +5,19 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Makes its single slotted element editable in place, with discard and save actions shown while editing.
+
 ## Properties
 
-| Property      | Attribute     | Description                                                                                                                                                                                                        | Type      | Default              |
-| ------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------- | -------------------- |
-| `disabled`    | `disabled`    | Indicates whether the editable field is disabled.                                                                                                                                                                  | `boolean` | `undefined`          |
-| `maxLength`   | `max-length`  | The maximum length of the editable field.                                                                                                                                                                          | `number`  | `DEFAULT_MAX_LENGTH` |
-| `placeholder` | `placeholder` | Text displayed when the field has no value. Visible only when the slot is empty and the field is not in edit mode. Empty saves are not allowed: clearing all content and confirming reverts to the previous value. | `string`  | `undefined`          |
-| `value`       | `value`       | The value of the field.                                                                                                                                                                                            | `string`  | `undefined`          |
+| Property      | Attribute      | Description                                                                                                                                                                                                                                                                             | Type      | Default              |
+| ------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | -------------------- |
+| `disabled`    | `disabled`     | Indicates whether the editable field is disabled.                                                                                                                                                                                                                                       | `boolean` | `undefined`          |
+| `maxLength`   | `max-length`   | The maximum length of the editable field.                                                                                                                                                                                                                                               | `number`  | `DEFAULT_MAX_LENGTH` |
+| `placeholder` | `placeholder`  | Text displayed when the field has no value. Visible only when the slot is empty and the field is not in edit mode. Empty saves are not allowed: clearing all content and confirming reverts to the previous value.                                                                      | `string`  | `undefined`          |
+| `testId`      | `data-test-id` | (optional) Test id of the component. Set it with the `data-test-id` attribute on the host. Internal elements get derived test ids (`<testId>-<part>`). See `TEST_IDS.md` for the list. The slotted editable element gets `<testId>-edit` only when it has no `data-test-id` of its own. | `string`  | `undefined`          |
+| `value`       | `value`        | The value of the field.                                                                                                                                                                                                                                                                 | `string`  | `undefined`          |
 
 
 ## Events

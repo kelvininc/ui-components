@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Multi-line text input with an optional icon, placeholder and character counter.
+
 ## Usage
 
 ### React
@@ -69,6 +73,7 @@ export const TextAreaExample: React.FC = () => (
 | `maxCharLength`                 | `max-char-length`                 | (optional) The maximum number of characters allowed                                                                                                          | `number`                                                                      | `undefined`             |
 | `placeholder`                   | `placeholder`                     | (optional) The placeholder to show in the text area                                                                                                          | `string`                                                                      | `undefined`             |
 | `state`                         | `state`                           | (optional) The validation state. Default: `EValidationState.None`.                                                                                           | `EValidationState.Invalid \| EValidationState.None \| EValidationState.Valid` | `EValidationState.None` |
+| `testId`                        | `data-test-id`                    | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.               | `string`                                                                      | `undefined`             |
 | `text`                          | `text`                            | (optional) The text to show inside the text area                                                                                                             | `string`                                                                      | `undefined`             |
 
 

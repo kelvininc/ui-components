@@ -104,6 +104,7 @@ describe('text area contracts', () => {
 		expect(input.getAttribute('aria-disabled')).toBe(disabled ? 'true' : null);
 	});
 });
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('Text Area (unit tests)', () => {
 	let page: SpecPage;
@@ -157,6 +158,68 @@ describe('Text Area (unit tests)', () => {
 
 		it('should match the snapshot', () => {
 			expect(page.root).toMatchSnapshot();
+		});
+	});
+});
+
+describe('Text Area (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvTextArea],
+				html: '<kv-text-area max-char-length="10"></kv-text-area>'
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvTextArea],
+				html: '<kv-text-area data-test-id="notes" max-char-length="10"></kv-text-area>'
+			});
+		});
+
+		it('should derive the input and counter ids', () => {
+			expect(getTestIds(page.root)).toEqual(['notes-input', 'notes-counter']);
+		});
+
+		it('should place the input id on the editable element', () => {
+			const input = queryTestId(page.root, 'notes-input');
+
+			expect(input.classList.contains('input')).toBe(true);
+			expect(input.hasAttribute('contenteditable')).toBe(true);
+			expect(queryTestId(page.root, 'notes-counter').classList.contains('character-counter')).toBe(true);
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-input', 'other-counter']);
+			});
+		});
+	});
+
+	describe('when the host has a test id and no max char length', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvTextArea],
+				html: '<kv-text-area data-test-id="notes"></kv-text-area>'
+			});
+		});
+
+		it('should only derive the input id', () => {
+			expect(getTestIds(page.root)).toEqual(['notes-input']);
 		});
 	});
 });
