@@ -14,6 +14,11 @@ Components derive stable test ids for their internal elements from one attribute
 
 Keys are lowercased and every character outside `[a-z0-9-_.]` becomes `-`, so the option `Europe/Lisbon` becomes `option-europe-lisbon`. Items with a stable key use it (option value, tab key, option id); items without one use their 0-based index.
 
+Two rules keep every id unique:
+
+- **An item keyed by a string derives nothing inside it.** A key can contain `-`, so an id inside the item, such as `option-pump` + `-checkbox`, could equal another item's id, such as `option-pump-checkbox`. Target what's inside an item through its id instead: `[data-test-id="asset-option-pump"] kv-checkbox`. Items keyed by their index (description list rows, calendars) keep their inner ids, because an index can't contain `-`.
+- **Keys that slugify to the same value get no derived id.** If one list has both `Pump` and `pump`, neither option gets `option-pump`, since that id would name two options. Give those items explicit ids through `customAttributes['data-test-id']` where the component supports it.
+
 ### Setting the id
 
 ```html
@@ -40,7 +45,7 @@ Playwright's CSS engine pierces open shadow roots, so a plain attribute selector
 [data-test-id="asset-option-pump-a"]
 ```
 
-- Every derived id is unique within a component tree, so strict mode is safe.
+- Every derived id is unique within a component tree, so strict mode is safe. See the two rules above for how keys stay unambiguous.
 - Buttons (`kv-action-button-text`, `kv-action-button-icon`) reflect `disabled` on their host, so `:not([disabled])` works on the derived id.
 - Option lists are virtualized: only the rows in view exist in the DOM. Search or scroll before targeting an option far down the list.
 - Tooltip and toggle-tip content exists only while it is shown.
@@ -69,7 +74,6 @@ So a wizard with host id `w` has `w-header-title`, `w-content`, `w-footer-next`,
 | `kv-dropdown-base` | `·-list` | on the list container moved into `kv-portal` |
 | `kv-dropdown` | `·-input`, `·-action`, `·-label`, `·-help-text`, `·-list` | **fwd** to its trigger text-field and to dropdown-base; `action` is the arrow |
 | `kv-select` | `·-search` (+ `·-search-input`, `·-search-action`), `·-select-all`, `·-clear` | `clear` is the clear selection button |
-| `kv-select-option` | `·-checkbox` (+ `·-checkbox-input`, `·-checkbox-label`), `·-action` | its host id is set by the list (`…-option-<value>`) |
 | `kv-select-create-option` | `·-input`, `·-action`, `·-label`, `·-help-text`, `·-confirm`, `·-cancel` | **fwd** to its text-field |
 | `kv-select-multi-options` | `·-option-<value>`, `·-create-option`, `·-create-form` (+ `-input`, `-confirm`, `-cancel`), and the select ids | **fwd** to select; options accept `customAttributes` |
 | `kv-single-select-dropdown` | `·-input`, `·-action`, `·-label`, `·-help-text`, `·-list`, `·-search`, `·-search-input`, `·-search-action`, `·-select-all`, `·-clear`, `·-option-<value>`, `·-create-option`, `·-create-form-*` | **fwd** to dropdown and select-multi-options |
@@ -80,7 +84,6 @@ So a wizard with host id `w` has `w-header-title`, `w-content`, `w-footer-next`,
 | Component | Derived ids | Notes |
 | --- | --- | --- |
 | `kv-radio-list` | `·-label`, `·-item-<optionId>` | |
-| `kv-radio-list-item` | `·-radio` (+ `·-radio-input`), `·-link-<index>` | links come from the description markdown |
 | `kv-tab-navigation` | `·-tab-<tabKey>` | tabs accept `customAttributes` |
 | `kv-toggle-switch` | `·-option-<value>` | options accept `customAttributes` |
 | `kv-toggle-button-group` | `·-option-<value>` | buttons accept `customAttributes` |
@@ -125,7 +128,7 @@ So a wizard with host id `w` has `w-header-title`, `w-content`, `w-footer-next`,
 
 ### Components without derived ids
 
-These have nothing inside to target, or their host already is the target. They still carry any id you, or a parent, set on the host: icon, illustration, illustration-message, loader, badge, dirty-dot, form-label, form-help-text, tag, tag-status, state-indicator, info-label, action-button, action-button-text, action-button-icon, tab-item, toggle-button, time-picker-select-option, calendar-day, step-indicator, step-progress-bar, breadcrumb-list, breadcrumb-item, link, input-wrapper, tooltip-text, portal, select-shortcuts-label.
+These have nothing inside to target, or their host already is the target. They still carry any id you, or a parent, set on the host: icon, illustration, illustration-message, loader, badge, dirty-dot, form-label, form-help-text, tag, tag-status, state-indicator, info-label, action-button, action-button-text, action-button-icon, select-option, radio-list-item, tab-item, toggle-button, time-picker-select-option, calendar-day, step-indicator, step-progress-bar, breadcrumb-list, breadcrumb-item, link, input-wrapper, tooltip-text, portal, select-shortcuts-label.
 
 ## Adding test ids to a component
 

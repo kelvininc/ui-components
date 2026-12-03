@@ -11974,25 +11974,6 @@
           "required": false,
           "getter": false,
           "setter": false
-        },
-        {
-          "name": "testId",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "data-test-id",
-          "reflectToAttr": false,
-          "docs": "(optional) Test id of the option, set with the `data-test-id` attribute. Its radio and the description links get derived test ids.",
-          "docsTags": [],
-          "values": [],
-          "optional": true,
-          "required": false,
-          "getter": false,
-          "setter": false
         }
       ],
       "events": [
@@ -16153,25 +16134,6 @@
               "name": "inheritdoc"
             }
           ],
-          "values": [],
-          "optional": true,
-          "required": false,
-          "getter": false,
-          "setter": false
-        },
-        {
-          "name": "testId",
-          "type": "string",
-          "complexType": {
-            "original": "string",
-            "resolved": "string",
-            "references": {}
-          },
-          "mutable": false,
-          "attr": "data-test-id",
-          "reflectToAttr": false,
-          "docs": "(optional) Test id of the option, set with the `data-test-id` attribute. Its checkbox and action button get derived test ids.",
-          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -25480,5 +25442,5 @@
       "parts": []
     }
   },
-  "contentHash": "52e61357a2fd05ee0ce91593606272d2d5adc576c007f8f76affae2b17a66a50"
+  "contentHash": "365f75164e2a0f1fa4a4770a322e8cd430fcb51f467609a52da58325e69f97f9"
 }

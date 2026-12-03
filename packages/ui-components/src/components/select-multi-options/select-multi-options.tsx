@@ -53,7 +53,7 @@ import type { ISelectCreateOption } from '../select-create-option/select-create-
 import { EValidationState } from '../text-field/text-field.types';
 import type { ITextField } from '../text-field/text-field.types';
 import { EComponentSize } from '../../utils/types';
-import { getItemTestIdAttributes, getTestIdAttributes } from '../../utils/test-id.helper';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes, getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part select - The select container.
@@ -864,17 +864,18 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		</div>
 	);
 
-	private getOptionTestIdAttributes = ({ value, customAttributes }: ISelectOptionWithChildren) => {
+	private getOptionTestIdAttributes = ({ value, customAttributes }: ISelectOptionWithChildren, ambiguousKeys: ReadonlySet<string>) => {
 		// The add option row is part of the list; it gets a role-based id rather than one from its generated value
 		if (isAddOption(value)) {
 			return getTestIdAttributes(this.testId, 'create-option');
 		}
 
-		return getItemTestIdAttributes(this.testId, 'option', value, customAttributes);
+		return getItemTestIdAttributes(this.testId, 'option', value, customAttributes, ambiguousKeys);
 	};
 
 	private renderOptions = (): HTMLKvVirtualizedListElement => {
 		const items = this.selectOptions.currentFlatten;
+		const ambiguousKeys = getAmbiguousTestIdKeys(items.map(({ value }) => value));
 
 		return (
 			<kv-virtualized-list
@@ -887,7 +888,7 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 					<kv-select-option
 						key={items[index].value}
 						{...items[index]}
-						{...this.getOptionTestIdAttributes(items[index])}
+						{...this.getOptionTestIdAttributes(items[index], ambiguousKeys)}
 						onClick={event => this.onOptionClick(event, items[index].value)}
 						onPointerDown={this.onOptionPointerDown}
 						onMouseDown={this.onOptionPointerDown}

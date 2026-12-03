@@ -3,7 +3,7 @@ import { IToggleButton } from '../toggle-button/toggle-button.types';
 import { IToggleButtonGroup, IToggleButtonGroupEvents } from './toggle-button-group.types';
 import { EComponentSize, ERadioControlType } from '../../types';
 import { focusRadioGroup, getRadioGroupTabStop, handleRadioGroupKeyDown, RadioGroupOption } from '../../utils/radio-group.helper';
-import { getItemTestIdAttributes } from '../../utils/test-id.helper';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part toggle-button-container - Container of toggle button.
@@ -77,6 +77,7 @@ export class KvToggleButtonGroup implements IToggleButtonGroup, IToggleButtonGro
 	render() {
 		const isRadioGroup = this.isRadioGroup();
 		const tabStop = isRadioGroup ? getRadioGroupTabStop(this.getGroupOptions()) : -1;
+		const ambiguousOptionKeys = getAmbiguousTestIdKeys(this.buttons.map(({ value }) => value));
 		return (
 			<Host role={isRadioGroup ? 'radiogroup' : undefined} onKeyDown={this.onKeyDown}>
 				{this.buttons.map((button, index) => (
@@ -97,7 +98,7 @@ export class KvToggleButtonGroup implements IToggleButtonGroup, IToggleButtonGro
 						radioControlType={this.getRadioControlType(button)}
 						skipTabStop={isRadioGroup && index !== tabStop}
 						customAttributes={button.customAttributes}
-						{...getItemTestIdAttributes(this.testId, 'option', button.value, button.customAttributes)}
+						{...getItemTestIdAttributes(this.testId, 'option', button.value, button.customAttributes, ambiguousOptionKeys)}
 					/>
 				))}
 			</Host>

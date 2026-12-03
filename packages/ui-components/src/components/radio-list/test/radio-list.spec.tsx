@@ -144,18 +144,8 @@ describe('Radio List (test ids)', () => {
 			});
 		});
 
-		it('should derive the label and item ids, chaining into each item', () => {
-			expect(getTestIds(page.root)).toEqual([
-				'cluster-label',
-				'cluster-item-k3s',
-				'cluster-item-k3s-radio',
-				'cluster-item-k3s-radio-input',
-				'cluster-item-k3s-link-0',
-				'cluster-item-kubernetes',
-				'cluster-item-kubernetes-radio',
-				'cluster-item-kubernetes-radio-input',
-				'cluster-item-kubernetes-link-0'
-			]);
+		it('should derive the label id and one id per item, and none inside the items', () => {
+			expect(getTestIds(page.root)).toEqual(['cluster-label', 'cluster-item-k3s', 'cluster-item-kubernetes']);
 		});
 
 		it('should place the ids on the right elements', () => {
@@ -171,17 +161,7 @@ describe('Radio List (test ids)', () => {
 			});
 
 			it('should update the derived ids', () => {
-				expect(getTestIds(page.root)).toEqual([
-					'other-label',
-					'other-item-k3s',
-					'other-item-k3s-radio',
-					'other-item-k3s-radio-input',
-					'other-item-k3s-link-0',
-					'other-item-kubernetes',
-					'other-item-kubernetes-radio',
-					'other-item-kubernetes-radio-input',
-					'other-item-kubernetes-link-0'
-				]);
+				expect(getTestIds(page.root)).toEqual(['other-label', 'other-item-k3s', 'other-item-kubernetes']);
 			});
 		});
 	});

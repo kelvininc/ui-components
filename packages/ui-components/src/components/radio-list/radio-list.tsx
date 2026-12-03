@@ -2,7 +2,7 @@ import { Component, Element, Event, EventEmitter, Host, Method, Prop, h } from '
 import { IRadioList, IRadioListEvents } from './radio-list.types';
 import { IRadioListItem } from '../radio-list-item/radio-list-item.types';
 import { focusRadioGroup, getRadioGroupTabStop, handleRadioGroupKeyDown, RadioGroupOption } from '../../utils/radio-group.helper';
-import { getTestIdAttributes } from '../../utils/test-id.helper';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes, getTestIdAttributes } from '../../utils/test-id.helper';
 /**
  * @part items-container - The container for the list items
  * @part item - Each radio-list item host
@@ -64,6 +64,7 @@ export class KvRadioList implements IRadioList, IRadioListEvents {
 	/** Renders the optional form label and a radio group of `kv-radio-list-item` options, with a single Tab stop. */
 	render() {
 		const tabStop = getRadioGroupTabStop(this.getGroupOptions());
+		const ambiguousItemKeys = getAmbiguousTestIdKeys((this.options ?? []).map(({ optionId }) => optionId));
 		return (
 			<Host>
 				{this.label && <kv-form-label label={this.label} required={this.required} {...getTestIdAttributes(this.testId, 'label')} />}
@@ -88,7 +89,7 @@ export class KvRadioList implements IRadioList, IRadioListEvents {
 								skipTabStop={index !== tabStop}
 								class="radio-list-item"
 								onOptionClick={this.onOptionClick}
-								{...getTestIdAttributes(this.testId, 'item', item.optionId)}
+								{...getItemTestIdAttributes(this.testId, 'item', item.optionId, undefined, ambiguousItemKeys)}
 							/>
 						);
 					})}
