@@ -4,6 +4,7 @@ import { EAlertType, IAlertConfig, IAlertEvents } from './alert.types';
 import { ALERT_ICON_NAMES } from './alert.config';
 import { EActionButtonType, EComponentSize, EIconName } from '../../types';
 import { isEmpty } from 'lodash-es';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part container - The alert container.
@@ -26,6 +27,8 @@ export class KvAlert implements IAlertConfig, IAlertEvents {
 	@Prop({ reflect: true }) description?: string;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) closable: boolean = false;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() clickCloseButton: EventEmitter<MouseEvent>;
@@ -34,6 +37,7 @@ export class KvAlert implements IAlertConfig, IAlertEvents {
 		this.clickCloseButton.emit(event);
 	};
 
+	/** Renders the alert box with its type icon, title, description (or `description` slot), `actions` slot, optional close button and `alert-content` slot. */
 	render() {
 		return (
 			<Host>
@@ -50,8 +54,16 @@ export class KvAlert implements IAlertConfig, IAlertEvents {
 							<div class="information">
 								{this.showIcon && <kv-icon name={ALERT_ICON_NAMES[this.type]} class="icon" />}
 								<div class="text-container">
-									<div class="title">{this.label}</div>
-									<slot name="description">{this.description && <div class="description">{this.description}</div>}</slot>
+									<div class="title" {...getTestIdAttributes(this.testId, 'title')}>
+										{this.label}
+									</div>
+									<slot name="description">
+										{this.description && (
+											<div class="description" {...getTestIdAttributes(this.testId, 'description')}>
+												{this.description}
+											</div>
+										)}
+									</slot>
 								</div>
 							</div>
 							<slot name="actions"></slot>
@@ -63,6 +75,7 @@ export class KvAlert implements IAlertConfig, IAlertEvents {
 									accessibleLabel={COMPONENT_STRINGS.close}
 									class="close-button"
 									onClick={this.onCloseClick}
+									{...getTestIdAttributes(this.testId, 'close')}
 								/>
 							)}
 						</div>

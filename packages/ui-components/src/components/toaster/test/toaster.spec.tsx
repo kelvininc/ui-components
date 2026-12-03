@@ -3,6 +3,7 @@ import { KvToaster } from '../toaster';
 import { EToasterType } from '../toaster.types';
 import { KvActionButtonText } from '../../action-button-text/action-button-text';
 import { KvActionButton } from '../../action-button/action-button';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('Toaster (unit tests)', () => {
 	let page: SpecPage;
@@ -117,6 +118,65 @@ describe('Toaster (unit tests)', () => {
 
 		it('ttl must be 200', () => {
 			expect(component.ttl).toBe(200);
+		});
+	});
+});
+
+describe('Toaster (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvToaster],
+				html: '<kv-toaster header="Main Message" type="info"></kv-toaster>'
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvToaster],
+				html: '<kv-toaster data-test-id="toaster" header="Main Message" type="info"></kv-toaster>'
+			});
+		});
+
+		it('should derive the message and close ids', () => {
+			expect(getTestIds(page.root)).toEqual(['toaster-message', 'toaster-close']);
+		});
+
+		it('should place the ids on the right elements', () => {
+			expect(queryTestId(page.root, 'toaster-message').classList.contains('main-message')).toBe(true);
+			expect(queryTestId(page.root, 'toaster-close').tagName).toBe('KV-ACTION-BUTTON-TEXT');
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-message', 'other-close']);
+			});
+		});
+	});
+
+	describe('when the host has a test id and is not closable', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvToaster],
+				html: '<kv-toaster data-test-id="toaster" header="Main Message" type="info" closable="false"></kv-toaster>'
+			});
+		});
+
+		it('should only derive the message id', () => {
+			expect(getTestIds(page.root)).toEqual(['toaster-message']);
 		});
 	});
 });
