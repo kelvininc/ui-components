@@ -57,14 +57,45 @@ export class KvVirtualizedList implements IVirtualizedList {
 	}
 
 	@Watch('renderItem')
-	@Watch('testId')
 	renderItemHandle() {
 		this.updateVisibleElements();
+	}
+
+	/** Marks the rows' test ids stale when the host id, or the keys they derive from, change; `componentWillRender` refreshes them. */
+	@Watch('testId')
+	@Watch('itemCount')
+	@Watch('getItemKey')
+	markTestIdsStale() {
+		this.testIdsStale = true;
 	}
 
 	@State() totalHeight = 1;
 	@State() scrollTop: number = 0;
 	@State() elements: VNode[];
+
+	/** The keys more than one item shares, which get no derived id; `undefined` when the host has no test id. */
+	private ambiguousItemKeys?: ReadonlySet<string>;
+	/** Whether the host id, item count or key provider changed since the rows' test ids were last derived. */
+	private testIdsStale = true;
+
+	/**
+	 * Refreshes the ambiguous keys, and the rendered rows' test ids, once per update that changed them. Doing it here
+	 * rather than in the watchers waits for every prop of the same update, such as `itemCount` with a new `getItemKey`.
+	 */
+	componentWillRender() {
+		if (!this.testIdsStale) return;
+
+		this.testIdsStale = false;
+		// Reading every key costs a pass over the list, so only do it when ids are derived at all
+		this.ambiguousItemKeys = isEmpty(this.testId?.trim())
+			? undefined
+			: getAmbiguousTestIdKeys(Array.from({ length: this.itemCount ?? 0 }, (_, index) => this.getItemKey(index)));
+
+		// The rows are first built after load; later ones are rebuilt so their ids follow the change
+		if (this.elements !== undefined) {
+			this.updateVisibleElements();
+		}
+	}
 
 	componentDidLoad() {
 		this.updateTotalHeight();
@@ -116,9 +147,6 @@ export class KvVirtualizedList implements IVirtualizedList {
 		const elements: VNode[] = [];
 		let accumulator = 0;
 		const overscanHeight = this.overscanCount * this.itemHeight;
-		// Reading every key costs a pass over the list, so only do it when ids are derived at all
-		const ambiguousItemKeys = isEmpty(this.testId?.trim()) ? undefined : getAmbiguousTestIdKeys(Array.from({ length: this.itemCount }, (_, index) => this.getItemKey(index)));
-
 		for (let index = 0; index < this.itemCount; index++) {
 			let itemkey = this.getItemKey(index);
 
@@ -134,7 +162,14 @@ export class KvVirtualizedList implements IVirtualizedList {
 			}
 
 			elements.push(
-				buildElement(index, itemkey, this.itemHeight, accumulator, this.renderItem, getItemTestIdAttributes(this.testId, 'item', itemkey, undefined, ambiguousItemKeys))
+				buildElement(
+					index,
+					itemkey,
+					this.itemHeight,
+					accumulator,
+					this.renderItem,
+					getItemTestIdAttributes(this.testId, 'item', itemkey, undefined, this.ambiguousItemKeys)
+				)
 			);
 			accumulator += this.itemHeight;
 		}
