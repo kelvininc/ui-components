@@ -346,6 +346,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | fromISO | type |  |
 | generateForm | type |  |
 | getAbsoluteTimeRange | type | Returns the provided range in utc. |
+| getAmbiguousTestIdKeys | type | The slugified keys that more than one item of a collection shares, such as \`Pump\` and \`pump\`. A derived id can't name one of those items without also naming the others, so they get none. |
 | getArrayOfIndexes | type |  |
 | getClassList | type |  |
 | getClassMap | type |  |
@@ -360,7 +361,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getFlattenSelectOptions | type |  |
 | getFlattenSelectOptionsArray | type |  |
 | getInitialFormData | value |  |
-| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for a collection item that accepts \`customAttributes\`. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. |
+| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for an item of a keyed collection. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. An item whose key shares its slug with another item's gets no derived id, so no id ever names two items. |
 | getMonthAndYearTitle | type |  |
 | getMonthName | type |  |
 | getNextEnabledIndex | type | Finds the enabled neighbor, wrapping and skipping disabled options. An unset origin starts at an end. |
@@ -847,6 +848,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | fromISO | type |  |
 | generateForm | value |  |
 | getAbsoluteTimeRange | type | Returns the provided range in utc. |
+| getAmbiguousTestIdKeys | type | The slugified keys that more than one item of a collection shares, such as \`Pump\` and \`pump\`. A derived id can't name one of those items without also naming the others, so they get none. |
 | getArrayOfIndexes | type |  |
 | getClassList | type |  |
 | getClassMap | type |  |
@@ -861,7 +863,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getFlattenSelectOptions | type |  |
 | getFlattenSelectOptionsArray | type |  |
 | getInitialFormData | value |  |
-| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for a collection item that accepts \`customAttributes\`. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. |
+| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for an item of a keyed collection. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. An item whose key shares its slug with another item's gets no derived id, so no id ever names two items. |
 | getMonthAndYearTitle | type |  |
 | getMonthName | type |  |
 | getNextEnabledIndex | type | Finds the enabled neighbor, wrapping and skipping disabled options. An unset origin starts at an end. |
@@ -1267,6 +1269,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | fromISO | type |  |
 | generateForm | type |  |
 | getAbsoluteTimeRange | type | Returns the provided range in utc. |
+| getAmbiguousTestIdKeys | type | The slugified keys that more than one item of a collection shares, such as \`Pump\` and \`pump\`. A derived id can't name one of those items without also naming the others, so they get none. |
 | getArrayOfIndexes | type |  |
 | getClassList | type |  |
 | getClassMap | type |  |
@@ -1281,7 +1284,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getFlattenSelectOptions | type |  |
 | getFlattenSelectOptionsArray | type |  |
 | getInitialFormData | value |  |
-| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for a collection item that accepts \`customAttributes\`. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. |
+| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for an item of a keyed collection. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. An item whose key shares its slug with another item's gets no derived id, so no id ever names two items. |
 | getMonthAndYearTitle | type |  |
 | getMonthName | type |  |
 | getNextEnabledIndex | type | Finds the enabled neighbor, wrapping and skipping disabled options. An unset origin starts at an end. |
@@ -1687,6 +1690,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | fromISO | type |  |
 | generateForm | type |  |
 | getAbsoluteTimeRange | type | Returns the provided range in utc. |
+| getAmbiguousTestIdKeys | type | The slugified keys that more than one item of a collection shares, such as \`Pump\` and \`pump\`. A derived id can't name one of those items without also naming the others, so they get none. |
 | getArrayOfIndexes | type |  |
 | getClassList | type |  |
 | getClassMap | type |  |
@@ -1701,7 +1705,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getFlattenSelectOptions | type |  |
 | getFlattenSelectOptionsArray | type |  |
 | getInitialFormData | value |  |
-| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for a collection item that accepts \`customAttributes\`. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. |
+| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for an item of a keyed collection. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. An item whose key shares its slug with another item's gets no derived id, so no id ever names two items. |
 | getMonthAndYearTitle | type |  |
 | getMonthName | type |  |
 | getNextEnabledIndex | type | Finds the enabled neighbor, wrapping and skipping disabled options. An unset origin starts at an end. |

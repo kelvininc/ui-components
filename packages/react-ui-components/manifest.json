@@ -3,7 +3,7 @@
   "package": "@kelvininc/react-ui-components",
   "versionSource": "package.json",
   "componentMetadata": "@kelvininc/ui-components/manifest.json",
-  "componentContentHash": "52e61357a2fd05ee0ce91593606272d2d5adc576c007f8f76affae2b17a66a50",
+  "componentContentHash": "365f75164e2a0f1fa4a4770a322e8cd430fcb51f467609a52da58325e69f97f9",
   "entries": {
     ".": [
       {
@@ -1702,6 +1702,11 @@
         "description": "Returns the provided range in utc."
       },
       {
+        "name": "getAmbiguousTestIdKeys",
+        "kind": "type",
+        "description": "The slugified keys that more than one item of a collection shares, such as `Pump` and `pump`. A derived id can't\nname one of those items without also naming the others, so they get none."
+      },
+      {
         "name": "getArrayOfIndexes",
         "kind": "type",
         "description": ""
@@ -1774,7 +1779,7 @@
       {
         "name": "getItemTestIdAttributes",
         "kind": "type",
-        "description": "Same as `getTestIdAttributes`, for a collection item that accepts `customAttributes`. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids."
+        "description": "Same as `getTestIdAttributes`, for an item of a keyed collection. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids. An item whose key shares its slug with another item's gets no derived id,\nso no id ever names two items."
       },
       {
         "name": "getMonthAndYearTitle",
@@ -4184,6 +4189,11 @@
         "description": "Returns the provided range in utc."
       },
       {
+        "name": "getAmbiguousTestIdKeys",
+        "kind": "type",
+        "description": "The slugified keys that more than one item of a collection shares, such as `Pump` and `pump`. A derived id can't\nname one of those items without also naming the others, so they get none."
+      },
+      {
         "name": "getArrayOfIndexes",
         "kind": "type",
         "description": ""
@@ -4256,7 +4266,7 @@
       {
         "name": "getItemTestIdAttributes",
         "kind": "type",
-        "description": "Same as `getTestIdAttributes`, for a collection item that accepts `customAttributes`. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids."
+        "description": "Same as `getTestIdAttributes`, for an item of a keyed collection. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids. An item whose key shares its slug with another item's gets no derived id,\nso no id ever names two items."
       },
       {
         "name": "getMonthAndYearTitle",
@@ -6261,6 +6271,11 @@
         "description": "Returns the provided range in utc."
       },
       {
+        "name": "getAmbiguousTestIdKeys",
+        "kind": "type",
+        "description": "The slugified keys that more than one item of a collection shares, such as `Pump` and `pump`. A derived id can't\nname one of those items without also naming the others, so they get none."
+      },
+      {
         "name": "getArrayOfIndexes",
         "kind": "type",
         "description": ""
@@ -6333,7 +6348,7 @@
       {
         "name": "getItemTestIdAttributes",
         "kind": "type",
-        "description": "Same as `getTestIdAttributes`, for a collection item that accepts `customAttributes`. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids."
+        "description": "Same as `getTestIdAttributes`, for an item of a keyed collection. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids. An item whose key shares its slug with another item's gets no derived id,\nso no id ever names two items."
       },
       {
         "name": "getMonthAndYearTitle",
@@ -8338,6 +8353,11 @@
         "description": "Returns the provided range in utc."
       },
       {
+        "name": "getAmbiguousTestIdKeys",
+        "kind": "type",
+        "description": "The slugified keys that more than one item of a collection shares, such as `Pump` and `pump`. A derived id can't\nname one of those items without also naming the others, so they get none."
+      },
+      {
         "name": "getArrayOfIndexes",
         "kind": "type",
         "description": ""
@@ -8410,7 +8430,7 @@
       {
         "name": "getItemTestIdAttributes",
         "kind": "type",
-        "description": "Same as `getTestIdAttributes`, for a collection item that accepts `customAttributes`. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids."
+        "description": "Same as `getTestIdAttributes`, for an item of a keyed collection. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids. An item whose key shares its slug with another item's gets no derived id,\nso no id ever names two items."
       },
       {
         "name": "getMonthAndYearTitle",

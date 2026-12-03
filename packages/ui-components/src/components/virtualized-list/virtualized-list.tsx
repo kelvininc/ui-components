@@ -1,9 +1,9 @@
 import { Component, Host, Method, Prop, State, h } from '@stencil/core';
 import { VNode, Watch } from '@stencil/core/internal';
-import { clamp, debounce, throttle } from 'lodash-es';
+import { clamp, debounce, isEmpty, throttle } from 'lodash-es';
 import { buildElement } from './virtualized-list.helper';
 import { IVirtualizedList, RenderItemFunc } from './virtualized-list.types';
-import { getTestIdAttributes } from '../../utils/test-id.helper';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes } from '../../utils/test-id.helper';
 
 /** Virtualized list of fixed-height items: only the items in the viewport, plus `overscanCount` on each side, are rendered. */
 @Component({
@@ -116,6 +116,8 @@ export class KvVirtualizedList implements IVirtualizedList {
 		const elements: VNode[] = [];
 		let accumulator = 0;
 		const overscanHeight = this.overscanCount * this.itemHeight;
+		// Reading every key costs a pass over the list, so only do it when ids are derived at all
+		const ambiguousItemKeys = isEmpty(this.testId?.trim()) ? undefined : getAmbiguousTestIdKeys(Array.from({ length: this.itemCount }, (_, index) => this.getItemKey(index)));
 
 		for (let index = 0; index < this.itemCount; index++) {
 			let itemkey = this.getItemKey(index);
@@ -131,7 +133,9 @@ export class KvVirtualizedList implements IVirtualizedList {
 				break;
 			}
 
-			elements.push(buildElement(index, itemkey, this.itemHeight, accumulator, this.renderItem, getTestIdAttributes(this.testId, 'item', itemkey)));
+			elements.push(
+				buildElement(index, itemkey, this.itemHeight, accumulator, this.renderItem, getItemTestIdAttributes(this.testId, 'item', itemkey, undefined, ambiguousItemKeys))
+			);
 			accumulator += this.itemHeight;
 		}
 

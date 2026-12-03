@@ -1,4 +1,4 @@
-import { buildTestId, getItemTestIdAttributes, getTestIdAttributes, slugifyTestIdKey, TEST_ID_ATTRIBUTE } from './test-id.helper';
+import { buildTestId, getAmbiguousTestIdKeys, getItemTestIdAttributes, getTestIdAttributes, slugifyTestIdKey, TEST_ID_ATTRIBUTE } from './test-id.helper';
 
 describe('#slugifyTestIdKey', () => {
 	it('should lowercase the key', () => {
@@ -66,5 +66,23 @@ describe('#getItemTestIdAttributes', () => {
 
 	it('should return no attributes when the host id is empty', () => {
 		expect(getItemTestIdAttributes(undefined, 'option', 'a')).toEqual({});
+	});
+
+	it('should return no attributes when the key is ambiguous', () => {
+		expect(getItemTestIdAttributes('dropdown', 'option', 'Pump', undefined, new Set(['pump']))).toEqual({});
+	});
+
+	it('should return the derived item id when another key is ambiguous', () => {
+		expect(getItemTestIdAttributes('dropdown', 'option', 'valve', undefined, new Set(['pump']))).toEqual({ [TEST_ID_ATTRIBUTE]: 'dropdown-option-valve' });
+	});
+});
+
+describe('#getAmbiguousTestIdKeys', () => {
+	it('should return the slugs shared by more than one key', () => {
+		expect(getAmbiguousTestIdKeys(['Pump', 'pump', 'valve', 'a/b', 'a-b'])).toEqual(new Set(['pump', 'a-b']));
+	});
+
+	it('should return nothing when every key slugifies to a different value', () => {
+		expect(getAmbiguousTestIdKeys(['pump', 'pump-checkbox', 0, 1])).toEqual(new Set());
 	});
 });

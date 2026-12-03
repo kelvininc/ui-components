@@ -6,7 +6,7 @@ import { ETabItemType } from '../tab-item/tab-item.types';
 import { calculatePrimaryTabWidths } from './tab-navigation.utils';
 import { ETagState } from '../tag-status/tag-status.types';
 import { EBadgeType } from '../badge/badge.types';
-import { getItemTestIdAttributes } from '../../utils/test-id.helper';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes } from '../../utils/test-id.helper';
 
 /** Row of tabs for switching between views, with optional badges and status tags on each tab. */
 @Component({
@@ -83,6 +83,8 @@ export class KvTabNavigation implements ITabNavigationConfig, ITabNavigationEven
 
 	/** Renders a `kv-tab-item` per tab, with its badge and status tag, plus the selected tab indicator for the primary type. */
 	render() {
+		const ambiguousTabKeys = getAmbiguousTestIdKeys(this.tabs.map(({ tabKey }) => tabKey));
+
 		return (
 			<div class={{ [this.type]: true }}>
 				{this.tabs.map(item => (
@@ -95,7 +97,7 @@ export class KvTabNavigation implements ITabNavigationConfig, ITabNavigationEven
 						selected={item.tabKey === this.selectedTabKey}
 						type={this.type}
 						customAttributes={item.customAttributes}
-						{...getItemTestIdAttributes(this.testId, 'tab', item.tabKey, item.customAttributes)}
+						{...getItemTestIdAttributes(this.testId, 'tab', item.tabKey, item.customAttributes, ambiguousTabKeys)}
 					>
 						{(!isEmpty(item.badge) || !isEmpty(item.tagIcon)) && (
 							<div slot="right-slot">
