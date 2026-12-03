@@ -7,6 +7,7 @@ import { ERadioControlType } from '../../radio/radio.types';
 import { IToggleButton } from '../../toggle-button/toggle-button.types';
 import { TOGGLE_BUTTON_ITEMS } from './toggle-button-group.mock';
 import { h } from '@stencil/core';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('toggle group Tab policy', () => {
 	it.each([
@@ -124,6 +125,72 @@ describe('Toggle Button Group (unit tests)', () => {
 
 			expect(page.root?.hasAttribute('role')).toBe(false);
 			expect(roles()).toEqual(['checkbox', 'checkbox', 'checkbox', 'checkbox']);
+		});
+	});
+});
+
+describe('Toggle Button Group (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvToggleButtonGroup, KvToggleButton],
+				template: () => <kv-toggle-button-group buttons={TOGGLE_BUTTON_ITEMS} />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvToggleButtonGroup, KvToggleButton],
+				template: () => <kv-toggle-button-group data-test-id="filters" buttons={TOGGLE_BUTTON_ITEMS} />
+			});
+		});
+
+		it('should derive an id for each toggle button host', () => {
+			expect(getTestIds(page.root)).toEqual(['filters-option-opt1', 'filters-option-opt2', 'filters-option-opt3', 'filters-option-opt4']);
+			expect(queryTestId(page.root, 'filters-option-opt1').tagName).toBe('KV-TOGGLE-BUTTON');
+			expect(queryTestId(page.root, 'filters-option-opt4').getAttribute('value')).toBe('opt4');
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-option-opt1', 'other-option-opt2', 'other-option-opt3', 'other-option-opt4']);
+			});
+		});
+	});
+
+	describe('when a button has an explicit test id in its custom attributes', () => {
+		const buttons: IToggleButton[] = [
+			{ value: 'opt1', label: 'Option 1', customAttributes: { 'data-test-id': 'explicit' } },
+			{ value: 'opt2', label: 'Option 2' }
+		];
+
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvToggleButtonGroup, KvToggleButton],
+				template: () => <kv-toggle-button-group data-test-id="filters" buttons={buttons} />
+			});
+		});
+
+		it('should keep the explicit id and not derive one for that button', () => {
+			const [explicitButton, derivedButton] = Array.from(page.root.shadowRoot.querySelectorAll('kv-toggle-button'));
+
+			expect(getTestIds(page.root)).toEqual(['explicit', 'filters-option-opt2']);
+			expect(explicitButton.hasAttribute('data-test-id')).toBe(false);
+			expect(queryTestId(page.root, 'explicit').classList.contains('toggle-button')).toBe(true);
+			expect(derivedButton.getAttribute('data-test-id')).toBe('filters-option-opt2');
 		});
 	});
 });

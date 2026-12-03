@@ -74,12 +74,13 @@ export class SwitchButtonExample {
 
 ## Properties
 
-| Property                       | Attribute          | Description                                                  | Type                                           | Default                |
-| ------------------------------ | ------------------ | ------------------------------------------------------------ | ---------------------------------------------- | ---------------------- |
-| `accessibleLabel` _(required)_ | `accessible-label` | (required) Nonblank accessible name for the switch control.  | `string`                                       | `undefined`            |
-| `checked`                      | `checked`          | (optional) If `true` the button is ON. Default `false`       | `boolean`                                      | `false`                |
-| `disabled`                     | `disabled`         | (optional) If `true` the button is disabled. Default `false` | `boolean`                                      | `false`                |
-| `size`                         | `size`             | (optional) Button's size. Default `EComponentSize.Large`     | `EComponentSize.Large \| EComponentSize.Small` | `EComponentSize.Large` |
+| Property                       | Attribute          | Description                                                                                                                                    | Type                                           | Default                |
+| ------------------------------ | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------- |
+| `accessibleLabel` _(required)_ | `accessible-label` | (required) Nonblank accessible name for the switch control.                                                                                    | `string`                                       | `undefined`            |
+| `checked`                      | `checked`          | (optional) If `true` the button is ON. Default `false`                                                                                         | `boolean`                                      | `false`                |
+| `disabled`                     | `disabled`         | (optional) If `true` the button is disabled. Default `false`                                                                                   | `boolean`                                      | `false`                |
+| `size`                         | `size`             | (optional) Button's size. Default `EComponentSize.Large`                                                                                       | `EComponentSize.Large \| EComponentSize.Small` | `EComponentSize.Large` |
+| `testId`                       | `data-test-id`     | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. | `string`                                       | `undefined`            |
 
 
 ## Events

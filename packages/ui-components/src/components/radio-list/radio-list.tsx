@@ -2,6 +2,7 @@ import { Component, Element, Event, EventEmitter, Host, Method, Prop, h } from '
 import { IRadioList, IRadioListEvents } from './radio-list.types';
 import { IRadioListItem } from '../radio-list-item/radio-list-item.types';
 import { focusRadioGroup, getRadioGroupTabStop, handleRadioGroupKeyDown, RadioGroupOption } from '../../utils/radio-group.helper';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 /**
  * @part items-container - The container for the list items
  * @part item - Each radio-list item host
@@ -29,6 +30,8 @@ export class KvRadioList implements IRadioList, IRadioListEvents {
 	@Prop({ reflect: true }) disabledOptions?: Record<string | number, boolean>;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) required?: boolean = false;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() optionSelected: EventEmitter<string | number>;
@@ -58,11 +61,12 @@ export class KvRadioList implements IRadioList, IRadioListEvents {
 		handleRadioGroupKeyDown(event, this.getGroupOptions(), hosts, value => this.optionSelected.emit(value));
 	};
 
+	/** Renders the optional form label and a radio group of `kv-radio-list-item` options, with a single Tab stop. */
 	render() {
 		const tabStop = getRadioGroupTabStop(this.getGroupOptions());
 		return (
 			<Host>
-				{this.label && <kv-form-label label={this.label} required={this.required} />}
+				{this.label && <kv-form-label label={this.label} required={this.required} {...getTestIdAttributes(this.testId, 'label')} />}
 				<div
 					class="radio-list-items"
 					part="items-container"
@@ -84,6 +88,7 @@ export class KvRadioList implements IRadioList, IRadioListEvents {
 								skipTabStop={index !== tabStop}
 								class="radio-list-item"
 								onOptionClick={this.onOptionClick}
+								{...getTestIdAttributes(this.testId, 'item', item.optionId)}
 							/>
 						);
 					})}

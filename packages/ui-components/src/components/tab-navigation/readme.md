@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Row of tabs for switching between views, with optional badges and status tags on each tab.
+
 ## Usage
 
 ### React
@@ -32,11 +36,12 @@ export const TabNavigationExample: React.FC = () => (
 
 ## Properties
 
-| Property         | Attribute          | Description                                              | Type                                             | Default                |
-| ---------------- | ------------------ | -------------------------------------------------------- | ------------------------------------------------ | ---------------------- |
-| `selectedTabKey` | `selected-tab-key` | (optional) The currently selected tab key                | `number \| string`                               | `undefined`            |
-| `tabs`           | `tabs`             | (required) The tab items to render in this component     | `ITabNavigationItem[]`                           | `[]`                   |
-| `type`           | `type`             | (optional) Sets the visual variant of the tab navigation | `ETabItemType.Primary \| ETabItemType.Secondary` | `ETabItemType.Primary` |
+| Property         | Attribute          | Description                                                                                                                                    | Type                                             | Default                |
+| ---------------- | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | ---------------------- |
+| `selectedTabKey` | `selected-tab-key` | (optional) The currently selected tab key                                                                                                      | `number \| string`                               | `undefined`            |
+| `tabs`           | `tabs`             | (required) The tab items to render in this component                                                                                           | `ITabNavigationItem[]`                           | `[]`                   |
+| `testId`         | `data-test-id`     | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. | `string`                                         | `undefined`            |
+| `type`           | `type`             | (optional) Sets the visual variant of the tab navigation                                                                                       | `ETabItemType.Primary \| ETabItemType.Secondary` | `ETabItemType.Primary` |
 
 
 ## Events

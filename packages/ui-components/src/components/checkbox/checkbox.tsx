@@ -26,6 +26,8 @@ export class KvCheckbox implements ICheckbox, ICheckboxEvents {
 	@Prop() accessibleLabel?: string;
 	/** @inheritdoc */
 	@Prop() accessibleDescriptionElements?: readonly Element[];
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() clickCheckbox: EventEmitter<Event>;
@@ -46,6 +48,7 @@ export class KvCheckbox implements ICheckbox, ICheckboxEvents {
 		this.clickCheckbox.emit(detail);
 	};
 
+	/** Renders a `kv-radio` with the checkbox role and a checked, unchecked or indeterminate icon. */
 	render() {
 		return (
 			<Host>
@@ -60,6 +63,7 @@ export class KvCheckbox implements ICheckbox, ICheckboxEvents {
 					controlType={ERadioControlType.Checkbox}
 					indeterminate={this.indeterminate}
 					onCheckedChange={this.onCheckedChange}
+					testId={this.testId}
 				>
 					<kv-icon slot="action-icon" name={this.getIconName()} part="icon" />
 				</kv-radio>

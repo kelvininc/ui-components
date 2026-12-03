@@ -1,7 +1,9 @@
 import { EventEmitter } from '@stencil/core';
 import { IRadioListItem } from '../radio-list-item/radio-list-item.types';
+import { ITestId } from '../../utils/types';
 
-export interface IRadioList {
+/** Properties of `kv-radio-list`. */
+export interface IRadioList extends ITestId {
 	/** (optional) Form field label */
 	label?: string;
 	/** Names the radio group without rendering text. Takes precedence over the visible label. */

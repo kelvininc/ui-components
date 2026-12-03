@@ -1,11 +1,13 @@
 import { EventEmitter } from '@stencil/core';
+import { ITestId } from '../../utils/types';
 
 export interface IRangeEvents {
 	/** Emitted when the value changes */
 	valueChange: EventEmitter<number>;
 }
 
-export interface IRange {
+/** Properties of `kv-range`. */
+export interface IRange extends ITestId {
 	/** (required) Range minimum value */
 	min: number;
 	/** (required) Range maximum value */

@@ -2,7 +2,9 @@ import { Component, Host, h, Prop, Element, EventEmitter, Event } from '@stencil
 import { IRange, IRangeEvents } from './range.types';
 import { getInputOffset, getInputPercentageFromValue, getValueOffset } from './range.helper';
 import { identity } from 'lodash-es';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Slider for choosing a number between a minimum and a maximum, with optional value and min/max labels. */
 @Component({
 	tag: 'kv-range',
 	styleUrl: 'range.scss',
@@ -30,6 +32,8 @@ export class KvRange implements IRange, IRangeEvents {
 	@Prop({ reflect: true }) disabled: boolean = false;
 	/** @inheritdoc */
 	@Prop() valueFormatter: (value: number) => string = identity;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() valueChange: EventEmitter<number>;
@@ -78,6 +82,7 @@ export class KvRange implements IRange, IRangeEvents {
 		this.valueChange.emit(inputValue);
 	};
 
+	/** Renders the native range input, the formatted value label and the min/max labels unless they are hidden. */
 	render() {
 		return (
 			<Host>
@@ -92,16 +97,17 @@ export class KvRange implements IRange, IRangeEvents {
 						value={this.value}
 						disabled={this.disabled}
 						onInput={this.onInputChange}
+						{...getTestIdAttributes(this.testId, 'input')}
 					/>
 					{!this.hideLabel && (
-						<span id="select-value" class={{ 'select-value': true, 'disabled': this.disabled }}>
+						<span id="select-value" class={{ 'select-value': true, 'disabled': this.disabled }} {...getTestIdAttributes(this.testId, 'value')}>
 							{this.valueFormatter(this.value)}
 						</span>
 					)}
 					{!this.hideMinMaxLabel && (
 						<div class="range-min-max">
-							<span>{this.displayMinLabel}</span>
-							<span>{this.displayMaxLabel}</span>
+							<span {...getTestIdAttributes(this.testId, 'min')}>{this.displayMinLabel}</span>
+							<span {...getTestIdAttributes(this.testId, 'max')}>{this.displayMaxLabel}</span>
 						</div>
 					)}
 				</div>

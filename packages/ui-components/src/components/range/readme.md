@@ -3,6 +3,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Slider for choosing a number between a minimum and a maximum, with optional value and min/max labels.
+
 ## Usage
 
 ### React
@@ -20,18 +24,19 @@ export const KvRangeExample: React.FC = () => (
 
 ## Properties
 
-| Property          | Attribute            | Description                        | Type                        | Default     |
-| ----------------- | -------------------- | ---------------------------------- | --------------------------- | ----------- |
-| `disabled`        | `disabled`           | (optional) Range input disabled    | `boolean`                   | `false`     |
-| `hideLabel`       | `hide-label`         | (optional) Hide value label        | `boolean`                   | `false`     |
-| `hideMinMaxLabel` | `hide-min-max-label` | (optional) Hide min and max labels | `boolean`                   | `false`     |
-| `max`             | `max`                | (required) Range maximum value     | `number`                    | `undefined` |
-| `maxLabel`        | `max-label`          | (optional) Max label               | `string`                    | `undefined` |
-| `min`             | `min`                | (required) Range minimum value     | `number`                    | `undefined` |
-| `minLabel`        | `min-label`          | (optional) Min label               | `string`                    | `undefined` |
-| `step`            | `step`               | (optional) Range value step        | `number`                    | `1`         |
-| `value`           | `value`              | (optional) Range value             | `number`                    | `0`         |
-| `valueFormatter`  | `value-formatter`    | (optional) Range value formatter   | `(value: number) => string` | `identity`  |
+| Property          | Attribute            | Description                                                                                                                                    | Type                        | Default     |
+| ----------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ----------- |
+| `disabled`        | `disabled`           | (optional) Range input disabled                                                                                                                | `boolean`                   | `false`     |
+| `hideLabel`       | `hide-label`         | (optional) Hide value label                                                                                                                    | `boolean`                   | `false`     |
+| `hideMinMaxLabel` | `hide-min-max-label` | (optional) Hide min and max labels                                                                                                             | `boolean`                   | `false`     |
+| `max`             | `max`                | (required) Range maximum value                                                                                                                 | `number`                    | `undefined` |
+| `maxLabel`        | `max-label`          | (optional) Max label                                                                                                                           | `string`                    | `undefined` |
+| `min`             | `min`                | (required) Range minimum value                                                                                                                 | `number`                    | `undefined` |
+| `minLabel`        | `min-label`          | (optional) Min label                                                                                                                           | `string`                    | `undefined` |
+| `step`            | `step`               | (optional) Range value step                                                                                                                    | `number`                    | `1`         |
+| `testId`          | `data-test-id`       | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. | `string`                    | `undefined` |
+| `value`           | `value`              | (optional) Range value                                                                                                                         | `number`                    | `0`         |
+| `valueFormatter`  | `value-formatter`    | (optional) Range value formatter                                                                                                               | `(value: number) => string` | `identity`  |
 
 
 ## Events
