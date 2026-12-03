@@ -4,12 +4,14 @@ import { EIconName } from '../icon/icon.types';
 import { EValidationState } from '../text-field/text-field.types';
 import { getUTF8StringLength } from '../../utils/string.helper';
 import { setAccessibleDescriptionElements } from '../../utils/accessible-description.helper';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 // Stencil's bundled DOM types predate composed selection ranges.
 type ComposedSelection = Selection & {
 	getComposedRanges?: (options: { shadowRoots: ShadowRoot[] }) => StaticRange[];
 };
 
+/** Multi-line text input with an optional icon, placeholder and character counter. */
 @Component({
 	tag: 'kv-text-area',
 	styleUrl: 'text-area.scss',
@@ -36,6 +38,8 @@ export class KvTextArea implements ITextArea, ITextAreaEvents {
 	@Prop() accessibleLabel?: string;
 	/** @inheritdoc */
 	@Prop() accessibleDescriptionElements?: readonly Element[];
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() textChange: EventEmitter<string>;
@@ -161,6 +165,7 @@ export class KvTextArea implements ITextArea, ITextAreaEvents {
 		setAccessibleDescriptionElements(this.inputRef, this.accessibleDescriptionElements);
 	}
 
+	/** Renders the editable text box with its optional icon and, when enabled with a maximum length, the character counter. */
 	render() {
 		return (
 			<Host>
@@ -192,10 +197,11 @@ export class KvTextArea implements ITextArea, ITextAreaEvents {
 									onKeyPress={this.onKeyPress}
 									onInput={this.onInput}
 									contentEditable={this.disabled ? 'false' : 'plaintext-only'}
+									{...getTestIdAttributes(this.testId, 'input')}
 								/>
 							</div>
 							{this.counter && this.maxCharLength ? (
-								<div class="character-counter">
+								<div class="character-counter" {...getTestIdAttributes(this.testId, 'counter')}>
 									{this.curCharLength} / {this.maxCharLength}
 								</div>
 							) : null}

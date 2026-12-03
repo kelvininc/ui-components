@@ -38,7 +38,9 @@ import {
 } from './absolute-time-picker.helper';
 import { IClickDateEvent } from '../calendar/calendar.types';
 import { DATE_FORMAT } from '../calendar/calendar.config';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Picks a single date and time or a from/to range with typed date inputs and two side-by-side calendars. */
 @Component({
 	tag: 'kv-absolute-time-picker',
 	styleUrl: 'absolute-time-picker.scss',
@@ -65,6 +67,8 @@ export class KvAbsoluteTimePicker implements IAbsoluteTimePicker, IAbsoluteTimeP
 	@Prop({ reflect: false }) calendarInputMaxDate?: string = CALENDAR_INPUT_MAX_DATE;
 	/** @inheritdoc */
 	@Prop({ reflect: false }) error?: EAbsoluteTimeError;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() selectedDatesChange: EventEmitter<IAbsoluteSelectedRangeDates>;
@@ -479,6 +483,7 @@ export class KvAbsoluteTimePicker implements IAbsoluteTimePicker, IAbsoluteTimeP
 		maxDate: !isEmpty(this.maxDate) ? undefined : dayjs(this.calendarInputMaxDate, DATETIME_INPUT_MASK).valueOf()
 	});
 
+	/** Renders the optional back button and title, the date input(s) for the current mode and two consecutive month calendars. */
 	render() {
 		const fromCalendarInitialDate = getFirstCalendarInitialDate(this.displayedMonth);
 		const toCalendarInitialDate = getSecondCalendarInitialDate(this.displayedMonth);
@@ -488,7 +493,7 @@ export class KvAbsoluteTimePicker implements IAbsoluteTimePicker, IAbsoluteTimeP
 			<Host>
 				<div class="absolute-time-picker-container">
 					{this.displayBackButton && (
-						<div class="navigate-back" onClick={this.handleBackClick}>
+						<div class="navigate-back" onClick={this.handleBackClick} {...getTestIdAttributes(this.testId, 'back')}>
 							<kv-action-button-text text="Back" icon={EIconName.SlimRight} type={EActionButtonType.Text} size={EComponentSize.Small} />
 						</div>
 					)}
@@ -514,6 +519,7 @@ export class KvAbsoluteTimePicker implements IAbsoluteTimePicker, IAbsoluteTimeP
 									this.useInputMask() ? this.fromInputValue : undefined,
 									getFromDateInputState(this.error, this.getCalendarTimestampLimits())
 								)}
+								{...getTestIdAttributes(this.testId, 'from')}
 							/>
 							<kv-date-time-input
 								inputName="to-input"
@@ -531,6 +537,7 @@ export class KvAbsoluteTimePicker implements IAbsoluteTimePicker, IAbsoluteTimeP
 									this.useInputMask() ? this.toInputValue : undefined,
 									getToDateTimeInputState(this.error, this.getCalendarTimestampLimits())
 								)}
+								{...getTestIdAttributes(this.testId, 'to')}
 							/>
 						</div>
 					) : (
@@ -545,6 +552,7 @@ export class KvAbsoluteTimePicker implements IAbsoluteTimePicker, IAbsoluteTimeP
 								placeholder={DATE_INPUT_PLACEHOLDER}
 								onTextChange={ev => this.handleDateChange(ev, EInputSource.Single)}
 								{...getTypedDateInputState(this.singleInputValue, getSingleDateTimeInputState(this.error, this.getCalendarTimestampLimits()))}
+								{...getTestIdAttributes(this.testId, 'date')}
 							/>
 						</div>
 					)}
@@ -561,6 +569,7 @@ export class KvAbsoluteTimePicker implements IAbsoluteTimePicker, IAbsoluteTimeP
 							onChangeMonth={this.handleClickBackMonth}
 							onHoveredDateChange={this.handleHoveredDateChange}
 							{...this.getCalendarStringLimits()}
+							{...getTestIdAttributes(this.testId, 'calendar', 0)}
 						/>
 						<kv-calendar
 							mode={this.mode}
@@ -574,6 +583,7 @@ export class KvAbsoluteTimePicker implements IAbsoluteTimePicker, IAbsoluteTimeP
 							onChangeMonth={this.handleClickForwardMonth}
 							onHoveredDateChange={this.handleHoveredDateChange}
 							{...this.getCalendarStringLimits()}
+							{...getTestIdAttributes(this.testId, 'calendar', 1)}
 						/>
 					</div>
 				</div>

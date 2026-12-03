@@ -26,7 +26,9 @@ import { isEmpty } from 'lodash-es';
 import { getClassMap } from '../../utils/css-class.helper';
 import { ITimezoneOffset, SelectedTimestamp } from '../time-picker/time-picker.types';
 import { CUSTOM_TIME_RANGE_KEY, DEFAULT_RELATIVE_TIME_OPTIONS_GROUPS } from '../../utils/relative-time';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes, getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Lists grouped relative time ranges to choose from, with optional custom interval and timezone selection. */
 @Component({
 	tag: 'kv-relative-time-picker',
 	styleUrl: 'relative-time-picker.scss',
@@ -55,6 +57,8 @@ export class KvRelativeTimePicker implements IRelativeTimePicker, IRelativeTimeP
 	@Prop({ reflect: true }) disableTimezoneSelection?: boolean = false;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) customClass: CustomCssClass = '';
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** State that keeps the relative options that are constantly updated if the time
 	 * changes
@@ -179,7 +183,10 @@ export class KvRelativeTimePicker implements IRelativeTimePicker, IRelativeTimeP
 		this.timezoneDropdownStateChange.emit(openState);
 	};
 
+	/** Renders the groups of relative time options and, when enabled, the custom interval option and the timezone dropdown. */
 	render() {
+		const ambiguousOptionKeys = getAmbiguousTestIdKeys(this.relativeTimeOptions.flat().map(({ value }) => value));
+
 		return (
 			<Host>
 				<div
@@ -212,6 +219,7 @@ export class KvRelativeTimePicker implements IRelativeTimePicker, IRelativeTimeP
 										description={description}
 										selected={value === this.selectedTimeKey}
 										onItemSelected={detail => this.onSelectRelativeOption(detail, range)}
+										{...getItemTestIdAttributes(this.testId, 'option', value, undefined, ambiguousOptionKeys)}
 									/>
 								))}
 							</div>
@@ -225,6 +233,7 @@ export class KvRelativeTimePicker implements IRelativeTimePicker, IRelativeTimeP
 								value={CUSTOM_TIME_RANGE_KEY}
 								selected={CUSTOM_TIME_RANGE_KEY === this.selectedTimeKey}
 								onItemSelected={this.onSelectCustomizeIntervalOption}
+								{...getTestIdAttributes(this.testId, 'custom-interval')}
 							/>
 						</div>
 					)}
@@ -236,6 +245,7 @@ export class KvRelativeTimePicker implements IRelativeTimePicker, IRelativeTimeP
 								label={this.getSelectedTimezoneTitle()}
 								icon={EIconName.Edit}
 								onContentClick={this.handleShowTimezoneContent}
+								{...getTestIdAttributes(this.testId, 'timezone')}
 							>
 								<kv-single-select-dropdown
 									searchable
@@ -247,6 +257,7 @@ export class KvRelativeTimePicker implements IRelativeTimePicker, IRelativeTimeP
 									selectedOption={this.getSelectedTimezone()}
 									onOptionSelected={this.onTimezoneSelected}
 									onOpenStateChange={this.onTimezoneChange}
+									{...getTestIdAttributes(this.testId, 'timezone-dropdown')}
 								/>
 							</kv-input-wrapper>
 						</div>

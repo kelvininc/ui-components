@@ -3,8 +3,10 @@ import { ITextField } from '../text-field/text-field.types';
 import { IRelativeTimePickerOption, ITimePickerTimezone } from '../relative-time-picker/relative-time-picker.types';
 import { EventEmitter } from '@stencil/core';
 import { EAbsoluteTimePickerMode, ETooltipPosition } from '../../types';
+import { ITestId } from '../../utils/types';
 
-export interface ITimePicker {
+/** Properties of `kv-time-picker`. */
+export interface ITimePicker extends ITestId {
 	/** (optional) Configuration of the dropdown input */
 	inputConfig?: Partial<ITextField>;
 	/** (optional) Dropdown possible positions */

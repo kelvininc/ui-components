@@ -3,6 +3,7 @@ import { KvInlineEditableField } from '../inline-editable-field';
 import { KvActionButtonIcon } from '../../action-button-icon/action-button-icon';
 import { KvActionButton } from '../../action-button/action-button';
 import { ACTIVATION_MODIFIERS } from '../../action-button/test/action-button.mock';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('KvInlineEditableField (unit tests)', () => {
 	let page: SpecPage;
@@ -70,6 +71,167 @@ describe('KvInlineEditableField (unit tests)', () => {
 			component.handleKeyDown(event);
 
 			expect(save).not.toHaveBeenCalled();
+		});
+	});
+});
+
+describe('KvInlineEditableField (test ids)', () => {
+	let page: SpecPage;
+
+	/** The slotted element the field makes editable. */
+	const getEditableElement = () => page.root.querySelector('span');
+
+	/** Focuses the editable element so the field renders its confirm and cancel buttons. */
+	const startEditing = async () => {
+		getEditableElement().dispatchEvent(new Event('focus'));
+		await page.waitForChanges();
+	};
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvInlineEditableField],
+				html: `<kv-inline-editable-field value="Name"><span>Name</span></kv-inline-editable-field>`
+			});
+			await startEditing();
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvInlineEditableField],
+				html: `<kv-inline-editable-field data-test-id="name" value="Name"><span>Name</span></kv-inline-editable-field>`
+			});
+		});
+
+		it('should derive the edit id on the slotted editable element', () => {
+			expect(getTestIds(page.root)).toEqual(['name-edit']);
+			expect(getEditableElement().getAttribute('data-test-id')).toBe('name-edit');
+			expect(getEditableElement().getAttribute('contenteditable')).toBe('true');
+		});
+
+		describe('and it is being edited', () => {
+			beforeEach(startEditing);
+
+			it('should derive the cancel and confirm ids on the action buttons', () => {
+				expect(getTestIds(page.root)).toEqual(['name-edit', 'name-cancel', 'name-confirm']);
+				expect(queryTestId(page.root, 'name-cancel').tagName).toBe('KV-ACTION-BUTTON-ICON');
+				expect(queryTestId(page.root, 'name-cancel').getAttribute('icon')).toBe('kv-close');
+				expect(queryTestId(page.root, 'name-confirm').getAttribute('icon')).toBe('kv-done-all');
+			});
+
+			describe('and the test id changes', () => {
+				beforeEach(async () => {
+					page.root.setAttribute('data-test-id', 'other');
+					await page.waitForChanges();
+				});
+
+				it('should update the derived ids', () => {
+					expect(getTestIds(page.root)).toEqual(['other-edit', 'other-cancel', 'other-confirm']);
+				});
+			});
+
+			describe('and the test id is removed', () => {
+				beforeEach(async () => {
+					page.root.removeAttribute('data-test-id');
+					await page.waitForChanges();
+				});
+
+				it('should remove the derived ids', () => {
+					expect(getTestIds(page.root)).toEqual([]);
+					expect(getEditableElement().hasAttribute('data-test-id')).toBe(false);
+				});
+			});
+		});
+
+		describe('and it becomes disabled', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('disabled', '');
+				await page.waitForChanges();
+			});
+
+			it('should remove the edit id with the editable state', () => {
+				expect(getEditableElement().hasAttribute('contenteditable')).toBe(false);
+				expect(getTestIds(page.root)).toEqual([]);
+			});
+
+			describe('and enabled again', () => {
+				beforeEach(async () => {
+					page.root.removeAttribute('disabled');
+					await page.waitForChanges();
+				});
+
+				it('should derive the edit id again', () => {
+					expect(getTestIds(page.root)).toEqual(['name-edit']);
+				});
+			});
+		});
+	});
+
+	describe('when the slotted element has its own test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvInlineEditableField],
+				html: `<kv-inline-editable-field data-test-id="name" value="Name"><span data-test-id="explicit">Name</span></kv-inline-editable-field>`
+			});
+			await startEditing();
+		});
+
+		it('should keep the explicit id', () => {
+			expect(getTestIds(page.root)).toEqual(['explicit', 'name-cancel', 'name-confirm']);
+		});
+
+		describe('and the host test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should still keep the explicit id', () => {
+				expect(getEditableElement().getAttribute('data-test-id')).toBe('explicit');
+			});
+		});
+
+		describe('and the host test id is removed', () => {
+			beforeEach(async () => {
+				page.root.removeAttribute('data-test-id');
+				await page.waitForChanges();
+			});
+
+			it('should still keep the explicit id', () => {
+				expect(getTestIds(page.root)).toEqual(['explicit']);
+			});
+		});
+
+		describe('and it becomes disabled', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('disabled', '');
+				await page.waitForChanges();
+			});
+
+			it('should still keep the explicit id', () => {
+				expect(getEditableElement().getAttribute('data-test-id')).toBe('explicit');
+			});
+		});
+	});
+
+	describe('when the host test id is set after load', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvInlineEditableField],
+				html: `<kv-inline-editable-field value="Name"><span>Name</span></kv-inline-editable-field>`
+			});
+			page.root.setAttribute('data-test-id', 'late');
+			await page.waitForChanges();
+		});
+
+		it('should derive the edit id', () => {
+			expect(getTestIds(page.root)).toEqual(['late-edit']);
 		});
 	});
 });

@@ -4,6 +4,10 @@ import { MOCK_STEPS } from './wizard.mock';
 import { KvWizard } from '../wizard';
 import { EStepState } from '../wizard.types';
 import { ACTIVATION_MODIFIERS } from '../../action-button/test/action-button.mock';
+import { KvWizardFooter } from '../../wizard-footer/wizard-footer';
+import { KvWizardHeader } from '../../wizard-header/wizard-header';
+import { KvStepBar } from '../../step-bar/step-bar';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('Wizard (unit tests)', () => {
 	let page: SpecPage;
@@ -584,6 +588,107 @@ describe('Wizard (unit tests)', () => {
 			await page.waitForChanges();
 
 			expect(comp.currentFooter.nextEnabled).toBe(false);
+		});
+	});
+});
+
+const COMPONENTS = [KvWizard, KvWizardFooter, KvWizardHeader, KvStepBar];
+
+describe('Wizard (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-wizard steps={MOCK_STEPS} currentStep={1} />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-wizard data-test-id="wizard" steps={MOCK_STEPS} currentStep={1} />
+			});
+		});
+
+		it('should derive the ids of its parts and chain them through its children', () => {
+			expect(getTestIds(page.root).sort()).toEqual(
+				[
+					'wizard-header',
+					'wizard-header-title',
+					'wizard-header-description',
+					'wizard-content',
+					'wizard-footer',
+					'wizard-footer-step-counter',
+					'wizard-footer-step-0',
+					'wizard-footer-step-1',
+					'wizard-footer-step-2',
+					'wizard-footer-previous',
+					'wizard-footer-next'
+				].sort()
+			);
+		});
+
+		it('should put the footer ids on the footer buttons', () => {
+			expect(queryTestId(page.root, 'wizard-footer-next').tagName).toBe('KV-ACTION-BUTTON-TEXT');
+			expect(queryTestId(page.root, 'wizard-footer-next').getAttribute('text')).toBe('Next');
+			expect(queryTestId(page.root, 'wizard-footer-previous').getAttribute('text')).toBe('Previous');
+		});
+
+		it('should put the step ids on the step indicators', () => {
+			expect(queryTestId(page.root, 'wizard-footer-step-2').tagName).toBe('KV-STEP-INDICATOR');
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update every derived id', () => {
+				const testIds = getTestIds(page.root);
+
+				expect(testIds).toContain('other-footer-next');
+				expect(testIds).toContain('other-footer-step-1');
+				expect(testIds).toContain('other-header-title');
+				expect(testIds.filter(testId => testId.startsWith('wizard'))).toEqual([]);
+			});
+		});
+
+		describe('and the test id is removed', () => {
+			beforeEach(async () => {
+				page.root.removeAttribute('data-test-id');
+				await page.waitForChanges();
+			});
+
+			it('should remove every derived id', () => {
+				expect(getTestIds(page.root)).toEqual([]);
+			});
+		});
+	});
+
+	describe('when the test id is set after the first render', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-wizard steps={MOCK_STEPS} currentStep={2} />
+			});
+			page.root.setAttribute('data-test-id', 'late');
+			await page.waitForChanges();
+		});
+
+		it('should derive the ids', () => {
+			const testIds = getTestIds(page.root);
+
+			expect(testIds).toContain('late-footer-complete');
+			expect(testIds).toContain('late-footer-previous');
 		});
 	});
 });

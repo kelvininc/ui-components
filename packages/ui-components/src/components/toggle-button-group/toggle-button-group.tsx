@@ -3,6 +3,7 @@ import { IToggleButton } from '../toggle-button/toggle-button.types';
 import { IToggleButtonGroup, IToggleButtonGroupEvents } from './toggle-button-group.types';
 import { EComponentSize, ERadioControlType } from '../../types';
 import { focusRadioGroup, getRadioGroupTabStop, handleRadioGroupKeyDown, RadioGroupOption } from '../../utils/radio-group.helper';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part toggle-button-container - Container of toggle button.
@@ -31,6 +32,8 @@ export class KvToggleButtonGroup implements IToggleButtonGroup, IToggleButtonGro
 	@Prop({ reflect: true }) radioButtons?: Record<string, boolean> = {};
 	/** @inheritdoc */
 	@Prop() radioControlType?: ERadioControlType = ERadioControlType.Radio;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 	/** @inheritdoc */
 	@Event() checkedChange: EventEmitter<string | number>;
 
@@ -70,9 +73,11 @@ export class KvToggleButtonGroup implements IToggleButtonGroup, IToggleButtonGro
 		handleRadioGroupKeyDown(event, this.getGroupOptions(), hosts, value => this.checkedChange.emit(value));
 	};
 
+	/** Renders a `kv-toggle-button` per button; when every button is a radio, the host is a radio group with a single Tab stop. */
 	render() {
 		const isRadioGroup = this.isRadioGroup();
 		const tabStop = isRadioGroup ? getRadioGroupTabStop(this.getGroupOptions()) : -1;
+		const ambiguousOptionKeys = getAmbiguousTestIdKeys(this.buttons.map(({ value }) => value));
 		return (
 			<Host role={isRadioGroup ? 'radiogroup' : undefined} onKeyDown={this.onKeyDown}>
 				{this.buttons.map((button, index) => (
@@ -93,6 +98,7 @@ export class KvToggleButtonGroup implements IToggleButtonGroup, IToggleButtonGro
 						radioControlType={this.getRadioControlType(button)}
 						skipTabStop={isRadioGroup && index !== tabStop}
 						customAttributes={button.customAttributes}
+						{...getItemTestIdAttributes(this.testId, 'option', button.value, button.customAttributes, ambiguousOptionKeys)}
 					/>
 				))}
 			</Host>

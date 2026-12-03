@@ -1,7 +1,9 @@
 import { EventEmitter } from '@stencil/core';
 import { ICustomCss } from '../../types';
+import { ITestId } from '../../utils/types';
 
-export interface IModalConfig extends ICustomCss {
+/** Properties of `kv-modal`. */
+export interface IModalConfig extends ICustomCss, ITestId {
 	/** (optional) Defines the modal title label */
 	headerTitle?: string;
 	/** (optional) Defines if the modal has an overlay background */

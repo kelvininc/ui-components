@@ -1,6 +1,7 @@
 import { SpecPage, h } from '@stencil/core/internal';
 import { KvCalendar } from '../calendar';
 import { newSpecPage } from '@stencil/core/testing';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('Calendar (unit tests)', () => {
 	let page: SpecPage;
@@ -552,6 +553,78 @@ describe('Calendar (unit tests)', () => {
 
 			it('should return true', () => {
 				expect(result).toBe(true);
+			});
+		});
+	});
+});
+
+describe('Calendar (test ids)', () => {
+	let page: SpecPage;
+
+	/** The day ids a calendar derives for the first `days` days of a `YYYY-MM` month. */
+	const getDayIds = (hostId: string, yearMonth: string, days: number): string[] =>
+		Array.from({ length: days }, (_, index) => `${hostId}-day-${yearMonth}-${`${index + 1}`.padStart(2, '0')}`);
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvCalendar],
+				template: () => <kv-calendar initialDate="2022-08-01" />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvCalendar],
+				template: () => <kv-calendar data-test-id="calendar" initialDate="2022-08-01" />
+			});
+		});
+
+		it('should derive the navigation, title and current month day ids', () => {
+			expect(getTestIds(page.root)).toEqual(['calendar-prev', 'calendar-title', 'calendar-next', ...getDayIds('calendar', '2022-08', 31)]);
+		});
+
+		it('should put the navigation and title ids on the header elements', () => {
+			const navigators = page.root.shadowRoot.querySelectorAll('.navigator');
+
+			expect(queryTestId(page.root, 'calendar-prev')).toBe(navigators[0]);
+			expect(queryTestId(page.root, 'calendar-next')).toBe(navigators[1]);
+			expect(queryTestId(page.root, 'calendar-title').classList.contains('month')).toBe(true);
+		});
+
+		it('should put the day ids on the current month calendar day hosts only', () => {
+			const day = queryTestId(page.root, 'calendar-day-2022-08-09');
+
+			expect(day.tagName).toBe('KV-CALENDAR-DAY');
+			expect(day.getAttribute('day')).toBe('9');
+			expect(page.root.shadowRoot.querySelectorAll('kv-calendar-day[disabled]:not([data-test-id])').length).toBeGreaterThan(0);
+		});
+
+		describe('and the displayed month changes', () => {
+			beforeEach(async () => {
+				(queryTestId(page.root, 'calendar-prev') as HTMLElement).click();
+				await page.waitForChanges();
+			});
+
+			it('should derive the day ids of the new month', () => {
+				expect(getTestIds(page.root)).toEqual(['calendar-prev', 'calendar-title', 'calendar-next', ...getDayIds('calendar', '2022-07', 31)]);
+			});
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update every derived id', () => {
+				expect(getTestIds(page.root)).toEqual(['other-prev', 'other-title', 'other-next', ...getDayIds('other', '2022-08', 31)]);
 			});
 		});
 	});

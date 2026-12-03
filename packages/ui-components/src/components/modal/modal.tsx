@@ -3,6 +3,7 @@ import { CustomCssClass } from '../../types';
 import { getClassMap } from '../../utils/css-class.helper';
 import { EIconName } from '../icon/icon.types';
 import { IModalConfig, IModalEvents } from './modal.types';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part topbar - The modal's topbar section.
@@ -22,6 +23,8 @@ export class KvModal implements IModalConfig, IModalEvents {
 	@Prop() showCloseButton?: boolean = true;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) customClass: CustomCssClass = '';
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() clickClose: EventEmitter<MouseEvent>;
@@ -48,24 +51,27 @@ export class KvModal implements IModalConfig, IModalEvents {
 		this.clickOverlay.emit(ev);
 	};
 
+	/** Renders the optional overlay and the modal container with its title bar, optional close button and the header, body and footer slots. */
 	render() {
 		return (
 			<Host class={getClassMap(this.customClass)}>
-				<div class={{ 'modal-overlay': this.showOverlay }} onClick={this.onClickOverlay} />
+				<div class={{ 'modal-overlay': this.showOverlay }} onClick={this.onClickOverlay} {...getTestIdAttributes(this.testId, 'overlay')} />
 				<div class="modal-container">
-					<div class="topbar" part="topbar">
-						<div class="title">{this.headerTitle}</div>
+					<div class="topbar" part="topbar" {...getTestIdAttributes(this.testId, 'header')}>
+						<div class="title" {...getTestIdAttributes(this.testId, 'title')}>
+							{this.headerTitle}
+						</div>
 						<div class="actions">
 							<slot name="more-topbar-actions"></slot>
 							{this.showCloseButton && (
-								<div class="close-button" onClick={this.onClose}>
+								<div class="close-button" onClick={this.onClose} {...getTestIdAttributes(this.testId, 'close')}>
 									<kv-icon name={EIconName.Close} />
 								</div>
 							)}
 						</div>
 					</div>
 					{this.headerTitle && <div class="divider" />}
-					<div class="content" part="content">
+					<div class="content" part="content" {...getTestIdAttributes(this.testId, 'content')}>
 						<slot name="header"></slot>
 						<slot name="body"></slot>
 						<slot name="footer"></slot>

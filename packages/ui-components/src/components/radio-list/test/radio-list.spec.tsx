@@ -3,6 +3,8 @@ import { newSpecPage } from '@stencil/core/testing';
 import { KvRadioList } from '../radio-list';
 import { KvRadioListItem } from '../../radio-list-item/radio-list-item';
 import { DISABLED_OPTIONS_MOCK, OPTIONS_MOCK } from './radio-list.mock';
+import { KvRadio } from '../../radio/radio';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('radio group announcements', () => {
 	it.each([
@@ -114,6 +116,53 @@ describe('Radio List (unit tests)', () => {
 
 		it('should match the snapshot', () => {
 			expect(page.root).toMatchSnapshot();
+		});
+	});
+});
+
+describe('Radio List (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvRadioList, KvRadioListItem, KvRadio],
+				template: () => <kv-radio-list options={OPTIONS_MOCK} label="Choose an option" />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvRadioList, KvRadioListItem, KvRadio],
+				template: () => <kv-radio-list data-test-id="cluster" options={OPTIONS_MOCK} label="Choose an option" />
+			});
+		});
+
+		it('should derive the label id and one id per item, and none inside the items', () => {
+			expect(getTestIds(page.root)).toEqual(['cluster-label', 'cluster-item-k3s', 'cluster-item-kubernetes']);
+		});
+
+		it('should place the ids on the right elements', () => {
+			expect(queryTestId(page.root, 'cluster-label').tagName).toBe('KV-FORM-LABEL');
+			expect(queryTestId(page.root, 'cluster-item-k3s').tagName).toBe('KV-RADIO-LIST-ITEM');
+			expect(queryTestId(page.root, 'cluster-item-kubernetes').getAttribute('option-id')).toBe('kubernetes');
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-label', 'other-item-k3s', 'other-item-kubernetes']);
+			});
 		});
 	});
 });

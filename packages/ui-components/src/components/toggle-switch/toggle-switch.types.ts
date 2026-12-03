@@ -1,9 +1,11 @@
 import { EventEmitter } from '@stencil/core';
 import { EComponentSize, IToggleButton } from '../../types';
+import { ITestId } from '../../utils/types';
 
 export type IToggleSwitchOption<T = string | number> = Omit<IToggleButton<T>, 'withRadio' | 'radioControlType'>;
 
-export interface IToggleSwitch<T extends string | number | symbol = string | number | symbol> {
+/** Properties of `kv-toggle-switch`. */
+export interface IToggleSwitch<T extends string | number | symbol = string | number | symbol> extends ITestId {
 	/** (optional) List of toggle switch options */
 	options: IToggleSwitchOption<T>[];
 	/** (optional) If `true` all toggle buttons will be disabled */

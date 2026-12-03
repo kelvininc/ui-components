@@ -2,6 +2,7 @@ import { Component, Event, EventEmitter, Host, Prop, h } from '@stencil/core';
 import { IWizardFooter, IWizardFooterEvents } from './wizard-footer.types';
 import { EActionButtonType, ETooltipPosition, IStepBarStep } from '../../types';
 import { TOOLTIP_CUSTOM_STYLE } from './wizard-footer.config';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
 /**
  * @part footer-actions-container - the container of footer stepper and additional actions
@@ -47,6 +48,8 @@ export class KvWizardFooter implements IWizardFooter, IWizardFooterEvents {
 	/** @inheritdoc */
 	@Prop({ reflect: true }) showCompleteBtn: boolean;
 
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 	/** @inheritdoc */
 	@Event() stepClick: EventEmitter<number>;
 	/** @inheritdoc */
@@ -78,6 +81,7 @@ export class KvWizardFooter implements IWizardFooter, IWizardFooterEvents {
 		this.stepClick.emit(detail);
 	};
 
+	/** Renders the step bar and additional actions, and the Cancel, Previous, Next and complete buttons the footer config shows. */
 	render() {
 		return (
 			<Host>
@@ -92,6 +96,7 @@ export class KvWizardFooter implements IWizardFooter, IWizardFooterEvents {
 									progressPercentage={this.progressPercentage}
 									hasError={this.hasError}
 									onStepClicked={this.onStepClick}
+									testId={this.testId}
 								/>
 							</div>
 						)}
@@ -102,6 +107,7 @@ export class KvWizardFooter implements IWizardFooter, IWizardFooterEvents {
 							<kv-action-button-text
 								type={EActionButtonType.Tertiary}
 								text="Cancel"
+								{...getTestIdAttributes(this.testId, 'cancel')}
 								disabled={!this.cancelEnabled}
 								onClickButton={({ detail: event }) => this.onCancelClick(event)}
 							/>
@@ -110,6 +116,7 @@ export class KvWizardFooter implements IWizardFooter, IWizardFooterEvents {
 							<kv-action-button-text
 								type={EActionButtonType.Tertiary}
 								text="Previous"
+								{...getTestIdAttributes(this.testId, 'previous')}
 								disabled={!this.prevEnabled}
 								onClickButton={({ detail: event }) => this.onPrevClick(event)}
 							/>
@@ -119,6 +126,7 @@ export class KvWizardFooter implements IWizardFooter, IWizardFooterEvents {
 								<kv-action-button-text
 									type={EActionButtonType.Primary}
 									text="Next"
+									{...getTestIdAttributes(this.testId, 'next')}
 									disabled={!this.nextEnabled}
 									onClickButton={({ detail: event }) => this.onNextClick(event)}
 								/>
@@ -129,6 +137,7 @@ export class KvWizardFooter implements IWizardFooter, IWizardFooterEvents {
 								<kv-action-button-text
 									type={EActionButtonType.Primary}
 									text={this.completeBtnLabel}
+									{...getTestIdAttributes(this.testId, 'complete')}
 									disabled={!this.completeEnabled}
 									onClickButton={({ detail: event }) => this.onCompleteClick(event)}
 								/>

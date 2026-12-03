@@ -4,6 +4,11 @@ import { h } from '@stencil/core';
 import { EAbsoluteTimePickerMode, EIconName } from '../../../types';
 import { DATE_TIME_INPUT_DATE_FORMAT } from '../absolute-time-picker-dropdown-input.config';
 import type { SelectedTimeState } from '../absolute-time-picker-dropdown-input.types';
+import { KvDropdownBase } from '../../dropdown-base/dropdown-base';
+import { KvPortal } from '../../portal/portal';
+import { KvDateTimeInput } from '../../date-time-input/date-time-input';
+import { KvCalendar } from '../../calendar/calendar';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe.each([EAbsoluteTimePickerMode.Single, EAbsoluteTimePickerMode.Range])('Absolute Time Picker Dropdown Input prop updates (%s)', mode => {
 	let page: SpecPage;
@@ -247,6 +252,118 @@ describe('Absolute Time Picker Dropdown Input (unit tests)', () => {
 			expect(inputs.length).toBe(1);
 			expect(inputs[0].getAttribute('label')).toBe('When');
 			expect(inputs[0].getAttribute('placeholder')).toBe('Pick a moment');
+		});
+	});
+});
+
+describe('Absolute Time Picker Dropdown Input (test ids)', () => {
+	const COMPONENTS = [KvAbsoluteTimePickerDropdownInput, KvDropdownBase, KvPortal, KvDateTimeInput, KvCalendar];
+	let page: SpecPage;
+
+	/** The test ids without the calendar day ids, whose dates depend on the month shown. */
+	const withoutDays = (testIds: string[]): string[] => testIds.filter(testId => !testId.includes('-day-'));
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-absolute-time-picker-dropdown-input initialDate={1681319856833} isDropdownOpen />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.body)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id in range mode', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => <kv-absolute-time-picker-dropdown-input data-test-id="revert" initialDate={1681319856833} isDropdownOpen />
+			});
+		});
+
+		it('should derive the from and to input ids, chained into the inputs', () => {
+			expect(getTestIds(page.root)).toEqual([
+				'revert-from',
+				'revert-from-label',
+				'revert-from-input',
+				'revert-from-help-text',
+				'revert-to',
+				'revert-to-label',
+				'revert-to-input',
+				'revert-to-action',
+				'revert-to-help-text'
+			]);
+			expect(queryTestId(page.root, 'revert-from').tagName).toBe('KV-DATE-TIME-INPUT');
+			expect(queryTestId(page.root, 'revert-to-action').classList.contains('right-container')).toBe(true);
+		});
+
+		it('should derive the list and calendar ids on the content moved into the portal', () => {
+			const list = queryTestId(page.body, 'revert-list');
+
+			expect(list.closest('#kv-portal')).not.toBeNull();
+			expect(page.root.contains(list)).toBe(false);
+			expect(withoutDays(getTestIds(list))).toEqual([
+				'revert-calendar-0',
+				'revert-calendar-0-prev',
+				'revert-calendar-0-title',
+				'revert-calendar-0-next',
+				'revert-calendar-1',
+				'revert-calendar-1-prev',
+				'revert-calendar-1-title',
+				'revert-calendar-1-next'
+			]);
+			expect(getTestIds(list)).toContain('revert-calendar-1-day-2023-05-31');
+		});
+
+		it('should never repeat a test id', () => {
+			const testIds = getTestIds(page.body);
+
+			expect(new Set(testIds).size).toBe(testIds.length);
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update every derived id, in the portal too', () => {
+				const testIds = getTestIds(page.body);
+
+				expect(testIds).toEqual(expect.arrayContaining(['other-from-input', 'other-to-action', 'other-list', 'other-calendar-0-prev', 'other-calendar-1-next']));
+				expect(testIds.filter(testId => testId.startsWith('revert'))).toEqual([]);
+			});
+		});
+	});
+
+	describe('when the host has a test id in single mode with three calendars', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: COMPONENTS,
+				template: () => (
+					<kv-absolute-time-picker-dropdown-input
+						data-test-id="revert"
+						mode={EAbsoluteTimePickerMode.Single}
+						initialDate={1681319856833}
+						numberOfCalendars={3}
+						fromInputConfig={{ label: 'Date' }}
+						isDropdownOpen
+					/>
+				)
+			});
+		});
+
+		it('should derive the date input id instead of the range inputs', () => {
+			expect(getTestIds(page.root)).toEqual(['revert-date', 'revert-date-label', 'revert-date-input', 'revert-date-action', 'revert-date-help-text']);
+		});
+
+		it('should derive one calendar id per calendar, by index', () => {
+			const list = queryTestId(page.body, 'revert-list');
+
+			expect(withoutDays(getTestIds(list)).filter(testId => /^revert-calendar-\d$/.test(testId))).toEqual(['revert-calendar-0', 'revert-calendar-1', 'revert-calendar-2']);
 		});
 	});
 });

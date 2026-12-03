@@ -18,6 +18,7 @@ import { ComputePositionConfig } from '@floating-ui/dom';
 import { EAbsoluteTimeError, EAbsoluteTimePickerMode, EComponentSize, ETooltipPosition, ITimezoneOffset, SelectedRange } from '../../types';
 import { IRelativeTimePickerOption, ITimePickerRelativeTime, ITimePickerTimezone } from '../relative-time-picker/relative-time-picker.types';
 import { getDefaultTimezone, getDefaultTimezones, getTimezoneOffset } from '../../utils/date/date.helper';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 import { ITimePicker, ITimePickerEvents, ITimePickerTimeState, ITimePickerTime, SelectedTimestamp } from './time-picker.types';
 import {
 	buildCustomIntervalTimeRange,
@@ -42,6 +43,7 @@ import { getAbsoluteTimePickerError } from '../absolute-time-picker-dropdown/abs
 import { CUSTOM_TIME_RANGE_KEY, DEFAULT_RELATIVE_TIME_OPTIONS_GROUPS, buildOptionRange, buildTimestampRange, getRelativeTimeOption } from '../../utils/relative-time';
 import { COMPONENT_STRINGS } from '../../strings';
 
+/** Dropdown for choosing a time range from relative options or a custom absolute interval, with optional timezone selection. */
 @Component({
 	tag: 'kv-time-picker',
 	styleUrl: 'time-picker.scss',
@@ -84,6 +86,8 @@ export class KvTimePicker implements ITimePicker, ITimePickerEvents {
 	@Prop({ reflect: false }) zIndex?: number = TIME_PICKER_PORTAL_Z_INDEX;
 	/** @inheritdoc */
 	@Prop({ reflect: false }) tooltipPosition?: ETooltipPosition = ETooltipPosition.TopStart;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	// Defines what content is being displayed
 	@State() timePickerView: ETimePickerView = ETimePickerView.RelativeTimePicker;
@@ -558,6 +562,7 @@ export class KvTimePicker implements ITimePicker, ITimePickerEvents {
 		this.internalDropdownsOpen = openState;
 	};
 
+	/** Renders the dropdown with the relative and absolute time pickers for the current view and, when visible, a footer with the calendar toggle and the Cancel and Apply actions. */
 	render() {
 		const dropdownPositionConfig = this.dropdownPositionOptions;
 		const inputConfig = this.getInputConfig();
@@ -576,6 +581,7 @@ export class KvTimePicker implements ITimePicker, ITimePickerEvents {
 					disabled={this.disabled}
 					zIndex={this.zIndex}
 					clickOutsideClose={!this.internalDropdownsOpen}
+					testId={this.testId}
 				>
 					<slot name="right-slot" slot="right-slot" />
 					<slot name="left-slot" slot="left-slot" />
@@ -618,6 +624,7 @@ export class KvTimePicker implements ITimePicker, ITimePickerEvents {
 									onTimezoneChange={this.onSelectedTimezoneChange}
 									onTimezoneInputClicked={this.displayInputWrapperContent}
 									onTimezoneDropdownStateChange={this.onInternalDropdownsStateChange}
+									{...getTestIdAttributes(this.testId, 'relative')}
 								/>
 							</div>
 							<div
@@ -643,6 +650,7 @@ export class KvTimePicker implements ITimePicker, ITimePickerEvents {
 									calendarInputMaxDate={getCalendarLimitDateFormatted(this.calendarInputMaxDate, timezoneName, CALENDAR_INPUT_MAX_DATE)}
 									// An emptied or partly typed input is not the date the error is about
 									error={this.hasInvalidDateInput ? undefined : calendarError}
+									{...getTestIdAttributes(this.testId, 'absolute')}
 								/>
 							</div>
 						</div>
@@ -658,6 +666,7 @@ export class KvTimePicker implements ITimePicker, ITimePickerEvents {
 												size={EComponentSize.Small}
 												onClick={this.onShowCalendarClick}
 												disabled={this.calendarViewLocked}
+												{...getTestIdAttributes(this.testId, 'calendar-toggle')}
 											/>
 											<div class="toggle-text">{COMPONENT_STRINGS.showCalendar}</div>
 										</div>
@@ -665,7 +674,13 @@ export class KvTimePicker implements ITimePicker, ITimePickerEvents {
 								</div>
 								{this.isCalendarVisible() && (
 									<div class="actions">
-										<kv-action-button-text type={EActionButtonType.Secondary} size={EComponentSize.Small} text="Cancel" onClickButton={this.onClickCancel} />
+										<kv-action-button-text
+											type={EActionButtonType.Secondary}
+											size={EComponentSize.Small}
+											text="Cancel"
+											onClickButton={this.onClickCancel}
+											{...getTestIdAttributes(this.testId, 'cancel')}
+										/>
 										<kv-tooltip text={this.getApplyButtonTooltipText(isApplyDisabled)} position={ETooltipPosition.TopStart}>
 											<kv-action-button-text
 												type={EActionButtonType.Primary}
@@ -673,6 +688,7 @@ export class KvTimePicker implements ITimePicker, ITimePickerEvents {
 												text="Apply"
 												disabled={isApplyDisabled}
 												onClickButton={this.onClickApply}
+												{...getTestIdAttributes(this.testId, 'apply')}
 											/>
 										</kv-tooltip>
 									</div>

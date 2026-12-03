@@ -1,9 +1,11 @@
 import { Component, Host, Method, Prop, State, h } from '@stencil/core';
 import { VNode, Watch } from '@stencil/core/internal';
-import { clamp, debounce, throttle } from 'lodash-es';
+import { clamp, debounce, isEmpty, throttle } from 'lodash-es';
 import { buildElement } from './virtualized-list.helper';
 import { IVirtualizedList, RenderItemFunc } from './virtualized-list.types';
+import { getAmbiguousTestIdKeys, getItemTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Virtualized list of fixed-height items: only the items in the viewport, plus `overscanCount` on each side, are rendered. */
 @Component({
 	tag: 'kv-virtualized-list',
 	styleUrl: 'virtualized-list.scss',
@@ -20,6 +22,8 @@ export class KvVirtualizedList implements IVirtualizedList {
 	@Prop({ reflect: true }) renderItem: RenderItemFunc;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) overscanCount: number = 5;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	private containerElement: HTMLDivElement;
 
@@ -57,9 +61,41 @@ export class KvVirtualizedList implements IVirtualizedList {
 		this.updateVisibleElements();
 	}
 
+	/** Marks the rows' test ids stale when the host id, or the keys they derive from, change; `componentWillRender` refreshes them. */
+	@Watch('testId')
+	@Watch('itemCount')
+	@Watch('getItemKey')
+	markTestIdsStale() {
+		this.testIdsStale = true;
+	}
+
 	@State() totalHeight = 1;
 	@State() scrollTop: number = 0;
 	@State() elements: VNode[];
+
+	/** The keys more than one item shares, which get no derived id; `undefined` when the host has no test id. */
+	private ambiguousItemKeys?: ReadonlySet<string>;
+	/** Whether the host id, item count or key provider changed since the rows' test ids were last derived. */
+	private testIdsStale = true;
+
+	/**
+	 * Refreshes the ambiguous keys, and the rendered rows' test ids, once per update that changed them. Doing it here
+	 * rather than in the watchers waits for every prop of the same update, such as `itemCount` with a new `getItemKey`.
+	 */
+	componentWillRender() {
+		if (!this.testIdsStale) return;
+
+		this.testIdsStale = false;
+		// Reading every key costs a pass over the list, so only do it when ids are derived at all
+		this.ambiguousItemKeys = isEmpty(this.testId?.trim())
+			? undefined
+			: getAmbiguousTestIdKeys(Array.from({ length: this.itemCount ?? 0 }, (_, index) => this.getItemKey(index)));
+
+		// The rows are first built after load; later ones are rebuilt so their ids follow the change
+		if (this.elements !== undefined) {
+			this.updateVisibleElements();
+		}
+	}
 
 	componentDidLoad() {
 		this.updateTotalHeight();
@@ -111,7 +147,6 @@ export class KvVirtualizedList implements IVirtualizedList {
 		const elements: VNode[] = [];
 		let accumulator = 0;
 		const overscanHeight = this.overscanCount * this.itemHeight;
-
 		for (let index = 0; index < this.itemCount; index++) {
 			let itemkey = this.getItemKey(index);
 
@@ -126,7 +161,16 @@ export class KvVirtualizedList implements IVirtualizedList {
 				break;
 			}
 
-			elements.push(buildElement(index, itemkey, this.itemHeight, accumulator, this.renderItem));
+			elements.push(
+				buildElement(
+					index,
+					itemkey,
+					this.itemHeight,
+					accumulator,
+					this.renderItem,
+					getItemTestIdAttributes(this.testId, 'item', itemkey, undefined, this.ambiguousItemKeys)
+				)
+			);
 			accumulator += this.itemHeight;
 		}
 

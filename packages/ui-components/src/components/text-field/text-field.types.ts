@@ -2,6 +2,7 @@ import { EventEmitter } from '@stencil/core';
 import { EComponentSize, ITooltip } from '../../types';
 import { EIconName } from '../icon/icon.types';
 import { HostAttributes } from '@stencil/core/internal';
+import { ITestId } from '../../utils/types';
 
 export enum EInputFieldType {
 	Text = 'text',
@@ -32,7 +33,8 @@ export interface ITextFieldEvents {
 	fieldClick: EventEmitter<MouseEvent>;
 }
 
-export interface ITextField {
+/** Properties of `kv-text-field`. */
+export interface ITextField extends ITestId {
 	/** (optional) Text field type */
 	type?: EInputFieldType;
 	/** (optional) Text field label */

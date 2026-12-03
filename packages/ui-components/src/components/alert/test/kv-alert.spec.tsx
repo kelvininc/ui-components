@@ -2,6 +2,7 @@ import { SpecPage, newSpecPage } from '@stencil/core/testing';
 import { KvAlert } from '../alert';
 import { KvActionButtonText } from '../../action-button-text/action-button-text';
 import { KvActionButton } from '../../action-button/action-button';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('Alert (unit tests', () => {
 	let page: SpecPage;
@@ -83,6 +84,69 @@ describe('Alert (unit tests', () => {
 
 			expect(button.getAttribute('role')).toBe('button');
 			expect(button.getAttribute('aria-label')).toBe('Close');
+		});
+	});
+});
+
+describe('Alert (test ids)', () => {
+	let page: SpecPage;
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvAlert],
+				html: '<kv-alert type="info" label="Main Message" description="Secondary Message" closable />'
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvAlert],
+				html: '<kv-alert data-test-id="alert" type="info" label="Main Message" description="Secondary Message" closable />'
+			});
+		});
+
+		it('should derive the title, description and close ids', () => {
+			expect(getTestIds(page.root)).toEqual(['alert-title', 'alert-description', 'alert-close']);
+		});
+
+		it('should place the ids on the right elements', () => {
+			expect(queryTestId(page.root, 'alert-title').classList.contains('title')).toBe(true);
+			expect(queryTestId(page.root, 'alert-description').classList.contains('description')).toBe(true);
+
+			const close = queryTestId(page.root, 'alert-close');
+			expect(close.tagName).toBe('KV-ACTION-BUTTON-TEXT');
+			expect(close.classList.contains('close-button')).toBe(true);
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-title', 'other-description', 'other-close']);
+			});
+		});
+	});
+
+	describe('when the host has a test id and no description nor close button', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvAlert],
+				html: '<kv-alert data-test-id="alert" type="info" label="Main Message" />'
+			});
+		});
+
+		it('should only derive the title id', () => {
+			expect(getTestIds(page.root)).toEqual(['alert-title']);
 		});
 	});
 });

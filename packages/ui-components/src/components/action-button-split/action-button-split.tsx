@@ -4,7 +4,9 @@ import { EComponentSize } from '../../utils/types';
 import { EIconName } from '../icon/icon.types';
 import { IActionButtonSplitConfig } from './action-button-split.types';
 import { COMPONENT_STRINGS } from '../../strings';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Split action button: a main button with text and an optional icon, joined to an icon-only button that usually opens more options. */
 @Component({
 	tag: 'kv-action-button-split',
 	styleUrl: 'action-button-split.scss',
@@ -33,6 +35,8 @@ export class KvActionButtonSplit implements IActionButtonSplitConfig {
 	@Prop() accessibleDescriptionElements?: readonly Element[];
 	/** @inheritdoc */
 	@Prop() splitAccessibleLabel: string = COMPONENT_STRINGS.moreOptions;
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() clickLeftButton: EventEmitter<MouseEvent>;
@@ -66,6 +70,7 @@ export class KvActionButtonSplit implements IActionButtonSplitConfig {
 		this.blurRightButton.emit(event.detail);
 	};
 
+	/** Renders the main text button and the icon-only split button side by side, re-emitting their click, focus and blur events. */
 	render() {
 		return (
 			<Host>
@@ -83,6 +88,7 @@ export class KvActionButtonSplit implements IActionButtonSplitConfig {
 						onFocusButton={this.onFocusLeftButton}
 						onBlurButton={this.onBlurLeftButton}
 						exportparts="button"
+						{...getTestIdAttributes(this.testId, 'main')}
 					/>
 					<kv-action-button
 						type={this.type}
@@ -93,6 +99,7 @@ export class KvActionButtonSplit implements IActionButtonSplitConfig {
 						onFocusButton={this.onFocusRightButton}
 						onBlurButton={this.onBlurRightButton}
 						exportparts="button"
+						{...getTestIdAttributes(this.testId, 'menu')}
 					>
 						<kv-icon name={this.splitIcon} exportparts="icon" />
 					</kv-action-button>

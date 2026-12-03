@@ -5,6 +5,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Lists grouped relative time ranges to choose from, with optional custom interval and timezone selection.
+
 ## Usage
 
 ### React
@@ -41,6 +45,7 @@ export const KvRelativeTimePickerExample: React.FC = () => (
 | `options`                     | `options`                        | (optional) Selectable relative time options                                                                                                                                             | `IRelativeTimePickerOption[][]`     | `DEFAULT_RELATIVE_TIME_OPTIONS_GROUPS` |
 | `selectedTimeKey`             | `selected-time-key`              | (optional) Selected time range key                                                                                                                                                      | `string`                            | `undefined`                            |
 | `selectedTimezone`            | `selected-timezone`              | (optional) Currently selected timezone name                                                                                                                                             | `string`                            | `undefined`                            |
+| `testId`                      | `data-test-id`                   | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.                                          | `string`                            | `undefined`                            |
 | `timezoneContentVisible`      | `timezone-content-visible`       | (optional) Determines if the input wrapper content containing the timezone is visible if true, the dropdown will be visible; if false, the content will display the timezone title      | `boolean`                           | `false`                                |
 | `timezoneSelectionEnabled`    | `timezone-selection-enabled`     | (optional) Defines if the timezone select option is available                                                                                                                           | `boolean`                           | `true`                                 |
 | `timezones`                   | `timezones`                      | (optional) List of all selectable timezones                                                                                                                                             | `ITimezoneOffset[]`                 | `getDefaultTimezones()`                |

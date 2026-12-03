@@ -3,7 +3,9 @@ import { COMPONENT_STRINGS } from '../../strings';
 import { EActionButtonType } from '../action-button/action-button.types';
 import { EIconName } from '../icon/icon.types';
 import { DEFAULT_MAX_LENGTH, DELAYED_BLUR_MS } from './inline-editable-field.config';
+import { TEST_ID_ATTRIBUTE, buildTestId, getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Makes its single slotted element editable in place, with discard and save actions shown while editing. */
 @Component({
 	tag: 'kv-inline-editable-field',
 	styleUrl: 'inline-editable-field.scss'
@@ -12,6 +14,8 @@ export class KvInlineEditableField {
 	@Element() el: HTMLKvInlineEditableFieldElement;
 
 	private slotEl: HTMLElement;
+	/** The derived test id this component set on the slotted element (never a consumer's own id). */
+	private appliedEditTestId?: string;
 
 	/**
 	 * The value of the field.
@@ -31,6 +35,12 @@ export class KvInlineEditableField {
 	 * content and confirming reverts to the previous value.
 	 */
 	@Prop({ reflect: true }) placeholder?: string;
+	/**
+	 * (optional) Test id of the component. Set it with the `data-test-id` attribute on the host.
+	 * Internal elements get derived test ids (`<testId>-<part>`). See `TEST_IDS.md` for the list.
+	 * The slotted editable element gets `<testId>-edit` only when it has no `data-test-id` of its own.
+	 */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/**
 	 * Emitted when the content is edited.
@@ -110,6 +120,48 @@ export class KvInlineEditableField {
 		}
 	}
 
+	/** Re-syncs the derived edit test id on the slotted element when `testId` changes, unless the field is disabled or has no slotted element. */
+	@Watch('testId')
+	handleTestIdChange() {
+		if (!this.slotEl || this.disabled) return;
+
+		this.syncEditTestId();
+	}
+
+	/**
+	 * Sets `<testId>-edit` on the slotted element, or removes the id this component set when there is no test id.
+	 * A `data-test-id` the consumer set on the slotted element is never changed.
+	 */
+	private syncEditTestId() {
+		const currentTestId = this.slotEl.getAttribute(TEST_ID_ATTRIBUTE);
+		const isOwnTestId = this.appliedEditTestId !== undefined && currentTestId === this.appliedEditTestId;
+
+		// An id the consumer set on the slotted element wins and is never touched
+		if (currentTestId !== null && !isOwnTestId) {
+			this.appliedEditTestId = undefined;
+			return;
+		}
+
+		const editTestId = buildTestId(this.testId, 'edit');
+
+		if (editTestId === undefined) {
+			this.removeEditTestId();
+			return;
+		}
+
+		this.slotEl.setAttribute(TEST_ID_ATTRIBUTE, editTestId);
+		this.appliedEditTestId = editTestId;
+	}
+
+	/** Removes the derived edit test id from the slotted element if it is still the one this component set, and forgets it. */
+	private removeEditTestId() {
+		if (this.appliedEditTestId !== undefined && this.slotEl.getAttribute(TEST_ID_ATTRIBUTE) === this.appliedEditTestId) {
+			this.slotEl.removeAttribute(TEST_ID_ATTRIBUTE);
+		}
+
+		this.appliedEditTestId = undefined;
+	}
+
 	private discardContent = () => {
 		this.slotEl.innerText = this.value;
 	};
@@ -159,6 +211,7 @@ export class KvInlineEditableField {
 		this.isSaveDisabled = this.slotEl.innerText.trim().length === 0;
 	};
 
+	/** Makes the slotted element editable: adds the styling class, `contenteditable` and placeholder, attaches the blur, focus and input listeners and syncs the edit test id. */
 	private initializeEditableContent() {
 		this.slotEl.classList.add('inline-editable-field-slot');
 		this.slotEl.setAttribute('contenteditable', 'true');
@@ -168,8 +221,10 @@ export class KvInlineEditableField {
 		this.slotEl.addEventListener('blur', this.handleBlur);
 		this.slotEl.addEventListener('focus', this.handleFocus);
 		this.slotEl.addEventListener('input', this.checkSaveBtnDisabled);
+		this.syncEditTestId();
 	}
 
+	/** Undoes `initializeEditableContent`: removes the styling class, `contenteditable`, placeholder, listeners and the derived edit test id. Does nothing without a slotted element. */
 	private destroyEditableContent() {
 		if (!this.slotEl) return;
 
@@ -179,6 +234,7 @@ export class KvInlineEditableField {
 		this.slotEl.removeEventListener('blur', this.handleBlur);
 		this.slotEl.removeEventListener('focus', this.handleFocus);
 		this.slotEl.removeEventListener('input', this.checkSaveBtnDisabled);
+		this.removeEditTestId();
 	}
 
 	componentDidLoad() {
@@ -204,6 +260,7 @@ export class KvInlineEditableField {
 		this.destroyEditableContent();
 	}
 
+	/** Renders only the slot when disabled; otherwise the slot plus the discard and save buttons while editing. */
 	render() {
 		if (this.disabled) {
 			return (
@@ -235,6 +292,7 @@ export class KvInlineEditableField {
 								icon={EIconName.Close}
 								accessibleLabel={COMPONENT_STRINGS.discardChanges}
 								onClickButton={this.discardContent}
+								{...getTestIdAttributes(this.testId, 'cancel')}
 							/>
 							<kv-action-button-icon
 								type={EActionButtonType.Tertiary}
@@ -242,6 +300,7 @@ export class KvInlineEditableField {
 								accessibleLabel={COMPONENT_STRINGS.saveChanges}
 								disabled={this.isSaveDisabled}
 								onClickButton={this.saveChanges}
+								{...getTestIdAttributes(this.testId, 'confirm')}
 							/>
 						</Fragment>
 					)}

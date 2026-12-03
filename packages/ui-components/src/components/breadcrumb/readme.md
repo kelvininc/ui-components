@@ -25,9 +25,10 @@ export const KvBreadcrumbExample: React.FC = (props) => (
 
 ## Properties
 
-| Property | Attribute | Description                    | Type                | Default |
-| -------- | --------- | ------------------------------ | ------------------- | ------- |
-| `items`  | `items`   | (required) List of breadcrumbs | `IBreadcrumbItem[]` | `[]`    |
+| Property | Attribute      | Description                                                                                                                                                                                       | Type                | Default     |
+| -------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- | ----------- |
+| `items`  | `items`        | (required) List of breadcrumbs                                                                                                                                                                    | `IBreadcrumbItem[]` | `[]`        |
+| `testId` | `data-test-id` | (optional) Test id of the component. Set it with the `data-test-id` attribute on the host. Each breadcrumb item gets a derived test id (`<testId>-item-<index>`). See `TEST_IDS.md` for the list. | `string`            | `undefined` |
 
 
 ## Events

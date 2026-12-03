@@ -44,6 +44,7 @@ export const RadioExample: React.FC = () => (
 | `label`                         | `label`                           | (optional) The label text for the radio.                                                                                                                                       | `string`                                       | `''`                   |
 | `size`                          | `size`                            | (optional) Sets this component item to a different styling configuration                                                                                                       | `EComponentSize.Large \| EComponentSize.Small` | `EComponentSize.Small` |
 | `skipTabStop`                   | `skip-tab-stop`                   | (optional) If `true` Tab skips this radio. A radio group keeps one Tab stop (its selection, or the first option) and moves between options with the arrow keys. Default: false | `boolean`                                      | `false`                |
+| `testId`                        | `data-test-id`                    | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.                                 | `string`                                       | `undefined`            |
 
 
 ## Events

@@ -75,14 +75,15 @@ export const AlertExample: React.FC<IAlertConfig> = () => (
 
 ## Properties
 
-| Property             | Attribute     | Description                                                                               | Type                                                                              | Default                |
-| -------------------- | ------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------- |
-| `closable`           | `closable`    | (optional) Defines if the close button should be shown, defaults to `false`               | `boolean`                                                                         | `false`                |
-| `description`        | `description` | (optional) Defines the description text to show                                           | `string`                                                                          | `undefined`            |
-| `label` _(required)_ | `label`       | (required) Defines the label (title) text to show                                         | `string`                                                                          | `undefined`            |
-| `showIcon`           | `show-icon`   | (optional) Defines if the icon should be shown, defaults to `true`                        | `boolean`                                                                         | `true`                 |
-| `size`               | `size`        | (optional) Defines the size of the component, defaults to EComponentType.Large            | `EComponentSize.Large \| EComponentSize.Small`                                    | `EComponentSize.Large` |
-| `type` _(required)_  | `type`        | (required) Defines the type of alert to show, possible values are defined in `EAlertType` | `EAlertType.Error \| EAlertType.Info \| EAlertType.Success \| EAlertType.Warning` | `undefined`            |
+| Property             | Attribute      | Description                                                                                                                                    | Type                                                                              | Default                |
+| -------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------- |
+| `closable`           | `closable`     | (optional) Defines if the close button should be shown, defaults to `false`                                                                    | `boolean`                                                                         | `false`                |
+| `description`        | `description`  | (optional) Defines the description text to show                                                                                                | `string`                                                                          | `undefined`            |
+| `label` _(required)_ | `label`        | (required) Defines the label (title) text to show                                                                                              | `string`                                                                          | `undefined`            |
+| `showIcon`           | `show-icon`    | (optional) Defines if the icon should be shown, defaults to `true`                                                                             | `boolean`                                                                         | `true`                 |
+| `size`               | `size`         | (optional) Defines the size of the component, defaults to EComponentType.Large                                                                 | `EComponentSize.Large \| EComponentSize.Small`                                    | `EComponentSize.Large` |
+| `testId`             | `data-test-id` | (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. | `string`                                                                          | `undefined`            |
+| `type` _(required)_  | `type`         | (required) Defines the type of alert to show, possible values are defined in `EAlertType`                                                      | `EAlertType.Error \| EAlertType.Info \| EAlertType.Success \| EAlertType.Warning` | `undefined`            |
 
 
 ## Events

@@ -1,5 +1,6 @@
 import { EventEmitter } from '@stencil/core';
 import { EComponentSize, EIconName, EValidationState } from '../../types';
+import { ITestId } from '../../utils/types';
 
 export enum EDateTimeInputTypeStyle {
 	Separated = 'separated',
@@ -18,7 +19,8 @@ export interface IDateTimeInputEvents {
 	rightIconClick: EventEmitter<void>;
 }
 
-export interface IDateTimeInput {
+/** Properties of `kv-date-time-input`. */
+export interface IDateTimeInput extends ITestId {
 	/** (optional) Date time input label */
 	label?: string;
 	/** (optional) Date time input name */

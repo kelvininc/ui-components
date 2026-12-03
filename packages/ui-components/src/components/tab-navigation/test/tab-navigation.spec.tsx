@@ -3,6 +3,10 @@ import { cloneDeep } from 'lodash-es';
 import { KvTabNavigation } from '../tab-navigation';
 import { TAB_ITEMS } from './tab-navigation.mock';
 import { h } from '@stencil/core';
+import { KvTabItem } from '../../tab-item/tab-item';
+import { ETabItemType } from '../../tab-item/tab-item.types';
+import { ITabNavigationItem } from '../tab-navigation.types';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 
 describe('Tab Navigation (unit tests)', () => {
 	let page: SpecPage;
@@ -73,6 +77,78 @@ describe('Tab Navigation (unit tests)', () => {
 
 		it('should match the snapshot', () => {
 			expect(page.root).toMatchSnapshot();
+		});
+	});
+});
+
+describe('Tab Navigation (test ids)', () => {
+	let page: SpecPage;
+
+	const tabs: ITabNavigationItem[] = [
+		{ tabKey: 'overview', label: 'Overview' },
+		{ tabKey: 'Data Streams', label: 'Data Streams' },
+		{ tabKey: 'settings', label: 'Settings' }
+	];
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvTabNavigation, KvTabItem],
+				template: () => <kv-tab-navigation type={ETabItemType.Secondary} selectedTabKey="overview" tabs={tabs} />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.root)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvTabNavigation, KvTabItem],
+				template: () => <kv-tab-navigation data-test-id="nav" type={ETabItemType.Secondary} selectedTabKey="overview" tabs={tabs} />
+			});
+		});
+
+		it('should derive an id for each tab item host', () => {
+			expect(getTestIds(page.root)).toEqual(['nav-tab-overview', 'nav-tab-data-streams', 'nav-tab-settings']);
+			expect(queryTestId(page.root, 'nav-tab-overview').tagName).toBe('KV-TAB-ITEM');
+			expect((queryTestId(page.root, 'nav-tab-settings') as HTMLKvTabItemElement).tabKey).toBe('settings');
+		});
+
+		describe('and the test id changes', () => {
+			beforeEach(async () => {
+				page.root.setAttribute('data-test-id', 'other');
+				await page.waitForChanges();
+			});
+
+			it('should update the derived ids', () => {
+				expect(getTestIds(page.root)).toEqual(['other-tab-overview', 'other-tab-data-streams', 'other-tab-settings']);
+			});
+		});
+	});
+
+	describe('when a tab has an explicit test id in its custom attributes', () => {
+		const tabsWithExplicitId: ITabNavigationItem[] = [
+			{ tabKey: 'overview', label: 'Overview', customAttributes: { 'data-test-id': 'explicit' } },
+			{ tabKey: 'settings', label: 'Settings' }
+		];
+
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: [KvTabNavigation, KvTabItem],
+				template: () => <kv-tab-navigation data-test-id="nav" type={ETabItemType.Secondary} tabs={tabsWithExplicitId} />
+			});
+		});
+
+		it('should keep the explicit id and not derive one for that tab', () => {
+			const [explicitTab, derivedTab] = Array.from(page.root.shadowRoot.querySelectorAll('kv-tab-item'));
+
+			expect(getTestIds(page.root)).toEqual(['explicit', 'nav-tab-settings']);
+			expect(explicitTab.hasAttribute('data-test-id')).toBe(false);
+			expect(queryTestId(page.root, 'explicit').classList.contains('tab-item-container')).toBe(true);
+			expect(derivedTab.getAttribute('data-test-id')).toBe('nav-tab-settings');
 		});
 	});
 });

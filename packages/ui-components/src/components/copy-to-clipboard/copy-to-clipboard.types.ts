@@ -1,6 +1,8 @@
 import { ComputePositionConfig } from '@floating-ui/dom';
+import { ITestId } from '../../utils/types';
 
-export interface ICopyToClipboard {
+/** Properties of `kv-copy-to-clipboard`. */
+export interface ICopyToClipboard extends ITestId {
 	/** (required) The text to copy to the clipboard when clicking */
 	copiableText: string;
 	/** (optional) The suffix to show on the `Copy` tooltip before copying */

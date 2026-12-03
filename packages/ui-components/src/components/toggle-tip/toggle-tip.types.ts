@@ -1,8 +1,9 @@
 import { EventEmitter } from '@stencil/core';
-import { ETooltipPosition, ICustomCss } from '../../utils/types/components';
+import { ETooltipPosition, ICustomCss, ITestId } from '../../utils/types/components';
 import { ComputePositionConfig } from '@floating-ui/dom';
 
-export interface IToggleTip extends ICustomCss {
+/** Properties of `kv-toggle-tip`. */
+export interface IToggleTip extends ICustomCss, ITestId {
 	/** (optional) Text of toggletip */
 	text?: string;
 	/** (optional) Position of toggletip */

@@ -3,6 +3,15 @@ import { h } from '@stencil/core';
 import { KvMultiSelectDropdown } from '../multi-select-dropdown';
 import { KvDropdown } from '../../dropdown/dropdown';
 import { ECreateOptionStatus, ISelectMultiOptions } from '../../select-multi-options/select-multi-options.types';
+import { KvDropdownBase } from '../../dropdown-base/dropdown-base';
+import { KvPortal } from '../../portal/portal';
+import { KvTextField } from '../../text-field/text-field';
+import { KvSelectMultiOptions } from '../../select-multi-options/select-multi-options';
+import { KvSelect } from '../../select/select';
+import { KvVirtualizedList } from '../../virtualized-list/virtualized-list';
+import { KvSelectOption } from '../../select-option/select-option';
+import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
+import { stubResizeObserver } from '../../../utils/testing/resize-observer';
 
 const OPTIONS: ISelectMultiOptions = {
 	'option-1': { label: 'Option 1', value: 'option-1' },
@@ -241,5 +250,106 @@ describe('Multi Select Dropdown slots (unit tests)', () => {
 		expect(rightTag.textContent.trim()).toBe('New');
 		expect(leftTag.parentElement.tagName).toBe('KV-DROPDOWN');
 		expect(leftTag.getAttribute('slot')).toBe('left-slot');
+	});
+});
+
+const TEST_ID_COMPONENTS = [KvMultiSelectDropdown, KvDropdown, KvDropdownBase, KvPortal, KvTextField, KvSelectMultiOptions, KvSelect, KvVirtualizedList, KvSelectOption];
+
+const TEST_ID_OPTIONS: ISelectMultiOptions = {
+	pump: { label: 'Main Pump', value: 'pump' },
+	valve: { label: 'Control Valve', value: 'valve' }
+};
+
+describe('Multi Select Dropdown (test ids)', () => {
+	let page: SpecPage;
+
+	beforeAll(stubResizeObserver);
+
+	describe('when the host has no test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: TEST_ID_COMPONENTS,
+				template: () => <kv-multi-select-dropdown options={TEST_ID_OPTIONS} selectionAll />
+			});
+		});
+
+		it('should not add any test id', () => {
+			expect(getTestIds(page.body)).toEqual([]);
+		});
+	});
+
+	describe('when the host has a test id', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: TEST_ID_COMPONENTS,
+				template: () => <kv-multi-select-dropdown data-test-id="assets" options={TEST_ID_OPTIONS} selectionAll />
+			});
+		});
+
+		it('should derive the trigger, list, select all and option ids', () => {
+			const list = queryTestId(page.body, 'assets-list');
+
+			expect(queryTestId(page.root, 'assets-input').tagName).toBe('INPUT');
+			expect(page.root.contains(list)).toBe(false);
+			expect(queryTestId(list, 'assets-select-all').tagName).toBe('KV-ACTION-BUTTON-TEXT');
+			expect(queryTestId(list, 'assets-option-pump').getAttribute('value')).toBe('pump');
+			expect(queryTestId(list, 'assets-option-valve').getAttribute('value')).toBe('valve');
+		});
+
+		it('should derive no ids inside the options', () => {
+			const option = queryTestId(page.body, 'assets-option-pump');
+
+			expect(option.shadowRoot.querySelector('kv-checkbox')).not.toBeNull();
+			expect(getTestIds(option)).toEqual([]);
+		});
+
+		it('should never repeat a test id', () => {
+			const testIds = getTestIds(page.body);
+
+			expect(new Set(testIds).size).toBe(testIds.length);
+		});
+	});
+
+	describe('when an option value starts with another option value', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: TEST_ID_COMPONENTS,
+				template: () => (
+					<kv-multi-select-dropdown
+						data-test-id="assets"
+						options={{ pump: { label: 'Pump', value: 'pump' }, pumpCheckbox: { label: 'Pump checkbox', value: 'pump-checkbox' } }}
+					/>
+				)
+			});
+		});
+
+		it('should give each option its own id and never repeat one', () => {
+			const testIds = getTestIds(page.body);
+
+			expect(testIds.filter(testId => testId.startsWith('assets-option-'))).toEqual(['assets-option-pump', 'assets-option-pump-checkbox']);
+			expect(queryTestId(page.body, 'assets-option-pump-checkbox').getAttribute('value')).toBe('pump-checkbox');
+			expect(new Set(testIds).size).toBe(testIds.length);
+		});
+	});
+
+	describe('when two option values only differ in case', () => {
+		beforeEach(async () => {
+			page = await newSpecPage({
+				components: TEST_ID_COMPONENTS,
+				template: () => (
+					<kv-multi-select-dropdown
+						data-test-id="assets"
+						options={{ upper: { label: 'Pump', value: 'Pump' }, lower: { label: 'pump', value: 'pump' }, valve: { label: 'Valve', value: 'valve' } }}
+					/>
+				)
+			});
+		});
+
+		it('should give neither of them a derived id, so no id names two options', () => {
+			const testIds = getTestIds(page.body);
+
+			expect(testIds.filter(testId => testId.startsWith('assets-option-'))).toEqual(['assets-option-valve']);
+			expect(new Set(testIds).size).toBe(testIds.length);
+		});
 	});
 });

@@ -8,7 +8,9 @@ import { getClassMap } from '../../utils/css-class.helper';
 import { didClickOnElement } from '../../utils/mouse-event.helper';
 import { TOGGLE_TIP_Z_INDEX } from '../../globals/config';
 import { mergeComputePositionConfigs } from '../../utils/floating-ui.helper';
+import { getTestIdAttributes } from '../../utils/test-id.helper';
 
+/** Toggle tip: clicking the slotted open element toggles a floating text/content popover, which closes on an outside click unless `isFixed`. */
 @Component({
 	tag: 'kv-toggle-tip',
 	styleUrl: 'toggle-tip.scss',
@@ -33,6 +35,8 @@ export class KvToggleTip implements IToggleTip, IToggleTipEvents {
 	@Prop({ reflect: true }) disabled?: boolean = false;
 	/** @inheritdoc */
 	@Prop({ reflect: true }) customClass?: CustomCssClass = '';
+	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
+	@Prop({ attribute: 'data-test-id' }) testId?: string;
 
 	/** @inheritdoc */
 	@Event() openStateChange: EventEmitter<boolean>;
@@ -88,10 +92,11 @@ export class KvToggleTip implements IToggleTip, IToggleTipEvents {
 		this.portal.remove();
 	}
 
+	/** Renders the clickable `open-element-slot` trigger and a portal with the tip text and `content-slot`, shown while `isOpen`. */
 	render() {
 		return (
 			<Host>
-				<div ref={el => (this.openElement = el)} onClick={this.onButtonClick} class="toggle-tip-open-element-container">
+				<div ref={el => (this.openElement = el)} onClick={this.onButtonClick} class="toggle-tip-open-element-container" {...getTestIdAttributes(this.testId, 'trigger')}>
 					<slot name="open-element-slot"></slot>
 				</div>
 				<kv-portal
@@ -103,7 +108,7 @@ export class KvToggleTip implements IToggleTip, IToggleTipEvents {
 					reference={this.openElement}
 					options={this.getOptions()}
 				>
-					<kv-tooltip-text class={{ 'toggle-tip-container': true, ...getClassMap(this.customClass) }} text={this.text}>
+					<kv-tooltip-text class={{ 'toggle-tip-container': true, ...getClassMap(this.customClass) }} text={this.text} {...getTestIdAttributes(this.testId, 'content')}>
 						{/* Shadow Root should be false to slot work here */}
 						<div>
 							<slot name="content-slot" />

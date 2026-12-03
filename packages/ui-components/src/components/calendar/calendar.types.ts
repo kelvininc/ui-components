@@ -1,7 +1,9 @@
 import { EventEmitter } from '@stencil/core';
 import { EAbsoluteTimePickerMode } from '../../types';
+import { ITestId } from '../../utils/types';
 
-export interface ICalendar {
+/** Properties of `kv-calendar`. */
+export interface ICalendar extends ITestId {
 	/** (optional) Defines if the calendar is in single date or range mode */
 	mode?: EAbsoluteTimePickerMode;
 	/** (optional) The currently selected dates */

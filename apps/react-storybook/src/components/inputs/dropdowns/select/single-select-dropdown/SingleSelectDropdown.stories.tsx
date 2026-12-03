@@ -42,6 +42,7 @@ import * as editorStyles from "./ExternalEditor.module.scss";
 
 type SingleSelectDropdownArgs = ComponentProps<typeof KvSingleSelectDropdown>;
 
+/** A single select dropdown that stores the selected option in the story args. Its test id is `single-select`. */
 const SingleSelectDropdownTemplate: StoryFn<SingleSelectDropdownArgs> = (
 	args
 ) => {
@@ -54,7 +55,11 @@ const SingleSelectDropdownTemplate: StoryFn<SingleSelectDropdownArgs> = (
 	);
 
 	return (
-		<KvSingleSelectDropdown {...args} onOptionSelected={onOptionSelected} />
+		<KvSingleSelectDropdown
+			data-test-id="single-select"
+			{...args}
+			onOptionSelected={onOptionSelected}
+		/>
 	);
 };
 
