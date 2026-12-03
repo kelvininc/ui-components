@@ -3,7 +3,7 @@
   "package": "@kelvininc/react-ui-components",
   "versionSource": "package.json",
   "componentMetadata": "@kelvininc/ui-components/manifest.json",
-  "componentContentHash": "9aa5dc4e8d789b56004a0d0a216a1bca0e53be405508db7ac91ed6b932d0de78",
+  "componentContentHash": "52e61357a2fd05ee0ce91593606272d2d5adc576c007f8f76affae2b17a66a50",
   "entries": {
     ".": [
       {
@@ -369,12 +369,12 @@
       {
         "name": "IAbsoluteTimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker`."
       },
       {
         "name": "IAbsoluteTimePickerDropdown",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker-dropdown`."
       },
       {
         "name": "IAbsoluteTimePickerDropdownEvents",
@@ -384,7 +384,7 @@
       {
         "name": "IAbsoluteTimePickerDropdownInput",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker-dropdown-input`."
       },
       {
         "name": "IAbsoluteTimePickerDropdownInputEvents",
@@ -399,7 +399,7 @@
       {
         "name": "IActionButtonSplitConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-action-button-split`, including the shared button props, its events and the test id."
       },
       {
         "name": "IActionButtonTextConfig",
@@ -424,7 +424,7 @@
       {
         "name": "IAlertConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-alert`."
       },
       {
         "name": "IAlertEvents",
@@ -474,7 +474,7 @@
       {
         "name": "ICalendar",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-calendar`."
       },
       {
         "name": "ICalendarDay",
@@ -529,7 +529,7 @@
       {
         "name": "ICopyToClipboard",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-copy-to-clipboard`."
       },
       {
         "name": "ICreateOptionState",
@@ -549,7 +549,7 @@
       {
         "name": "IDateTimeInput",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-date-time-input`."
       },
       {
         "name": "IDateTimeInputEvents",
@@ -564,7 +564,7 @@
       {
         "name": "IDescriptionList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-description-list`."
       },
       {
         "name": "IDescriptionListItem",
@@ -589,7 +589,7 @@
       {
         "name": "IDropdownBase",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-dropdown-base`."
       },
       {
         "name": "IDropdownBaseEvents",
@@ -634,7 +634,7 @@
       {
         "name": "IModalConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-modal`."
       },
       {
         "name": "IModalController",
@@ -669,7 +669,7 @@
       {
         "name": "IRadio",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-radio`."
       },
       {
         "name": "IRadioEvents",
@@ -679,7 +679,7 @@
       {
         "name": "IRadioList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-radio-list`."
       },
       {
         "name": "IRadioListEvents",
@@ -699,7 +699,7 @@
       {
         "name": "IRange",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-range`."
       },
       {
         "name": "IRangeEvents",
@@ -719,7 +719,7 @@
       {
         "name": "IRelativeTimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-relative-time-picker`."
       },
       {
         "name": "IRelativeTimePickerEvents",
@@ -744,17 +744,17 @@
       {
         "name": "ISelect",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select`."
       },
       {
         "name": "ISelectCreateOption",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select-create-option`."
       },
       {
         "name": "ISelectCreateOption1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select-create-option`."
       },
       {
         "name": "ISelectCreateOptionEvents",
@@ -844,7 +844,7 @@
       {
         "name": "IStepBar",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-step-bar`."
       },
       {
         "name": "IStepBarEvents",
@@ -879,7 +879,7 @@
       {
         "name": "ISwitchButton",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-switch-button`."
       },
       {
         "name": "ISwitchButtonEvents",
@@ -889,7 +889,7 @@
       {
         "name": "ITabNavigationConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tab-navigation`."
       },
       {
         "name": "ITabNavigationEvents",
@@ -912,14 +912,19 @@
         "description": ""
       },
       {
+        "name": "ITestId",
+        "kind": "type",
+        "description": "The test id a component derives the test ids of its internal elements from."
+      },
+      {
         "name": "ITextField",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-text-field`."
       },
       {
         "name": "ITextField1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-text-field`."
       },
       {
         "name": "ITextFieldEvents",
@@ -929,7 +934,7 @@
       {
         "name": "ITimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-time-picker`."
       },
       {
         "name": "ITimePickerEvents",
@@ -984,7 +989,7 @@
       {
         "name": "IToaster",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toaster`."
       },
       {
         "name": "IToasterController",
@@ -1009,7 +1014,7 @@
       {
         "name": "IToggleButtonGroup",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-button-group`."
       },
       {
         "name": "IToggleButtonGroupEvents",
@@ -1019,7 +1024,7 @@
       {
         "name": "IToggleSwitch",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-switch`."
       },
       {
         "name": "IToggleSwitchEvents",
@@ -1034,7 +1039,7 @@
       {
         "name": "IToggleTip",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-tip`."
       },
       {
         "name": "IToggleTipEvents",
@@ -1044,12 +1049,12 @@
       {
         "name": "ITooltip",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tooltip`."
       },
       {
         "name": "ITooltip1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tooltip`."
       },
       {
         "name": "ITooltipText",
@@ -1064,12 +1069,12 @@
       {
         "name": "IVirtualizedList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-virtualized-list`."
       },
       {
         "name": "IWizard",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-wizard`."
       },
       {
         "name": "IWizardEvents",
@@ -1089,7 +1094,7 @@
       {
         "name": "IWizardHeader",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-wizard-header`."
       },
       {
         "name": "IWizardStep",
@@ -1467,6 +1472,11 @@
         "description": ""
       },
       {
+        "name": "TEST_ID_ATTRIBUTE",
+        "kind": "type",
+        "description": "Attribute that carries a test id. Consumers set it on a component's host; components that\nderive test ids stamp `<hostId>-<part>` (or `<hostId>-<part>-<key>`) on their internal elements.\nSee `TEST_IDS.md` for the convention and the full list of derived ids."
+      },
+      {
         "name": "TIMEZONES",
         "kind": "type",
         "description": ""
@@ -1480,6 +1490,11 @@
         "name": "TOOLTIP_Z_INDEX",
         "kind": "value",
         "description": ""
+      },
+      {
+        "name": "TestIdAttributes",
+        "kind": "type",
+        "description": "The `data-test-id` attribute to spread on an element, or no attribute at all when there is no id."
       },
       {
         "name": "TimeRange",
@@ -1575,6 +1590,11 @@
         "name": "buildStartDateEndDateConfigRange",
         "kind": "type",
         "description": ""
+      },
+      {
+        "name": "buildTestId",
+        "kind": "type",
+        "description": "Builds the derived test id `<hostId>-<part>`, or `<hostId>-<part>-<key>` for a collection item.\nThe host id is kept as the consumer wrote it; only the key is slugified."
       },
       {
         "name": "buildTimestampRange",
@@ -1752,6 +1772,11 @@
         "description": ""
       },
       {
+        "name": "getItemTestIdAttributes",
+        "kind": "type",
+        "description": "Same as `getTestIdAttributes`, for a collection item that accepts `customAttributes`. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids."
+      },
+      {
         "name": "getMonthAndYearTitle",
         "kind": "type",
         "description": ""
@@ -1850,6 +1875,11 @@
         "name": "getSlotElements",
         "kind": "type",
         "description": ""
+      },
+      {
+        "name": "getTestIdAttributes",
+        "kind": "type",
+        "description": "Attributes to spread on an internal element, or on a child kv component's host, which then derives\nits own ids from it."
       },
       {
         "name": "getThemeMode",
@@ -2002,8 +2032,18 @@
         "description": "Dynamically sets the theme mode without requiring a page refresh.\nThis updates the mode attribute on the body element, which triggers\nCSS custom properties to update across all components."
       },
       {
+        "name": "slugifyTestIdKey",
+        "kind": "type",
+        "description": "Lowercases a collection key and turns every character outside `[a-z0-9-_.]` into `-`, so any option\nvalue, tab key or date can be part of a CSS attribute selector."
+      },
+      {
         "name": "stringHelper",
         "kind": "value",
+        "description": ""
+      },
+      {
+        "name": "testIdHelper",
+        "kind": "type",
         "description": ""
       },
       {
@@ -2406,12 +2446,12 @@
       {
         "name": "IAbsoluteTimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker`."
       },
       {
         "name": "IAbsoluteTimePickerDropdown",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker-dropdown`."
       },
       {
         "name": "IAbsoluteTimePickerDropdownEvents",
@@ -2421,7 +2461,7 @@
       {
         "name": "IAbsoluteTimePickerDropdownInput",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker-dropdown-input`."
       },
       {
         "name": "IAbsoluteTimePickerDropdownInputEvents",
@@ -2436,7 +2476,7 @@
       {
         "name": "IActionButtonSplitConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-action-button-split`, including the shared button props, its events and the test id."
       },
       {
         "name": "IActionButtonTextConfig",
@@ -2461,7 +2501,7 @@
       {
         "name": "IAlertConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-alert`."
       },
       {
         "name": "IAlertEvents",
@@ -2511,7 +2551,7 @@
       {
         "name": "ICalendar",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-calendar`."
       },
       {
         "name": "ICalendarDay",
@@ -2566,7 +2606,7 @@
       {
         "name": "ICopyToClipboard",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-copy-to-clipboard`."
       },
       {
         "name": "ICreateOptionState",
@@ -2586,7 +2626,7 @@
       {
         "name": "IDateTimeInput",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-date-time-input`."
       },
       {
         "name": "IDateTimeInputEvents",
@@ -2601,7 +2641,7 @@
       {
         "name": "IDescriptionList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-description-list`."
       },
       {
         "name": "IDescriptionListItem",
@@ -2626,7 +2666,7 @@
       {
         "name": "IDropdownBase",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-dropdown-base`."
       },
       {
         "name": "IDropdownBaseEvents",
@@ -2671,7 +2711,7 @@
       {
         "name": "IModalConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-modal`."
       },
       {
         "name": "IModalController",
@@ -2706,7 +2746,7 @@
       {
         "name": "IRadio",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-radio`."
       },
       {
         "name": "IRadioEvents",
@@ -2716,7 +2756,7 @@
       {
         "name": "IRadioList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-radio-list`."
       },
       {
         "name": "IRadioListEvents",
@@ -2736,7 +2776,7 @@
       {
         "name": "IRange",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-range`."
       },
       {
         "name": "IRangeEvents",
@@ -2756,7 +2796,7 @@
       {
         "name": "IRelativeTimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-relative-time-picker`."
       },
       {
         "name": "IRelativeTimePickerEvents",
@@ -2781,17 +2821,17 @@
       {
         "name": "ISelect",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select`."
       },
       {
         "name": "ISelectCreateOption",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select-create-option`."
       },
       {
         "name": "ISelectCreateOption1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select-create-option`."
       },
       {
         "name": "ISelectCreateOptionEvents",
@@ -2881,7 +2921,7 @@
       {
         "name": "IStepBar",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-step-bar`."
       },
       {
         "name": "IStepBarEvents",
@@ -2916,7 +2956,7 @@
       {
         "name": "ISwitchButton",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-switch-button`."
       },
       {
         "name": "ISwitchButtonEvents",
@@ -2926,7 +2966,7 @@
       {
         "name": "ITabNavigationConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tab-navigation`."
       },
       {
         "name": "ITabNavigationEvents",
@@ -2949,14 +2989,19 @@
         "description": ""
       },
       {
+        "name": "ITestId",
+        "kind": "type",
+        "description": "The test id a component derives the test ids of its internal elements from."
+      },
+      {
         "name": "ITextField",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-text-field`."
       },
       {
         "name": "ITextField1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-text-field`."
       },
       {
         "name": "ITextFieldEvents",
@@ -2966,7 +3011,7 @@
       {
         "name": "ITimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-time-picker`."
       },
       {
         "name": "ITimePickerEvents",
@@ -3021,7 +3066,7 @@
       {
         "name": "IToaster",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toaster`."
       },
       {
         "name": "IToasterController",
@@ -3046,7 +3091,7 @@
       {
         "name": "IToggleButtonGroup",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-button-group`."
       },
       {
         "name": "IToggleButtonGroupEvents",
@@ -3056,7 +3101,7 @@
       {
         "name": "IToggleSwitch",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-switch`."
       },
       {
         "name": "IToggleSwitchEvents",
@@ -3071,7 +3116,7 @@
       {
         "name": "IToggleTip",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-tip`."
       },
       {
         "name": "IToggleTipEvents",
@@ -3081,12 +3126,12 @@
       {
         "name": "ITooltip",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tooltip`."
       },
       {
         "name": "ITooltip1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tooltip`."
       },
       {
         "name": "ITooltipText",
@@ -3101,12 +3146,12 @@
       {
         "name": "IVirtualizedList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-virtualized-list`."
       },
       {
         "name": "IWizard",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-wizard`."
       },
       {
         "name": "IWizardEvents",
@@ -3126,7 +3171,7 @@
       {
         "name": "IWizardHeader",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-wizard-header`."
       },
       {
         "name": "IWizardStep",
@@ -3909,6 +3954,11 @@
         "description": ""
       },
       {
+        "name": "TEST_ID_ATTRIBUTE",
+        "kind": "type",
+        "description": "Attribute that carries a test id. Consumers set it on a component's host; components that\nderive test ids stamp `<hostId>-<part>` (or `<hostId>-<part>-<key>`) on their internal elements.\nSee `TEST_IDS.md` for the convention and the full list of derived ids."
+      },
+      {
         "name": "TIMEZONES",
         "kind": "type",
         "description": ""
@@ -3922,6 +3972,11 @@
         "name": "TOOLTIP_Z_INDEX",
         "kind": "value",
         "description": ""
+      },
+      {
+        "name": "TestIdAttributes",
+        "kind": "type",
+        "description": "The `data-test-id` attribute to spread on an element, or no attribute at all when there is no id."
       },
       {
         "name": "TimeRange",
@@ -4017,6 +4072,11 @@
         "name": "buildStartDateEndDateConfigRange",
         "kind": "type",
         "description": ""
+      },
+      {
+        "name": "buildTestId",
+        "kind": "type",
+        "description": "Builds the derived test id `<hostId>-<part>`, or `<hostId>-<part>-<key>` for a collection item.\nThe host id is kept as the consumer wrote it; only the key is slugified."
       },
       {
         "name": "buildTimestampRange",
@@ -4194,6 +4254,11 @@
         "description": ""
       },
       {
+        "name": "getItemTestIdAttributes",
+        "kind": "type",
+        "description": "Same as `getTestIdAttributes`, for a collection item that accepts `customAttributes`. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids."
+      },
+      {
         "name": "getMonthAndYearTitle",
         "kind": "type",
         "description": ""
@@ -4292,6 +4357,11 @@
         "name": "getSlotElements",
         "kind": "type",
         "description": ""
+      },
+      {
+        "name": "getTestIdAttributes",
+        "kind": "type",
+        "description": "Attributes to spread on an internal element, or on a child kv component's host, which then derives\nits own ids from it."
       },
       {
         "name": "getThemeMode",
@@ -4444,8 +4514,18 @@
         "description": "Dynamically sets the theme mode without requiring a page refresh.\nThis updates the mode attribute on the body element, which triggers\nCSS custom properties to update across all components."
       },
       {
+        "name": "slugifyTestIdKey",
+        "kind": "type",
+        "description": "Lowercases a collection key and turns every character outside `[a-z0-9-_.]` into `-`, so any option\nvalue, tab key or date can be part of a CSS attribute selector."
+      },
+      {
         "name": "stringHelper",
         "kind": "value",
+        "description": ""
+      },
+      {
+        "name": "testIdHelper",
+        "kind": "type",
         "description": ""
       },
       {
@@ -4848,12 +4928,12 @@
       {
         "name": "IAbsoluteTimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker`."
       },
       {
         "name": "IAbsoluteTimePickerDropdown",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker-dropdown`."
       },
       {
         "name": "IAbsoluteTimePickerDropdownEvents",
@@ -4863,7 +4943,7 @@
       {
         "name": "IAbsoluteTimePickerDropdownInput",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker-dropdown-input`."
       },
       {
         "name": "IAbsoluteTimePickerDropdownInputEvents",
@@ -4878,7 +4958,7 @@
       {
         "name": "IActionButtonSplitConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-action-button-split`, including the shared button props, its events and the test id."
       },
       {
         "name": "IActionButtonTextConfig",
@@ -4903,7 +4983,7 @@
       {
         "name": "IAlertConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-alert`."
       },
       {
         "name": "IAlertEvents",
@@ -4953,7 +5033,7 @@
       {
         "name": "ICalendar",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-calendar`."
       },
       {
         "name": "ICalendarDay",
@@ -5008,7 +5088,7 @@
       {
         "name": "ICopyToClipboard",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-copy-to-clipboard`."
       },
       {
         "name": "ICreateOptionState",
@@ -5028,7 +5108,7 @@
       {
         "name": "IDateTimeInput",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-date-time-input`."
       },
       {
         "name": "IDateTimeInputEvents",
@@ -5043,7 +5123,7 @@
       {
         "name": "IDescriptionList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-description-list`."
       },
       {
         "name": "IDescriptionListItem",
@@ -5068,7 +5148,7 @@
       {
         "name": "IDropdownBase",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-dropdown-base`."
       },
       {
         "name": "IDropdownBaseEvents",
@@ -5113,7 +5193,7 @@
       {
         "name": "IModalConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-modal`."
       },
       {
         "name": "IModalController",
@@ -5148,7 +5228,7 @@
       {
         "name": "IRadio",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-radio`."
       },
       {
         "name": "IRadioEvents",
@@ -5158,7 +5238,7 @@
       {
         "name": "IRadioList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-radio-list`."
       },
       {
         "name": "IRadioListEvents",
@@ -5178,7 +5258,7 @@
       {
         "name": "IRange",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-range`."
       },
       {
         "name": "IRangeEvents",
@@ -5198,7 +5278,7 @@
       {
         "name": "IRelativeTimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-relative-time-picker`."
       },
       {
         "name": "IRelativeTimePickerEvents",
@@ -5223,17 +5303,17 @@
       {
         "name": "ISelect",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select`."
       },
       {
         "name": "ISelectCreateOption",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select-create-option`."
       },
       {
         "name": "ISelectCreateOption1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select-create-option`."
       },
       {
         "name": "ISelectCreateOptionEvents",
@@ -5323,7 +5403,7 @@
       {
         "name": "IStepBar",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-step-bar`."
       },
       {
         "name": "IStepBarEvents",
@@ -5358,7 +5438,7 @@
       {
         "name": "ISwitchButton",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-switch-button`."
       },
       {
         "name": "ISwitchButtonEvents",
@@ -5368,7 +5448,7 @@
       {
         "name": "ITabNavigationConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tab-navigation`."
       },
       {
         "name": "ITabNavigationEvents",
@@ -5391,14 +5471,19 @@
         "description": ""
       },
       {
+        "name": "ITestId",
+        "kind": "type",
+        "description": "The test id a component derives the test ids of its internal elements from."
+      },
+      {
         "name": "ITextField",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-text-field`."
       },
       {
         "name": "ITextField1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-text-field`."
       },
       {
         "name": "ITextFieldEvents",
@@ -5408,7 +5493,7 @@
       {
         "name": "ITimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-time-picker`."
       },
       {
         "name": "ITimePickerEvents",
@@ -5463,7 +5548,7 @@
       {
         "name": "IToaster",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toaster`."
       },
       {
         "name": "IToasterController",
@@ -5488,7 +5573,7 @@
       {
         "name": "IToggleButtonGroup",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-button-group`."
       },
       {
         "name": "IToggleButtonGroupEvents",
@@ -5498,7 +5583,7 @@
       {
         "name": "IToggleSwitch",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-switch`."
       },
       {
         "name": "IToggleSwitchEvents",
@@ -5513,7 +5598,7 @@
       {
         "name": "IToggleTip",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-tip`."
       },
       {
         "name": "IToggleTipEvents",
@@ -5523,12 +5608,12 @@
       {
         "name": "ITooltip",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tooltip`."
       },
       {
         "name": "ITooltip1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tooltip`."
       },
       {
         "name": "ITooltipText",
@@ -5543,12 +5628,12 @@
       {
         "name": "IVirtualizedList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-virtualized-list`."
       },
       {
         "name": "IWizard",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-wizard`."
       },
       {
         "name": "IWizardEvents",
@@ -5568,7 +5653,7 @@
       {
         "name": "IWizardHeader",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-wizard-header`."
       },
       {
         "name": "IWizardStep",
@@ -5946,6 +6031,11 @@
         "description": ""
       },
       {
+        "name": "TEST_ID_ATTRIBUTE",
+        "kind": "type",
+        "description": "Attribute that carries a test id. Consumers set it on a component's host; components that\nderive test ids stamp `<hostId>-<part>` (or `<hostId>-<part>-<key>`) on their internal elements.\nSee `TEST_IDS.md` for the convention and the full list of derived ids."
+      },
+      {
         "name": "TIMEZONES",
         "kind": "type",
         "description": ""
@@ -5959,6 +6049,11 @@
         "name": "TOOLTIP_Z_INDEX",
         "kind": "value",
         "description": ""
+      },
+      {
+        "name": "TestIdAttributes",
+        "kind": "type",
+        "description": "The `data-test-id` attribute to spread on an element, or no attribute at all when there is no id."
       },
       {
         "name": "TimeRange",
@@ -6054,6 +6149,11 @@
         "name": "buildStartDateEndDateConfigRange",
         "kind": "type",
         "description": ""
+      },
+      {
+        "name": "buildTestId",
+        "kind": "type",
+        "description": "Builds the derived test id `<hostId>-<part>`, or `<hostId>-<part>-<key>` for a collection item.\nThe host id is kept as the consumer wrote it; only the key is slugified."
       },
       {
         "name": "buildTimestampRange",
@@ -6231,6 +6331,11 @@
         "description": ""
       },
       {
+        "name": "getItemTestIdAttributes",
+        "kind": "type",
+        "description": "Same as `getTestIdAttributes`, for a collection item that accepts `customAttributes`. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids."
+      },
+      {
         "name": "getMonthAndYearTitle",
         "kind": "type",
         "description": ""
@@ -6329,6 +6434,11 @@
         "name": "getSlotElements",
         "kind": "type",
         "description": ""
+      },
+      {
+        "name": "getTestIdAttributes",
+        "kind": "type",
+        "description": "Attributes to spread on an internal element, or on a child kv component's host, which then derives\nits own ids from it."
       },
       {
         "name": "getThemeMode",
@@ -6481,8 +6591,18 @@
         "description": "Dynamically sets the theme mode without requiring a page refresh.\nThis updates the mode attribute on the body element, which triggers\nCSS custom properties to update across all components."
       },
       {
+        "name": "slugifyTestIdKey",
+        "kind": "type",
+        "description": "Lowercases a collection key and turns every character outside `[a-z0-9-_.]` into `-`, so any option\nvalue, tab key or date can be part of a CSS attribute selector."
+      },
+      {
         "name": "stringHelper",
         "kind": "value",
+        "description": ""
+      },
+      {
+        "name": "testIdHelper",
+        "kind": "type",
         "description": ""
       },
       {
@@ -6885,12 +7005,12 @@
       {
         "name": "IAbsoluteTimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker`."
       },
       {
         "name": "IAbsoluteTimePickerDropdown",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker-dropdown`."
       },
       {
         "name": "IAbsoluteTimePickerDropdownEvents",
@@ -6900,7 +7020,7 @@
       {
         "name": "IAbsoluteTimePickerDropdownInput",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-absolute-time-picker-dropdown-input`."
       },
       {
         "name": "IAbsoluteTimePickerDropdownInputEvents",
@@ -6915,7 +7035,7 @@
       {
         "name": "IActionButtonSplitConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-action-button-split`, including the shared button props, its events and the test id."
       },
       {
         "name": "IActionButtonTextConfig",
@@ -6940,7 +7060,7 @@
       {
         "name": "IAlertConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-alert`."
       },
       {
         "name": "IAlertEvents",
@@ -6990,7 +7110,7 @@
       {
         "name": "ICalendar",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-calendar`."
       },
       {
         "name": "ICalendarDay",
@@ -7045,7 +7165,7 @@
       {
         "name": "ICopyToClipboard",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-copy-to-clipboard`."
       },
       {
         "name": "ICreateOptionState",
@@ -7065,7 +7185,7 @@
       {
         "name": "IDateTimeInput",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-date-time-input`."
       },
       {
         "name": "IDateTimeInputEvents",
@@ -7080,7 +7200,7 @@
       {
         "name": "IDescriptionList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-description-list`."
       },
       {
         "name": "IDescriptionListItem",
@@ -7105,7 +7225,7 @@
       {
         "name": "IDropdownBase",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-dropdown-base`."
       },
       {
         "name": "IDropdownBaseEvents",
@@ -7150,7 +7270,7 @@
       {
         "name": "IModalConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-modal`."
       },
       {
         "name": "IModalController",
@@ -7185,7 +7305,7 @@
       {
         "name": "IRadio",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-radio`."
       },
       {
         "name": "IRadioEvents",
@@ -7195,7 +7315,7 @@
       {
         "name": "IRadioList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-radio-list`."
       },
       {
         "name": "IRadioListEvents",
@@ -7215,7 +7335,7 @@
       {
         "name": "IRange",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-range`."
       },
       {
         "name": "IRangeEvents",
@@ -7235,7 +7355,7 @@
       {
         "name": "IRelativeTimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-relative-time-picker`."
       },
       {
         "name": "IRelativeTimePickerEvents",
@@ -7260,17 +7380,17 @@
       {
         "name": "ISelect",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select`."
       },
       {
         "name": "ISelectCreateOption",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select-create-option`."
       },
       {
         "name": "ISelectCreateOption1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-select-create-option`."
       },
       {
         "name": "ISelectCreateOptionEvents",
@@ -7360,7 +7480,7 @@
       {
         "name": "IStepBar",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-step-bar`."
       },
       {
         "name": "IStepBarEvents",
@@ -7395,7 +7515,7 @@
       {
         "name": "ISwitchButton",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-switch-button`."
       },
       {
         "name": "ISwitchButtonEvents",
@@ -7405,7 +7525,7 @@
       {
         "name": "ITabNavigationConfig",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tab-navigation`."
       },
       {
         "name": "ITabNavigationEvents",
@@ -7428,14 +7548,19 @@
         "description": ""
       },
       {
+        "name": "ITestId",
+        "kind": "type",
+        "description": "The test id a component derives the test ids of its internal elements from."
+      },
+      {
         "name": "ITextField",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-text-field`."
       },
       {
         "name": "ITextField1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-text-field`."
       },
       {
         "name": "ITextFieldEvents",
@@ -7445,7 +7570,7 @@
       {
         "name": "ITimePicker",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-time-picker`."
       },
       {
         "name": "ITimePickerEvents",
@@ -7500,7 +7625,7 @@
       {
         "name": "IToaster",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toaster`."
       },
       {
         "name": "IToasterController",
@@ -7525,7 +7650,7 @@
       {
         "name": "IToggleButtonGroup",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-button-group`."
       },
       {
         "name": "IToggleButtonGroupEvents",
@@ -7535,7 +7660,7 @@
       {
         "name": "IToggleSwitch",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-switch`."
       },
       {
         "name": "IToggleSwitchEvents",
@@ -7550,7 +7675,7 @@
       {
         "name": "IToggleTip",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-toggle-tip`."
       },
       {
         "name": "IToggleTipEvents",
@@ -7560,12 +7685,12 @@
       {
         "name": "ITooltip",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tooltip`."
       },
       {
         "name": "ITooltip1",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-tooltip`."
       },
       {
         "name": "ITooltipText",
@@ -7580,12 +7705,12 @@
       {
         "name": "IVirtualizedList",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-virtualized-list`."
       },
       {
         "name": "IWizard",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-wizard`."
       },
       {
         "name": "IWizardEvents",
@@ -7605,7 +7730,7 @@
       {
         "name": "IWizardHeader",
         "kind": "type",
-        "description": ""
+        "description": "Properties of `kv-wizard-header`."
       },
       {
         "name": "IWizardStep",
@@ -7983,6 +8108,11 @@
         "description": ""
       },
       {
+        "name": "TEST_ID_ATTRIBUTE",
+        "kind": "type",
+        "description": "Attribute that carries a test id. Consumers set it on a component's host; components that\nderive test ids stamp `<hostId>-<part>` (or `<hostId>-<part>-<key>`) on their internal elements.\nSee `TEST_IDS.md` for the convention and the full list of derived ids."
+      },
+      {
         "name": "TIMEZONES",
         "kind": "type",
         "description": ""
@@ -7996,6 +8126,11 @@
         "name": "TOOLTIP_Z_INDEX",
         "kind": "value",
         "description": ""
+      },
+      {
+        "name": "TestIdAttributes",
+        "kind": "type",
+        "description": "The `data-test-id` attribute to spread on an element, or no attribute at all when there is no id."
       },
       {
         "name": "TimeRange",
@@ -8091,6 +8226,11 @@
         "name": "buildStartDateEndDateConfigRange",
         "kind": "type",
         "description": ""
+      },
+      {
+        "name": "buildTestId",
+        "kind": "type",
+        "description": "Builds the derived test id `<hostId>-<part>`, or `<hostId>-<part>-<key>` for a collection item.\nThe host id is kept as the consumer wrote it; only the key is slugified."
       },
       {
         "name": "buildTimestampRange",
@@ -8268,6 +8408,11 @@
         "description": ""
       },
       {
+        "name": "getItemTestIdAttributes",
+        "kind": "type",
+        "description": "Same as `getTestIdAttributes`, for a collection item that accepts `customAttributes`. An explicit\n`customAttributes['data-test-id']` wins: the item keeps it where it already lands and no derived id is added,\nso an item never carries two ids."
+      },
+      {
         "name": "getMonthAndYearTitle",
         "kind": "type",
         "description": ""
@@ -8366,6 +8511,11 @@
         "name": "getSlotElements",
         "kind": "type",
         "description": ""
+      },
+      {
+        "name": "getTestIdAttributes",
+        "kind": "type",
+        "description": "Attributes to spread on an internal element, or on a child kv component's host, which then derives\nits own ids from it."
       },
       {
         "name": "getThemeMode",
@@ -8518,8 +8668,18 @@
         "description": "Dynamically sets the theme mode without requiring a page refresh.\nThis updates the mode attribute on the body element, which triggers\nCSS custom properties to update across all components."
       },
       {
+        "name": "slugifyTestIdKey",
+        "kind": "type",
+        "description": "Lowercases a collection key and turns every character outside `[a-z0-9-_.]` into `-`, so any option\nvalue, tab key or date can be part of a CSS attribute selector."
+      },
+      {
         "name": "stringHelper",
         "kind": "value",
+        "description": ""
+      },
+      {
+        "name": "testIdHelper",
+        "kind": "type",
         "description": ""
       },
       {
@@ -8639,6 +8799,13 @@
           "required": false,
           "description": "",
           "default": "DEFAULT_ROOT_ID"
+        },
+        {
+          "name": "testId",
+          "type": "string | undefined",
+          "required": false,
+          "description": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "default": null
         },
         {
           "name": "ttl",
@@ -9527,6 +9694,13 @@
           "type": "{ [key: string]: any; } | undefined",
           "required": false,
           "description": "",
+          "default": null
+        },
+        {
+          "name": "testId",
+          "type": "string | undefined",
+          "required": false,
+          "description": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
           "default": null
         }
       ],

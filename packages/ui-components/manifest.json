@@ -10,7 +10,7 @@
   "components": {
     "kv-absolute-time-picker": {
       "source": "src/components/absolute-time-picker/absolute-time-picker.tsx",
-      "description": "",
+      "description": "Picks a single date and time or a from/to range with typed date inputs and two side-by-side calendars.",
       "encapsulation": "none",
       "props": [
         {
@@ -287,6 +287,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -406,7 +425,7 @@
     },
     "kv-absolute-time-picker-dropdown": {
       "source": "src/components/absolute-time-picker-dropdown/absolute-time-picker-dropdown.tsx",
-      "description": "",
+      "description": "Dropdown that opens an absolute time picker to choose a date or a date range, committed with an Apply action.",
       "encapsulation": "none",
       "props": [
         {
@@ -628,10 +647,10 @@
         },
         {
           "name": "inputConfig",
-          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
           "complexType": {
             "original": "Partial<ITextField>",
-            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -722,6 +741,25 @@
             }
           ],
           "default": "[]",
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -893,7 +931,7 @@
     },
     "kv-absolute-time-picker-dropdown-input": {
       "source": "src/components/absolute-time-picker-dropdown-input/absolute-time-picker-dropdown-input.tsx",
-      "description": "",
+      "description": "Date input field(s) for a single date or a from/to range that open a dropdown of calendars to pick the dates from.",
       "encapsulation": "none",
       "props": [
         {
@@ -926,10 +964,10 @@
         },
         {
           "name": "fromInputConfig",
-          "type": "{\n    helpText?: string | string[];\n    highlighted?: boolean;\n    inputName?: string;\n    label?: string;\n    leftIcon?: EIconName;\n    placeholder?: string;\n    required?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n}",
+          "type": "{\n    helpText?: string | string[];\n    highlighted?: boolean;\n    inputName?: string;\n    label?: string;\n    leftIcon?: EIconName;\n    placeholder?: string;\n    required?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    testId?: string;\n}",
           "complexType": {
             "original": "IAbsoluteTimeDateTimeInputConfig",
-            "resolved": "{\n    helpText?: string | string[];\n    highlighted?: boolean;\n    inputName?: string;\n    label?: string;\n    leftIcon?: EIconName;\n    placeholder?: string;\n    required?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n}",
+            "resolved": "{\n    helpText?: string | string[];\n    highlighted?: boolean;\n    inputName?: string;\n    label?: string;\n    leftIcon?: EIconName;\n    placeholder?: string;\n    required?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    testId?: string;\n}",
             "references": {
               "IAbsoluteTimeDateTimeInputConfig": {
                 "location": "import",
@@ -1166,6 +1204,25 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "timezone",
           "type": "{\n    name: string;\n    offset: number;\n}",
           "complexType": {
@@ -1200,10 +1257,10 @@
         },
         {
           "name": "toInputConfig",
-          "type": "{\n    helpText?: string | string[];\n    highlighted?: boolean;\n    inputName?: string;\n    label?: string;\n    leftIcon?: EIconName;\n    placeholder?: string;\n    required?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n}",
+          "type": "{\n    helpText?: string | string[];\n    highlighted?: boolean;\n    inputName?: string;\n    label?: string;\n    leftIcon?: EIconName;\n    placeholder?: string;\n    required?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    testId?: string;\n}",
           "complexType": {
             "original": "IAbsoluteTimeDateTimeInputConfig",
-            "resolved": "{\n    helpText?: string | string[];\n    highlighted?: boolean;\n    inputName?: string;\n    label?: string;\n    leftIcon?: EIconName;\n    placeholder?: string;\n    required?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n}",
+            "resolved": "{\n    helpText?: string | string[];\n    highlighted?: boolean;\n    inputName?: string;\n    label?: string;\n    leftIcon?: EIconName;\n    placeholder?: string;\n    required?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    testId?: string;\n}",
             "references": {
               "IAbsoluteTimeDateTimeInputConfig": {
                 "location": "import",
@@ -2940,7 +2997,7 @@
     },
     "kv-action-button-split": {
       "source": "src/components/action-button-split/action-button-split.tsx",
-      "description": "",
+      "description": "Split action button: a main button with text and an optional icon, joined to an icon-only button that usually opens more options.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -3191,6 +3248,25 @@
           "values": [],
           "optional": false,
           "required": true,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
           "getter": false,
           "setter": false
         },
@@ -3929,6 +4005,25 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "type",
           "type": "EAlertType.Error | EAlertType.Info | EAlertType.Success | EAlertType.Warning",
           "complexType": {
@@ -4138,6 +4233,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component. Set it with the `data-test-id` attribute on the host.\nEach breadcrumb item gets a derived test id (`<testId>-item-<index>`). See `TEST_IDS.md` for the list.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -4310,7 +4424,7 @@
     },
     "kv-calendar": {
       "source": "src/components/calendar/calendar.tsx",
-      "description": "",
+      "description": "Month calendar for selecting a single day or a date range, with optional month navigation and min/max date limits.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -4572,6 +4686,25 @@
             }
           ],
           "default": "[]",
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -5189,6 +5322,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -5254,6 +5406,25 @@
           ],
           "values": [],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -5409,7 +5580,7 @@
     },
     "kv-date-time-input": {
       "source": "src/components/date-time-input/date-time-input.tsx",
-      "description": "",
+      "description": "Text input for a date and time, with an optional label, left and right icons, input mask and help text.",
       "encapsulation": "none",
       "props": [
         {
@@ -5833,6 +6004,25 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "useInputMask",
           "type": "boolean",
           "complexType": {
@@ -6106,6 +6296,25 @@
           "required": true,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [],
@@ -6174,7 +6383,7 @@
     },
     "kv-dropdown": {
       "source": "src/components/dropdown/dropdown.tsx",
-      "description": "",
+      "description": "A dropdown whose action is a read-only text field (or a slotted action) that toggles a positioned list of slotted content.",
       "encapsulation": "none",
       "props": [
         {
@@ -6295,10 +6504,10 @@
         },
         {
           "name": "inputConfig",
-          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
           "complexType": {
             "original": "Partial<ITextField>",
-            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -6414,6 +6623,25 @@
               "name": "inheritdoc"
             }
           ],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -6561,7 +6789,7 @@
     },
     "kv-dropdown-base": {
       "source": "src/components/dropdown-base/dropdown-base.tsx",
-      "description": "",
+      "description": "Shows a slotted list in a portal anchored to a slotted action element while `isOpen`, and requests closing it on a click outside or Escape.",
       "encapsulation": "none",
       "props": [
         {
@@ -6742,6 +6970,25 @@
             }
           ],
           "default": "DEFAULT_POSITION_CONFIG",
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -7829,7 +8076,7 @@
     },
     "kv-inline-editable-field": {
       "source": "src/components/inline-editable-field/inline-editable-field.tsx",
-      "description": "",
+      "description": "Makes its single slotted element editable in place, with discard and save actions shown while editing.",
       "encapsulation": "none",
       "props": [
         {
@@ -7888,6 +8135,25 @@
           "attr": "placeholder",
           "reflectToAttr": true,
           "docs": "Text displayed when the field has no value. Visible only when the slot is empty\nand the field is not in edit mode. Empty saves are not allowed: clearing all\ncontent and confirming reverts to the previous value.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component. Set it with the `data-test-id` attribute on the host.\nInternal elements get derived test ids (`<testId>-<part>`). See `TEST_IDS.md` for the list.\nThe slotted editable element gets `<testId>-edit` only when it has no `data-test-id` of its own.",
           "docsTags": [],
           "values": [],
           "optional": true,
@@ -8627,6 +8893,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -8769,7 +9054,7 @@
     },
     "kv-multi-select-dropdown": {
       "source": "src/components/multi-select-dropdown/multi-select-dropdown.tsx",
-      "description": "",
+      "description": "A dropdown for selecting several options from a searchable list, with optional select all, clear and option creation.",
       "encapsulation": "none",
       "props": [
         {
@@ -9010,10 +9295,10 @@
         },
         {
           "name": "createOptionConfig",
-          "type": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n}",
+          "type": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n    testId?: string;\n}",
           "complexType": {
             "original": "Partial<Omit<ISelectCreateOption, 'value' | 'loading'>>",
-            "resolved": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n}",
+            "resolved": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n    testId?: string;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -9368,10 +9653,10 @@
         },
         {
           "name": "inputConfig",
-          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
           "complexType": {
             "original": "Partial<ITextField>",
-            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -10055,6 +10340,25 @@
             }
           ],
           "default": "false",
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -11039,6 +11343,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -11328,6 +11651,25 @@
               "name": "inheritdoc"
             }
           ],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -11632,6 +11974,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the option, set with the `data-test-id` attribute. Its radio and the description links get derived test ids.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -11752,7 +12113,7 @@
     },
     "kv-range": {
       "source": "src/components/range/range.tsx",
-      "description": "",
+      "description": "Slider for choosing a number between a minimum and a maximum, with optional value and min/max labels.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -11960,6 +12321,25 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "value",
           "type": "number",
           "complexType": {
@@ -12109,7 +12489,7 @@
     },
     "kv-relative-time-picker": {
       "source": "src/components/relative-time-picker/relative-time-picker.tsx",
-      "description": "",
+      "description": "Lists grouped relative time ranges to choose from, with optional custom interval and timezone selection.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -12302,6 +12682,25 @@
               "name": "inheritdoc"
             }
           ],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -12541,7 +12940,7 @@
     },
     "kv-search": {
       "source": "src/components/search/search.tsx",
-      "description": "",
+      "description": "A search text field with a search icon and a reset action that clears the value.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -13018,11 +13417,30 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "tooltipConfig",
-          "type": "{\n    allowedPositions?: ETooltipPosition[];\n    contentElement?: HTMLElement;\n    customClass?: CustomCssClass;\n    customStyle?: {\n        [key: string]: string;\n    };\n    delay?: number;\n    disabled?: boolean;\n    hideDelay?: number;\n    options?: Partial<{\n        middleware?: (false | {\n            fn: (state: {\n                elements: Elements;\n                initialPlacement: Placement;\n                middlewareData: MiddlewareData;\n                placement: Placement;\n                platform: {\n                    detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable<DetectOverflowOptions>) => Promise<SideObject>;\n                } & Platform;\n                rects: ElementRects;\n                strategy: Strategy;\n                x: number;\n                y: number;\n            }) => Promisable<MiddlewareReturn>;\n            name: string;\n            options?: any;\n        })[];\n        placement?: Placement;\n        platform?: Platform;\n        strategy?: Strategy;\n    }>;\n    position?: ETooltipPosition;\n    text?: string;\n    truncate?: boolean;\n    withArrow?: boolean;\n}",
+          "type": "{\n    allowedPositions?: ETooltipPosition[];\n    contentElement?: HTMLElement;\n    customClass?: CustomCssClass;\n    customStyle?: {\n        [key: string]: string;\n    };\n    delay?: number;\n    disabled?: boolean;\n    hideDelay?: number;\n    options?: Partial<{\n        middleware?: (false | {\n            fn: (state: {\n                elements: Elements;\n                initialPlacement: Placement;\n                middlewareData: MiddlewareData;\n                placement: Placement;\n                platform: {\n                    detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable<DetectOverflowOptions>) => Promise<SideObject>;\n                } & Platform;\n                rects: ElementRects;\n                strategy: Strategy;\n                x: number;\n                y: number;\n            }) => Promisable<MiddlewareReturn>;\n            name: string;\n            options?: any;\n        })[];\n        placement?: Placement;\n        platform?: Platform;\n        strategy?: Strategy;\n    }>;\n    position?: ETooltipPosition;\n    testId?: string;\n    text?: string;\n    truncate?: boolean;\n    withArrow?: boolean;\n}",
           "complexType": {
             "original": "Partial<ITooltip>",
-            "resolved": "{\n    allowedPositions?: ETooltipPosition[];\n    contentElement?: HTMLElement;\n    customClass?: CustomCssClass;\n    customStyle?: {\n        [key: string]: string;\n    };\n    delay?: number;\n    disabled?: boolean;\n    hideDelay?: number;\n    options?: Partial<{\n        middleware?: (false | {\n            fn: (state: {\n                elements: Elements;\n                initialPlacement: Placement;\n                middlewareData: MiddlewareData;\n                placement: Placement;\n                platform: {\n                    detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable<DetectOverflowOptions>) => Promise<SideObject>;\n                } & Platform;\n                rects: ElementRects;\n                strategy: Strategy;\n                x: number;\n                y: number;\n            }) => Promisable<MiddlewareReturn>;\n            name: string;\n            options?: any;\n        })[];\n        placement?: Placement;\n        platform?: Platform;\n        strategy?: Strategy;\n    }>;\n    position?: ETooltipPosition;\n    text?: string;\n    truncate?: boolean;\n    withArrow?: boolean;\n}",
+            "resolved": "{\n    allowedPositions?: ETooltipPosition[];\n    contentElement?: HTMLElement;\n    customClass?: CustomCssClass;\n    customStyle?: {\n        [key: string]: string;\n    };\n    delay?: number;\n    disabled?: boolean;\n    hideDelay?: number;\n    options?: Partial<{\n        middleware?: (false | {\n            fn: (state: {\n                elements: Elements;\n                initialPlacement: Placement;\n                middlewareData: MiddlewareData;\n                placement: Placement;\n                platform: {\n                    detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable<DetectOverflowOptions>) => Promise<SideObject>;\n                } & Platform;\n                rects: ElementRects;\n                strategy: Strategy;\n                x: number;\n                y: number;\n            }) => Promisable<MiddlewareReturn>;\n            name: string;\n            options?: any;\n        })[];\n        placement?: Placement;\n        platform?: Platform;\n        strategy?: Strategy;\n    }>;\n    position?: ETooltipPosition;\n    testId?: string;\n    text?: string;\n    truncate?: boolean;\n    withArrow?: boolean;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -13610,6 +14028,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -13751,7 +14188,7 @@
     },
     "kv-select-create-option": {
       "source": "src/components/select-create-option/select-create-option.tsx",
-      "description": "",
+      "description": "An inline form to create a new option: a text field with cancel and create actions, submitted with Enter and\ncancelled with Escape.",
       "encapsulation": "none",
       "props": [
         {
@@ -13784,10 +14221,10 @@
         },
         {
           "name": "inputConfig",
-          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
           "complexType": {
             "original": "Partial<ITextField>",
-            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -13862,7 +14299,7 @@
           "mutable": false,
           "attr": "size",
           "reflectToAttr": true,
-          "docs": "(optional) The input and actions size. Default: `small´",
+          "docs": "(optional) The input and actions size. Default: `small`",
           "docsTags": [
             {
               "name": "inheritdoc"
@@ -13873,6 +14310,25 @@
             }
           ],
           "default": "EComponentSize.Small",
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -14199,10 +14655,10 @@
         },
         {
           "name": "createOptionConfig",
-          "type": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n}",
+          "type": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n    testId?: string;\n}",
           "complexType": {
             "original": "Partial<Omit<ISelectCreateOption, 'value' | 'loading'>>",
-            "resolved": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n}",
+            "resolved": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n    testId?: string;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -14916,6 +15372,25 @@
             }
           ],
           "default": "false",
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -15685,6 +16160,25 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the option, set with the `data-test-id` attribute. Its checkbox and action button get derived test ids.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "togglable",
           "type": "boolean",
           "complexType": {
@@ -16240,10 +16734,10 @@
         },
         {
           "name": "createOptionConfig",
-          "type": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n}",
+          "type": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n    testId?: string;\n}",
           "complexType": {
             "original": "Partial<Omit<ISelectCreateOption, 'value' | 'loading'>>",
-            "resolved": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n}",
+            "resolved": "{\n    disabled?: boolean;\n    inputConfig?: Partial<ITextField>;\n    size?: EComponentSize;\n    testId?: string;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -16603,10 +17097,10 @@
         },
         {
           "name": "inputConfig",
-          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
           "complexType": {
             "original": "Partial<ITextField>",
-            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -17283,6 +17777,25 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "zIndex",
           "type": "number",
           "complexType": {
@@ -17622,7 +18135,7 @@
     },
     "kv-step-bar": {
       "source": "src/components/step-bar/step-bar.tsx",
-      "description": "",
+      "description": "Shows the progress through a list of steps: a label, a step counter and a progress bar with a clickable indicator per step.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -17752,6 +18265,25 @@
           "values": [],
           "optional": false,
           "required": true,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
           "getter": false,
           "setter": false
         }
@@ -18146,6 +18678,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -18519,7 +19070,7 @@
     },
     "kv-tab-navigation": {
       "source": "src/components/tab-navigation/tab-navigation.tsx",
-      "description": "",
+      "description": "Row of tabs for switching between views, with optional badges and status tags on each tab.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -18574,6 +19125,25 @@
           "default": "[]",
           "values": [],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -19062,7 +19632,7 @@
     },
     "kv-text-area": {
       "source": "src/components/text-area/text-area.tsx",
-      "description": "",
+      "description": "Multi-line text input with an optional icon, placeholder and character counter.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -19302,6 +19872,25 @@
           "default": "EValidationState.None",
           "values": [],
           "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
           "required": false,
           "getter": false,
           "setter": false
@@ -20164,11 +20753,30 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "tooltipConfig",
-          "type": "{\n    allowedPositions?: ETooltipPosition[];\n    contentElement?: HTMLElement;\n    customClass?: CustomCssClass;\n    customStyle?: {\n        [key: string]: string;\n    };\n    delay?: number;\n    disabled?: boolean;\n    hideDelay?: number;\n    options?: Partial<{\n        middleware?: (false | {\n            fn: (state: {\n                elements: Elements;\n                initialPlacement: Placement;\n                middlewareData: MiddlewareData;\n                placement: Placement;\n                platform: {\n                    detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable<DetectOverflowOptions>) => Promise<SideObject>;\n                } & Platform;\n                rects: ElementRects;\n                strategy: Strategy;\n                x: number;\n                y: number;\n            }) => Promisable<MiddlewareReturn>;\n            name: string;\n            options?: any;\n        })[];\n        placement?: Placement;\n        platform?: Platform;\n        strategy?: Strategy;\n    }>;\n    position?: ETooltipPosition;\n    text?: string;\n    truncate?: boolean;\n    withArrow?: boolean;\n}",
+          "type": "{\n    allowedPositions?: ETooltipPosition[];\n    contentElement?: HTMLElement;\n    customClass?: CustomCssClass;\n    customStyle?: {\n        [key: string]: string;\n    };\n    delay?: number;\n    disabled?: boolean;\n    hideDelay?: number;\n    options?: Partial<{\n        middleware?: (false | {\n            fn: (state: {\n                elements: Elements;\n                initialPlacement: Placement;\n                middlewareData: MiddlewareData;\n                placement: Placement;\n                platform: {\n                    detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable<DetectOverflowOptions>) => Promise<SideObject>;\n                } & Platform;\n                rects: ElementRects;\n                strategy: Strategy;\n                x: number;\n                y: number;\n            }) => Promisable<MiddlewareReturn>;\n            name: string;\n            options?: any;\n        })[];\n        placement?: Placement;\n        platform?: Platform;\n        strategy?: Strategy;\n    }>;\n    position?: ETooltipPosition;\n    testId?: string;\n    text?: string;\n    truncate?: boolean;\n    withArrow?: boolean;\n}",
           "complexType": {
             "original": "Partial<ITooltip>",
-            "resolved": "{\n    allowedPositions?: ETooltipPosition[];\n    contentElement?: HTMLElement;\n    customClass?: CustomCssClass;\n    customStyle?: {\n        [key: string]: string;\n    };\n    delay?: number;\n    disabled?: boolean;\n    hideDelay?: number;\n    options?: Partial<{\n        middleware?: (false | {\n            fn: (state: {\n                elements: Elements;\n                initialPlacement: Placement;\n                middlewareData: MiddlewareData;\n                placement: Placement;\n                platform: {\n                    detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable<DetectOverflowOptions>) => Promise<SideObject>;\n                } & Platform;\n                rects: ElementRects;\n                strategy: Strategy;\n                x: number;\n                y: number;\n            }) => Promisable<MiddlewareReturn>;\n            name: string;\n            options?: any;\n        })[];\n        placement?: Placement;\n        platform?: Platform;\n        strategy?: Strategy;\n    }>;\n    position?: ETooltipPosition;\n    text?: string;\n    truncate?: boolean;\n    withArrow?: boolean;\n}",
+            "resolved": "{\n    allowedPositions?: ETooltipPosition[];\n    contentElement?: HTMLElement;\n    customClass?: CustomCssClass;\n    customStyle?: {\n        [key: string]: string;\n    };\n    delay?: number;\n    disabled?: boolean;\n    hideDelay?: number;\n    options?: Partial<{\n        middleware?: (false | {\n            fn: (state: {\n                elements: Elements;\n                initialPlacement: Placement;\n                middlewareData: MiddlewareData;\n                placement: Placement;\n                platform: {\n                    detectOverflow: (state: MiddlewareState, options?: DetectOverflowOptions | Derivable<DetectOverflowOptions>) => Promise<SideObject>;\n                } & Platform;\n                rects: ElementRects;\n                strategy: Strategy;\n                x: number;\n                y: number;\n            }) => Promisable<MiddlewareReturn>;\n            name: string;\n            options?: any;\n        })[];\n        placement?: Placement;\n        platform?: Platform;\n        strategy?: Strategy;\n    }>;\n    position?: ETooltipPosition;\n    testId?: string;\n    text?: string;\n    truncate?: boolean;\n    withArrow?: boolean;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -20634,7 +21242,7 @@
     },
     "kv-time-picker": {
       "source": "src/components/time-picker/time-picker.tsx",
-      "description": "",
+      "description": "Dropdown for choosing a time range from relative options or a custom absolute interval, with optional timezone selection.",
       "encapsulation": "none",
       "props": [
         {
@@ -20926,10 +21534,10 @@
         },
         {
           "name": "inputConfig",
-          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+          "type": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
           "complexType": {
             "original": "Partial<ITextField>",
-            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
+            "resolved": "{\n    accessibleDescriptionElements?: readonly Element[];\n    accessibleLabel?: string;\n    actionIcon?: EIconName;\n    badge?: string;\n    caretAtEndOnFocus?: boolean;\n    customStyle?: {\n        [key: string]: string;\n    };\n    examples?: string[];\n    fitContent?: boolean;\n    forcedFocus?: boolean;\n    helpText?: string | string[];\n    hideBadge?: boolean;\n    icon?: EIconName;\n    inputDisabled?: boolean;\n    inputName?: string;\n    inputReadonly?: boolean;\n    inputRequired?: boolean;\n    isDirty?: boolean;\n    label?: string;\n    loading?: boolean;\n    max?: string | number;\n    maxLength?: number;\n    min?: string | number;\n    minLength?: number;\n    placeholder?: string;\n    prefixWhenEmpty?: boolean;\n    scrollOnHover?: boolean;\n    size?: EComponentSize;\n    state?: EValidationState;\n    step?: string | number;\n    testId?: string;\n    tooltipConfig?: Partial<ITooltip>;\n    type?: EInputFieldType;\n    value?: string | number;\n    valuePrefix?: string;\n}",
             "references": {
               "Partial": {
                 "location": "global"
@@ -21075,6 +21683,25 @@
             }
           ],
           "default": "false",
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -21445,7 +22072,7 @@
     },
     "kv-toaster": {
       "source": "src/components/toaster/toaster.tsx",
-      "description": "",
+      "description": "Toast notification with a type icon, a message and an optional description; it can close itself after `ttl` milliseconds and fades in and out.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -21519,6 +22146,25 @@
           "values": [],
           "optional": false,
           "required": true,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
           "getter": false,
           "setter": false
         },
@@ -22520,6 +23166,25 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "withRadio",
           "type": "boolean",
           "complexType": {
@@ -22778,6 +23443,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -22812,7 +23496,7 @@
     },
     "kv-toggle-tip": {
       "source": "src/components/toggle-tip/toggle-tip.tsx",
-      "description": "",
+      "description": "Toggle tip: clicking the slotted open element toggles a floating text/content popover, which closes on an outside click unless `isFixed`.",
       "encapsulation": "none",
       "props": [
         {
@@ -23018,6 +23702,25 @@
               "name": "inheritdoc"
             }
           ],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
           "values": [],
           "optional": true,
           "required": false,
@@ -23376,6 +24079,25 @@
           "setter": false
         },
         {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
+        },
+        {
           "name": "text",
           "type": "string",
           "complexType": {
@@ -23543,7 +24265,7 @@
     },
     "kv-virtualized-list": {
       "source": "src/components/virtualized-list/virtualized-list.tsx",
-      "description": "",
+      "description": "Virtualized list of fixed-height items: only the items in the viewport, plus `overscanCount` on each side, are rendered.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -23670,6 +24392,25 @@
           "required": false,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [],
@@ -23730,7 +24471,7 @@
     },
     "kv-wizard": {
       "source": "src/components/wizard/wizard.tsx",
-      "description": "",
+      "description": "Steps the user through a multi-step flow, with a header, the current step's content and a footer with navigation.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -23944,6 +24685,25 @@
           "values": [],
           "optional": false,
           "required": true,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
           "getter": false,
           "setter": false
         }
@@ -24458,6 +25218,25 @@
           "required": true,
           "getter": false,
           "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
+          "getter": false,
+          "setter": false
         }
       ],
       "events": [
@@ -24586,7 +25365,7 @@
     },
     "kv-wizard-header": {
       "source": "src/components/wizard-header/wizard-header.tsx",
-      "description": "",
+      "description": "The header of a wizard step: the step label, its description, an optional tip and additional actions.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -24632,6 +25411,25 @@
           "values": [],
           "optional": false,
           "required": true,
+          "getter": false,
+          "setter": false
+        },
+        {
+          "name": "testId",
+          "type": "string",
+          "complexType": {
+            "original": "string",
+            "resolved": "string",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "data-test-id",
+          "reflectToAttr": false,
+          "docs": "(optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`.",
+          "docsTags": [],
+          "values": [],
+          "optional": true,
+          "required": false,
           "getter": false,
           "setter": false
         },
@@ -24682,5 +25480,5 @@
       "parts": []
     }
   },
-  "contentHash": "9aa5dc4e8d789b56004a0d0a216a1bca0e53be405508db7ac91ed6b932d0de78"
+  "contentHash": "52e61357a2fd05ee0ce91593606272d2d5adc576c007f8f76affae2b17a66a50"
 }

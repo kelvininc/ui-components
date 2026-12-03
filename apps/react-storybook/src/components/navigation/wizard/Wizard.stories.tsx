@@ -3,6 +3,7 @@ import { KvWizard, EStepState } from "@kelvininc/react-ui-components/client";
 import { action } from "storybook/actions";
 import { ComponentProps, useState } from "react";
 
+/** Wizard stories. The rendered wizard has the test id `wizard`, so its internal elements show their derived test ids. */
 const meta = {
 	title: "Navigation/Wizard",
 	component: KvWizard,
@@ -25,6 +26,7 @@ const meta = {
 		return (
 			<div style={{ height: "500px" }}>
 				<KvWizard
+					data-test-id="wizard"
 					style={{ "--wizard-stepper-width": "160px" }}
 					{...args}
 					currentStep={currentStep}

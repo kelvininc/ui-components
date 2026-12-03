@@ -79,18 +79,18 @@ Read the adjacent package.json for its version and installed declarations for si
 | IAbsoluteSelectedRangeDates | type |  |
 | IAbsoluteTimeDateTimeInputConfig | type | The subset of \`kv-date-time-input\` props that can be customized on the picker's inputs. Props the component controls internally (value, date format, input mask, focus, style, disabled state and the dropdown toggle icon) are intentionally excluded because overriding them would break the picker. |
 | IAbsoluteTimeLimits | type |  |
-| IAbsoluteTimePicker | type |  |
-| IAbsoluteTimePickerDropdown | type |  |
+| IAbsoluteTimePicker | type | Properties of \`kv-absolute-time-picker\`. |
+| IAbsoluteTimePickerDropdown | type | Properties of \`kv-absolute-time-picker-dropdown\`. |
 | IAbsoluteTimePickerDropdownEvents | type |  |
-| IAbsoluteTimePickerDropdownInput | type |  |
+| IAbsoluteTimePickerDropdownInput | type | Properties of \`kv-absolute-time-picker-dropdown-input\`. |
 | IAbsoluteTimePickerDropdownInputEvents | type |  |
 | IAbsoluteTimePickerEvents | type |  |
-| IActionButtonSplitConfig | type |  |
+| IActionButtonSplitConfig | type | Properties of \`kv-action-button-split\`, including the shared button props, its events and the test id. |
 | IActionButtonTextConfig | type |  |
 | IActionMenuHandle | type |  |
 | IActionMenuItem | type | One action of a \`KvActionMenu\` |
 | IActionMenuProps | type |  |
-| IAlertConfig | type |  |
+| IAlertConfig | type | Properties of \`kv-alert\`. |
 | IAlertEvents | type |  |
 | IBadge | type |  |
 | IBreadcrumbItem | type |  |
@@ -100,7 +100,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | IButtonEvents | type |  |
 | IButtonMenuState | type |  |
 | IButtonSplitEvents | type |  |
-| ICalendar | type |  |
+| ICalendar | type | Properties of \`kv-calendar\`. |
 | ICalendarDay | type |  |
 | ICalendarDayEvents | type |  |
 | ICalendarEvents | type |  |
@@ -111,19 +111,19 @@ Read the adjacent package.json for its version and installed declarations for si
 | IClickDateEvent | type |  |
 | ICodeDiffEditorProps | type |  |
 | ICodeEditorProps | type | Configure the editor value, appearance and instance callbacks. |
-| ICopyToClipboard | type |  |
+| ICopyToClipboard | type | Properties of \`kv-copy-to-clipboard\`. |
 | ICreateOptionState | type |  |
 | ICreateOptionState1 | type |  |
 | ICustomCss | type |  |
-| IDateTimeInput | type |  |
+| IDateTimeInput | type | Properties of \`kv-date-time-input\`. |
 | IDateTimeInputEvents | type |  |
 | IDateTimeRangeFormatter | type | Formatter configuration for displaying date/time ranges. |
-| IDescriptionList | type |  |
+| IDescriptionList | type | Properties of \`kv-description-list\`. |
 | IDescriptionListItem | type |  |
 | IDescriptionListItemPopover | type |  |
 | IDescriptionListItemToggletipConfig | type |  |
 | IDropdown | type |  |
-| IDropdownBase | type |  |
+| IDropdownBase | type | Properties of \`kv-dropdown-base\`. |
 | IDropdownBaseEvents | type |  |
 | IDropdownEvents | type |  |
 | IFontOptions | type |  |
@@ -132,31 +132,31 @@ Read the adjacent package.json for its version and installed declarations for si
 | IInputWrapper | type |  |
 | IInputWrapperEvents | type |  |
 | ILink | type |  |
-| IModalConfig | type |  |
+| IModalConfig | type | Properties of \`kv-modal\`. |
 | IModalController | type |  |
 | IModalEvents | type |  |
 | IMultiSelectDropdown | type |  |
 | IMultiSelectDropdownEvents | type |  |
 | IPortal | type |  |
 | IPortalEvents | type |  |
-| IRadio | type |  |
+| IRadio | type | Properties of \`kv-radio\`. |
 | IRadioEvents | type |  |
-| IRadioList | type |  |
+| IRadioList | type | Properties of \`kv-radio-list\`. |
 | IRadioListEvents | type |  |
 | IRadioListItem | type |  |
 | IRadioListItemEvents | type |  |
-| IRange | type |  |
+| IRange | type | Properties of \`kv-range\`. |
 | IRangeEvents | type |  |
 | IRelativeTimeDropdownOption | type |  |
 | IRelativeTimeInput | type |  |
-| IRelativeTimePicker | type |  |
+| IRelativeTimePicker | type | Properties of \`kv-relative-time-picker\`. |
 | IRelativeTimePickerEvents | type |  |
 | IRelativeTimePickerOption | type |  |
 | ISearch | type |  |
 | ISearchEvents | type |  |
-| ISelect | type |  |
-| ISelectCreateOption | type |  |
-| ISelectCreateOption1 | type |  |
+| ISelect | type | Properties of \`kv-select\`. |
+| ISelectCreateOption | type | Properties of \`kv-select-create-option\`. |
+| ISelectCreateOption1 | type | Properties of \`kv-select-create-option\`. |
 | ISelectCreateOptionEvents | type |  |
 | ISelectEvents | type |  |
 | ISelectMultiOption | type |  |
@@ -174,24 +174,25 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectedTabIndicatorConfig | type |  |
 | ISingleSelectDropdown | type |  |
 | ISingleSelectDropdownEvents | type |  |
-| IStepBar | type |  |
+| IStepBar | type | Properties of \`kv-step-bar\`. |
 | IStepBarEvents | type |  |
 | IStepBarStep | type |  |
 | IStepBarStep1 | type |  |
 | IStepIndicator | type |  |
 | IStepIndicatorEvents | type |  |
 | IStepProgressBar | type |  |
-| ISwitchButton | type |  |
+| ISwitchButton | type | Properties of \`kv-switch-button\`. |
 | ISwitchButtonEvents | type |  |
-| ITabNavigationConfig | type |  |
+| ITabNavigationConfig | type | Properties of \`kv-tab-navigation\`. |
 | ITabNavigationEvents | type |  |
 | ITabNavigationItem | type |  |
 | ITabNotification | type |  |
 | ITagStatus | type |  |
-| ITextField | type |  |
-| ITextField1 | type |  |
+| ITestId | type | The test id a component derives the test ids of its internal elements from. |
+| ITextField | type | Properties of \`kv-text-field\`. |
+| ITextField1 | type | Properties of \`kv-text-field\`. |
 | ITextFieldEvents | type |  |
-| ITimePicker | type |  |
+| ITimePicker | type | Properties of \`kv-time-picker\`. |
 | ITimePickerEvents | type |  |
 | ITimePickerRelativeTime | type |  |
 | ITimePickerSelectOption | type |  |
@@ -202,28 +203,28 @@ Read the adjacent package.json for its version and installed declarations for si
 | ITimePickerTimezone1 | type |  |
 | ITimezoneOffset | type |  |
 | ITimezoneOffset1 | type |  |
-| IToaster | type |  |
+| IToaster | type | Properties of \`kv-toaster\`. |
 | IToasterController | type |  |
 | IToasterEvents | type |  |
 | IToggleButton | type |  |
 | IToggleButtonEvents | type |  |
-| IToggleButtonGroup | type |  |
+| IToggleButtonGroup | type | Properties of \`kv-toggle-button-group\`. |
 | IToggleButtonGroupEvents | type |  |
-| IToggleSwitch | type |  |
+| IToggleSwitch | type | Properties of \`kv-toggle-switch\`. |
 | IToggleSwitchEvents | type |  |
 | IToggleSwitchOption | type |  |
-| IToggleTip | type |  |
+| IToggleTip | type | Properties of \`kv-toggle-tip\`. |
 | IToggleTipEvents | type |  |
-| ITooltip | type |  |
-| ITooltip1 | type |  |
+| ITooltip | type | Properties of \`kv-tooltip\`. |
+| ITooltip1 | type | Properties of \`kv-tooltip\`. |
 | ITooltipText | type |  |
 | ITypedDates | type |  |
-| IVirtualizedList | type |  |
-| IWizard | type |  |
+| IVirtualizedList | type | Properties of \`kv-virtualized-list\`. |
+| IWizard | type | Properties of \`kv-wizard\`. |
 | IWizardEvents | type |  |
 | IWizardFooter | type |  |
 | IWizardFooterEvents | type |  |
-| IWizardHeader | type |  |
+| IWizardHeader | type | Properties of \`kv-wizard-header\`. |
 | IWizardStep | type |  |
 | JSX | type |  |
 | KvAbsoluteTimePickerCustomEvent | type |  |
@@ -299,9 +300,11 @@ Read the adjacent package.json for its version and installed declarations for si
 | SingleTime | type |  |
 | StepState | type |  |
 | StyleMode | type |  |
+| TEST_ID_ATTRIBUTE | type | Attribute that carries a test id. Consumers set it on a component's host; components that derive test ids stamp \`<hostId>-<part>\` (or \`<hostId>-<part>-<key>\`) on their internal elements. See \`TEST_IDS.md\` for the convention and the full list of derived ids. |
 | TIMEZONES | type |  |
 | TOGGLE_TIP_Z_INDEX | value |  |
 | TOOLTIP_Z_INDEX | value |  |
+| TestIdAttributes | type | The \`data-test-id\` attribute to spread on an element, or no attribute at all when there is no id. |
 | TimeRange | type |  |
 | TimeRangeCalendarKeys | type | Type for time range calendar keys. |
 | TimestampRange | type |  |
@@ -321,6 +324,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | buildSelectedOptions | type |  |
 | buildSingleDateConfigRange | type |  |
 | buildStartDateEndDateConfigRange | type |  |
+| buildTestId | type | Builds the derived test id \`<hostId>-<part>\`, or \`<hostId>-<part>-<key>\` for a collection item. The host id is kept as the consumer wrote it; only the key is slugified. |
 | buildTimestampRange | type |  |
 | buildTimezoneByOffset | type |  |
 | calculateOffsetDate | type |  |
@@ -356,6 +360,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getFlattenSelectOptions | type |  |
 | getFlattenSelectOptionsArray | type |  |
 | getInitialFormData | value |  |
+| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for a collection item that accepts \`customAttributes\`. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. |
 | getMonthAndYearTitle | type |  |
 | getMonthName | type |  |
 | getNextEnabledIndex | type | Finds the enabled neighbor, wrapping and skipping disabled options. An unset origin starts at an end. |
@@ -376,6 +381,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getSelectedCount | type |  |
 | getSelectedSelectableOptions | type |  |
 | getSlotElements | type |  |
+| getTestIdAttributes | type | Attributes to spread on an internal element, or on a child kv component's host, which then derives its own ids from it. |
 | getThemeMode | type | Gets the current theme mode. |
 | getTimezoneOffset | type |  |
 | getTimezonesNames | type |  |
@@ -406,7 +412,9 @@ Read the adjacent package.json for its version and installed declarations for si
 | searchString | type |  |
 | selectHelper | value |  |
 | setThemeMode | type | Dynamically sets the theme mode without requiring a page refresh. This updates the mode attribute on the body element, which triggers CSS custom properties to update across all components. |
+| slugifyTestIdKey | type | Lowercases a collection key and turns every character outside \`[a-z0-9-_.]\` into \`-\`, so any option value, tab key or date can be part of a CSS attribute selector. |
 | stringHelper | value |  |
+| testIdHelper | type |  |
 | toggleThemeMode | type | Toggles between light and dark theme modes. |
 | useFontsApi | type |  |
 | useModal | type |  |
@@ -491,18 +499,18 @@ Read the adjacent package.json for its version and installed declarations for si
 | IAbsoluteSelectedRangeDates | type |  |
 | IAbsoluteTimeDateTimeInputConfig | type | The subset of \`kv-date-time-input\` props that can be customized on the picker's inputs. Props the component controls internally (value, date format, input mask, focus, style, disabled state and the dropdown toggle icon) are intentionally excluded because overriding them would break the picker. |
 | IAbsoluteTimeLimits | type |  |
-| IAbsoluteTimePicker | type |  |
-| IAbsoluteTimePickerDropdown | type |  |
+| IAbsoluteTimePicker | type | Properties of \`kv-absolute-time-picker\`. |
+| IAbsoluteTimePickerDropdown | type | Properties of \`kv-absolute-time-picker-dropdown\`. |
 | IAbsoluteTimePickerDropdownEvents | type |  |
-| IAbsoluteTimePickerDropdownInput | type |  |
+| IAbsoluteTimePickerDropdownInput | type | Properties of \`kv-absolute-time-picker-dropdown-input\`. |
 | IAbsoluteTimePickerDropdownInputEvents | type |  |
 | IAbsoluteTimePickerEvents | type |  |
-| IActionButtonSplitConfig | type |  |
+| IActionButtonSplitConfig | type | Properties of \`kv-action-button-split\`, including the shared button props, its events and the test id. |
 | IActionButtonTextConfig | type |  |
 | IActionMenuHandle | type |  |
 | IActionMenuItem | type | One action of a \`KvActionMenu\` |
 | IActionMenuProps | type |  |
-| IAlertConfig | type |  |
+| IAlertConfig | type | Properties of \`kv-alert\`. |
 | IAlertEvents | type |  |
 | IBadge | type |  |
 | IBreadcrumbItem | type |  |
@@ -512,7 +520,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | IButtonEvents | type |  |
 | IButtonMenuState | type |  |
 | IButtonSplitEvents | type |  |
-| ICalendar | type |  |
+| ICalendar | type | Properties of \`kv-calendar\`. |
 | ICalendarDay | type |  |
 | ICalendarDayEvents | type |  |
 | ICalendarEvents | type |  |
@@ -523,19 +531,19 @@ Read the adjacent package.json for its version and installed declarations for si
 | IClickDateEvent | type |  |
 | ICodeDiffEditorProps | type |  |
 | ICodeEditorProps | type | Configure the editor value, appearance and instance callbacks. |
-| ICopyToClipboard | type |  |
+| ICopyToClipboard | type | Properties of \`kv-copy-to-clipboard\`. |
 | ICreateOptionState | type |  |
 | ICreateOptionState1 | type |  |
 | ICustomCss | type |  |
-| IDateTimeInput | type |  |
+| IDateTimeInput | type | Properties of \`kv-date-time-input\`. |
 | IDateTimeInputEvents | type |  |
 | IDateTimeRangeFormatter | type | Formatter configuration for displaying date/time ranges. |
-| IDescriptionList | type |  |
+| IDescriptionList | type | Properties of \`kv-description-list\`. |
 | IDescriptionListItem | type |  |
 | IDescriptionListItemPopover | type |  |
 | IDescriptionListItemToggletipConfig | type |  |
 | IDropdown | type |  |
-| IDropdownBase | type |  |
+| IDropdownBase | type | Properties of \`kv-dropdown-base\`. |
 | IDropdownBaseEvents | type |  |
 | IDropdownEvents | type |  |
 | IFontOptions | type |  |
@@ -544,31 +552,31 @@ Read the adjacent package.json for its version and installed declarations for si
 | IInputWrapper | type |  |
 | IInputWrapperEvents | type |  |
 | ILink | type |  |
-| IModalConfig | type |  |
+| IModalConfig | type | Properties of \`kv-modal\`. |
 | IModalController | type |  |
 | IModalEvents | type |  |
 | IMultiSelectDropdown | type |  |
 | IMultiSelectDropdownEvents | type |  |
 | IPortal | type |  |
 | IPortalEvents | type |  |
-| IRadio | type |  |
+| IRadio | type | Properties of \`kv-radio\`. |
 | IRadioEvents | type |  |
-| IRadioList | type |  |
+| IRadioList | type | Properties of \`kv-radio-list\`. |
 | IRadioListEvents | type |  |
 | IRadioListItem | type |  |
 | IRadioListItemEvents | type |  |
-| IRange | type |  |
+| IRange | type | Properties of \`kv-range\`. |
 | IRangeEvents | type |  |
 | IRelativeTimeDropdownOption | type |  |
 | IRelativeTimeInput | type |  |
-| IRelativeTimePicker | type |  |
+| IRelativeTimePicker | type | Properties of \`kv-relative-time-picker\`. |
 | IRelativeTimePickerEvents | type |  |
 | IRelativeTimePickerOption | type |  |
 | ISearch | type |  |
 | ISearchEvents | type |  |
-| ISelect | type |  |
-| ISelectCreateOption | type |  |
-| ISelectCreateOption1 | type |  |
+| ISelect | type | Properties of \`kv-select\`. |
+| ISelectCreateOption | type | Properties of \`kv-select-create-option\`. |
+| ISelectCreateOption1 | type | Properties of \`kv-select-create-option\`. |
 | ISelectCreateOptionEvents | type |  |
 | ISelectEvents | type |  |
 | ISelectMultiOption | type |  |
@@ -586,24 +594,25 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectedTabIndicatorConfig | type |  |
 | ISingleSelectDropdown | type |  |
 | ISingleSelectDropdownEvents | type |  |
-| IStepBar | type |  |
+| IStepBar | type | Properties of \`kv-step-bar\`. |
 | IStepBarEvents | type |  |
 | IStepBarStep | type |  |
 | IStepBarStep1 | type |  |
 | IStepIndicator | type |  |
 | IStepIndicatorEvents | type |  |
 | IStepProgressBar | type |  |
-| ISwitchButton | type |  |
+| ISwitchButton | type | Properties of \`kv-switch-button\`. |
 | ISwitchButtonEvents | type |  |
-| ITabNavigationConfig | type |  |
+| ITabNavigationConfig | type | Properties of \`kv-tab-navigation\`. |
 | ITabNavigationEvents | type |  |
 | ITabNavigationItem | type |  |
 | ITabNotification | type |  |
 | ITagStatus | type |  |
-| ITextField | type |  |
-| ITextField1 | type |  |
+| ITestId | type | The test id a component derives the test ids of its internal elements from. |
+| ITextField | type | Properties of \`kv-text-field\`. |
+| ITextField1 | type | Properties of \`kv-text-field\`. |
 | ITextFieldEvents | type |  |
-| ITimePicker | type |  |
+| ITimePicker | type | Properties of \`kv-time-picker\`. |
 | ITimePickerEvents | type |  |
 | ITimePickerRelativeTime | type |  |
 | ITimePickerSelectOption | type |  |
@@ -614,28 +623,28 @@ Read the adjacent package.json for its version and installed declarations for si
 | ITimePickerTimezone1 | type |  |
 | ITimezoneOffset | type |  |
 | ITimezoneOffset1 | type |  |
-| IToaster | type |  |
+| IToaster | type | Properties of \`kv-toaster\`. |
 | IToasterController | type |  |
 | IToasterEvents | type |  |
 | IToggleButton | type |  |
 | IToggleButtonEvents | type |  |
-| IToggleButtonGroup | type |  |
+| IToggleButtonGroup | type | Properties of \`kv-toggle-button-group\`. |
 | IToggleButtonGroupEvents | type |  |
-| IToggleSwitch | type |  |
+| IToggleSwitch | type | Properties of \`kv-toggle-switch\`. |
 | IToggleSwitchEvents | type |  |
 | IToggleSwitchOption | type |  |
-| IToggleTip | type |  |
+| IToggleTip | type | Properties of \`kv-toggle-tip\`. |
 | IToggleTipEvents | type |  |
-| ITooltip | type |  |
-| ITooltip1 | type |  |
+| ITooltip | type | Properties of \`kv-tooltip\`. |
+| ITooltip1 | type | Properties of \`kv-tooltip\`. |
 | ITooltipText | type |  |
 | ITypedDates | type |  |
-| IVirtualizedList | type |  |
-| IWizard | type |  |
+| IVirtualizedList | type | Properties of \`kv-virtualized-list\`. |
+| IWizard | type | Properties of \`kv-wizard\`. |
 | IWizardEvents | type |  |
 | IWizardFooter | type |  |
 | IWizardFooterEvents | type |  |
-| IWizardHeader | type |  |
+| IWizardHeader | type | Properties of \`kv-wizard-header\`. |
 | IWizardStep | type |  |
 | JSX | type |  |
 | KvAbsoluteTimePicker | value |  |
@@ -792,9 +801,11 @@ Read the adjacent package.json for its version and installed declarations for si
 | SingleTime | type |  |
 | StepState | type |  |
 | StyleMode | type |  |
+| TEST_ID_ATTRIBUTE | type | Attribute that carries a test id. Consumers set it on a component's host; components that derive test ids stamp \`<hostId>-<part>\` (or \`<hostId>-<part>-<key>\`) on their internal elements. See \`TEST_IDS.md\` for the convention and the full list of derived ids. |
 | TIMEZONES | type |  |
 | TOGGLE_TIP_Z_INDEX | value |  |
 | TOOLTIP_Z_INDEX | value |  |
+| TestIdAttributes | type | The \`data-test-id\` attribute to spread on an element, or no attribute at all when there is no id. |
 | TimeRange | type |  |
 | TimeRangeCalendarKeys | type | Type for time range calendar keys. |
 | TimestampRange | type |  |
@@ -814,6 +825,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | buildSelectedOptions | type |  |
 | buildSingleDateConfigRange | type |  |
 | buildStartDateEndDateConfigRange | type |  |
+| buildTestId | type | Builds the derived test id \`<hostId>-<part>\`, or \`<hostId>-<part>-<key>\` for a collection item. The host id is kept as the consumer wrote it; only the key is slugified. |
 | buildTimestampRange | type |  |
 | buildTimezoneByOffset | type |  |
 | calculateOffsetDate | type |  |
@@ -849,6 +861,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getFlattenSelectOptions | type |  |
 | getFlattenSelectOptionsArray | type |  |
 | getInitialFormData | value |  |
+| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for a collection item that accepts \`customAttributes\`. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. |
 | getMonthAndYearTitle | type |  |
 | getMonthName | type |  |
 | getNextEnabledIndex | type | Finds the enabled neighbor, wrapping and skipping disabled options. An unset origin starts at an end. |
@@ -869,6 +882,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getSelectedCount | type |  |
 | getSelectedSelectableOptions | type |  |
 | getSlotElements | type |  |
+| getTestIdAttributes | type | Attributes to spread on an internal element, or on a child kv component's host, which then derives its own ids from it. |
 | getThemeMode | type | Gets the current theme mode. |
 | getTimezoneOffset | type |  |
 | getTimezonesNames | type |  |
@@ -899,7 +913,9 @@ Read the adjacent package.json for its version and installed declarations for si
 | searchString | type |  |
 | selectHelper | value |  |
 | setThemeMode | type | Dynamically sets the theme mode without requiring a page refresh. This updates the mode attribute on the body element, which triggers CSS custom properties to update across all components. |
+| slugifyTestIdKey | type | Lowercases a collection key and turns every character outside \`[a-z0-9-_.]\` into \`-\`, so any option value, tab key or date can be part of a CSS attribute selector. |
 | stringHelper | value |  |
+| testIdHelper | type |  |
 | toggleThemeMode | type | Toggles between light and dark theme modes. |
 | useFontsApi | value |  |
 | useModal | value |  |
@@ -984,18 +1000,18 @@ Read the adjacent package.json for its version and installed declarations for si
 | IAbsoluteSelectedRangeDates | type |  |
 | IAbsoluteTimeDateTimeInputConfig | type | The subset of \`kv-date-time-input\` props that can be customized on the picker's inputs. Props the component controls internally (value, date format, input mask, focus, style, disabled state and the dropdown toggle icon) are intentionally excluded because overriding them would break the picker. |
 | IAbsoluteTimeLimits | type |  |
-| IAbsoluteTimePicker | type |  |
-| IAbsoluteTimePickerDropdown | type |  |
+| IAbsoluteTimePicker | type | Properties of \`kv-absolute-time-picker\`. |
+| IAbsoluteTimePickerDropdown | type | Properties of \`kv-absolute-time-picker-dropdown\`. |
 | IAbsoluteTimePickerDropdownEvents | type |  |
-| IAbsoluteTimePickerDropdownInput | type |  |
+| IAbsoluteTimePickerDropdownInput | type | Properties of \`kv-absolute-time-picker-dropdown-input\`. |
 | IAbsoluteTimePickerDropdownInputEvents | type |  |
 | IAbsoluteTimePickerEvents | type |  |
-| IActionButtonSplitConfig | type |  |
+| IActionButtonSplitConfig | type | Properties of \`kv-action-button-split\`, including the shared button props, its events and the test id. |
 | IActionButtonTextConfig | type |  |
 | IActionMenuHandle | type |  |
 | IActionMenuItem | type | One action of a \`KvActionMenu\` |
 | IActionMenuProps | type |  |
-| IAlertConfig | type |  |
+| IAlertConfig | type | Properties of \`kv-alert\`. |
 | IAlertEvents | type |  |
 | IBadge | type |  |
 | IBreadcrumbItem | type |  |
@@ -1005,7 +1021,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | IButtonEvents | type |  |
 | IButtonMenuState | type |  |
 | IButtonSplitEvents | type |  |
-| ICalendar | type |  |
+| ICalendar | type | Properties of \`kv-calendar\`. |
 | ICalendarDay | type |  |
 | ICalendarDayEvents | type |  |
 | ICalendarEvents | type |  |
@@ -1016,19 +1032,19 @@ Read the adjacent package.json for its version and installed declarations for si
 | IClickDateEvent | type |  |
 | ICodeDiffEditorProps | type |  |
 | ICodeEditorProps | type | Configure the editor value, appearance and instance callbacks. |
-| ICopyToClipboard | type |  |
+| ICopyToClipboard | type | Properties of \`kv-copy-to-clipboard\`. |
 | ICreateOptionState | type |  |
 | ICreateOptionState1 | type |  |
 | ICustomCss | type |  |
-| IDateTimeInput | type |  |
+| IDateTimeInput | type | Properties of \`kv-date-time-input\`. |
 | IDateTimeInputEvents | type |  |
 | IDateTimeRangeFormatter | type | Formatter configuration for displaying date/time ranges. |
-| IDescriptionList | type |  |
+| IDescriptionList | type | Properties of \`kv-description-list\`. |
 | IDescriptionListItem | type |  |
 | IDescriptionListItemPopover | type |  |
 | IDescriptionListItemToggletipConfig | type |  |
 | IDropdown | type |  |
-| IDropdownBase | type |  |
+| IDropdownBase | type | Properties of \`kv-dropdown-base\`. |
 | IDropdownBaseEvents | type |  |
 | IDropdownEvents | type |  |
 | IFontOptions | type |  |
@@ -1037,31 +1053,31 @@ Read the adjacent package.json for its version and installed declarations for si
 | IInputWrapper | type |  |
 | IInputWrapperEvents | type |  |
 | ILink | type |  |
-| IModalConfig | type |  |
+| IModalConfig | type | Properties of \`kv-modal\`. |
 | IModalController | type |  |
 | IModalEvents | type |  |
 | IMultiSelectDropdown | type |  |
 | IMultiSelectDropdownEvents | type |  |
 | IPortal | type |  |
 | IPortalEvents | type |  |
-| IRadio | type |  |
+| IRadio | type | Properties of \`kv-radio\`. |
 | IRadioEvents | type |  |
-| IRadioList | type |  |
+| IRadioList | type | Properties of \`kv-radio-list\`. |
 | IRadioListEvents | type |  |
 | IRadioListItem | type |  |
 | IRadioListItemEvents | type |  |
-| IRange | type |  |
+| IRange | type | Properties of \`kv-range\`. |
 | IRangeEvents | type |  |
 | IRelativeTimeDropdownOption | type |  |
 | IRelativeTimeInput | type |  |
-| IRelativeTimePicker | type |  |
+| IRelativeTimePicker | type | Properties of \`kv-relative-time-picker\`. |
 | IRelativeTimePickerEvents | type |  |
 | IRelativeTimePickerOption | type |  |
 | ISearch | type |  |
 | ISearchEvents | type |  |
-| ISelect | type |  |
-| ISelectCreateOption | type |  |
-| ISelectCreateOption1 | type |  |
+| ISelect | type | Properties of \`kv-select\`. |
+| ISelectCreateOption | type | Properties of \`kv-select-create-option\`. |
+| ISelectCreateOption1 | type | Properties of \`kv-select-create-option\`. |
 | ISelectCreateOptionEvents | type |  |
 | ISelectEvents | type |  |
 | ISelectMultiOption | type |  |
@@ -1079,24 +1095,25 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectedTabIndicatorConfig | type |  |
 | ISingleSelectDropdown | type |  |
 | ISingleSelectDropdownEvents | type |  |
-| IStepBar | type |  |
+| IStepBar | type | Properties of \`kv-step-bar\`. |
 | IStepBarEvents | type |  |
 | IStepBarStep | type |  |
 | IStepBarStep1 | type |  |
 | IStepIndicator | type |  |
 | IStepIndicatorEvents | type |  |
 | IStepProgressBar | type |  |
-| ISwitchButton | type |  |
+| ISwitchButton | type | Properties of \`kv-switch-button\`. |
 | ISwitchButtonEvents | type |  |
-| ITabNavigationConfig | type |  |
+| ITabNavigationConfig | type | Properties of \`kv-tab-navigation\`. |
 | ITabNavigationEvents | type |  |
 | ITabNavigationItem | type |  |
 | ITabNotification | type |  |
 | ITagStatus | type |  |
-| ITextField | type |  |
-| ITextField1 | type |  |
+| ITestId | type | The test id a component derives the test ids of its internal elements from. |
+| ITextField | type | Properties of \`kv-text-field\`. |
+| ITextField1 | type | Properties of \`kv-text-field\`. |
 | ITextFieldEvents | type |  |
-| ITimePicker | type |  |
+| ITimePicker | type | Properties of \`kv-time-picker\`. |
 | ITimePickerEvents | type |  |
 | ITimePickerRelativeTime | type |  |
 | ITimePickerSelectOption | type |  |
@@ -1107,28 +1124,28 @@ Read the adjacent package.json for its version and installed declarations for si
 | ITimePickerTimezone1 | type |  |
 | ITimezoneOffset | type |  |
 | ITimezoneOffset1 | type |  |
-| IToaster | type |  |
+| IToaster | type | Properties of \`kv-toaster\`. |
 | IToasterController | type |  |
 | IToasterEvents | type |  |
 | IToggleButton | type |  |
 | IToggleButtonEvents | type |  |
-| IToggleButtonGroup | type |  |
+| IToggleButtonGroup | type | Properties of \`kv-toggle-button-group\`. |
 | IToggleButtonGroupEvents | type |  |
-| IToggleSwitch | type |  |
+| IToggleSwitch | type | Properties of \`kv-toggle-switch\`. |
 | IToggleSwitchEvents | type |  |
 | IToggleSwitchOption | type |  |
-| IToggleTip | type |  |
+| IToggleTip | type | Properties of \`kv-toggle-tip\`. |
 | IToggleTipEvents | type |  |
-| ITooltip | type |  |
-| ITooltip1 | type |  |
+| ITooltip | type | Properties of \`kv-tooltip\`. |
+| ITooltip1 | type | Properties of \`kv-tooltip\`. |
 | ITooltipText | type |  |
 | ITypedDates | type |  |
-| IVirtualizedList | type |  |
-| IWizard | type |  |
+| IVirtualizedList | type | Properties of \`kv-virtualized-list\`. |
+| IWizard | type | Properties of \`kv-wizard\`. |
 | IWizardEvents | type |  |
 | IWizardFooter | type |  |
 | IWizardFooterEvents | type |  |
-| IWizardHeader | type |  |
+| IWizardHeader | type | Properties of \`kv-wizard-header\`. |
 | IWizardStep | type |  |
 | JSX | type |  |
 | KvAbsoluteTimePickerCustomEvent | type |  |
@@ -1204,9 +1221,11 @@ Read the adjacent package.json for its version and installed declarations for si
 | SingleTime | type |  |
 | StepState | type |  |
 | StyleMode | type |  |
+| TEST_ID_ATTRIBUTE | type | Attribute that carries a test id. Consumers set it on a component's host; components that derive test ids stamp \`<hostId>-<part>\` (or \`<hostId>-<part>-<key>\`) on their internal elements. See \`TEST_IDS.md\` for the convention and the full list of derived ids. |
 | TIMEZONES | type |  |
 | TOGGLE_TIP_Z_INDEX | value |  |
 | TOOLTIP_Z_INDEX | value |  |
+| TestIdAttributes | type | The \`data-test-id\` attribute to spread on an element, or no attribute at all when there is no id. |
 | TimeRange | type |  |
 | TimeRangeCalendarKeys | type | Type for time range calendar keys. |
 | TimestampRange | type |  |
@@ -1226,6 +1245,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | buildSelectedOptions | type |  |
 | buildSingleDateConfigRange | type |  |
 | buildStartDateEndDateConfigRange | type |  |
+| buildTestId | type | Builds the derived test id \`<hostId>-<part>\`, or \`<hostId>-<part>-<key>\` for a collection item. The host id is kept as the consumer wrote it; only the key is slugified. |
 | buildTimestampRange | type |  |
 | buildTimezoneByOffset | type |  |
 | calculateOffsetDate | type |  |
@@ -1261,6 +1281,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getFlattenSelectOptions | type |  |
 | getFlattenSelectOptionsArray | type |  |
 | getInitialFormData | value |  |
+| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for a collection item that accepts \`customAttributes\`. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. |
 | getMonthAndYearTitle | type |  |
 | getMonthName | type |  |
 | getNextEnabledIndex | type | Finds the enabled neighbor, wrapping and skipping disabled options. An unset origin starts at an end. |
@@ -1281,6 +1302,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getSelectedCount | type |  |
 | getSelectedSelectableOptions | type |  |
 | getSlotElements | type |  |
+| getTestIdAttributes | type | Attributes to spread on an internal element, or on a child kv component's host, which then derives its own ids from it. |
 | getThemeMode | type | Gets the current theme mode. |
 | getTimezoneOffset | type |  |
 | getTimezonesNames | type |  |
@@ -1311,7 +1333,9 @@ Read the adjacent package.json for its version and installed declarations for si
 | searchString | type |  |
 | selectHelper | value |  |
 | setThemeMode | type | Dynamically sets the theme mode without requiring a page refresh. This updates the mode attribute on the body element, which triggers CSS custom properties to update across all components. |
+| slugifyTestIdKey | type | Lowercases a collection key and turns every character outside \`[a-z0-9-_.]\` into \`-\`, so any option value, tab key or date can be part of a CSS attribute selector. |
 | stringHelper | value |  |
+| testIdHelper | type |  |
 | toggleThemeMode | type | Toggles between light and dark theme modes. |
 | useFontsApi | type |  |
 | useModal | type |  |
@@ -1396,18 +1420,18 @@ Read the adjacent package.json for its version and installed declarations for si
 | IAbsoluteSelectedRangeDates | type |  |
 | IAbsoluteTimeDateTimeInputConfig | type | The subset of \`kv-date-time-input\` props that can be customized on the picker's inputs. Props the component controls internally (value, date format, input mask, focus, style, disabled state and the dropdown toggle icon) are intentionally excluded because overriding them would break the picker. |
 | IAbsoluteTimeLimits | type |  |
-| IAbsoluteTimePicker | type |  |
-| IAbsoluteTimePickerDropdown | type |  |
+| IAbsoluteTimePicker | type | Properties of \`kv-absolute-time-picker\`. |
+| IAbsoluteTimePickerDropdown | type | Properties of \`kv-absolute-time-picker-dropdown\`. |
 | IAbsoluteTimePickerDropdownEvents | type |  |
-| IAbsoluteTimePickerDropdownInput | type |  |
+| IAbsoluteTimePickerDropdownInput | type | Properties of \`kv-absolute-time-picker-dropdown-input\`. |
 | IAbsoluteTimePickerDropdownInputEvents | type |  |
 | IAbsoluteTimePickerEvents | type |  |
-| IActionButtonSplitConfig | type |  |
+| IActionButtonSplitConfig | type | Properties of \`kv-action-button-split\`, including the shared button props, its events and the test id. |
 | IActionButtonTextConfig | type |  |
 | IActionMenuHandle | type |  |
 | IActionMenuItem | type | One action of a \`KvActionMenu\` |
 | IActionMenuProps | type |  |
-| IAlertConfig | type |  |
+| IAlertConfig | type | Properties of \`kv-alert\`. |
 | IAlertEvents | type |  |
 | IBadge | type |  |
 | IBreadcrumbItem | type |  |
@@ -1417,7 +1441,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | IButtonEvents | type |  |
 | IButtonMenuState | type |  |
 | IButtonSplitEvents | type |  |
-| ICalendar | type |  |
+| ICalendar | type | Properties of \`kv-calendar\`. |
 | ICalendarDay | type |  |
 | ICalendarDayEvents | type |  |
 | ICalendarEvents | type |  |
@@ -1428,19 +1452,19 @@ Read the adjacent package.json for its version and installed declarations for si
 | IClickDateEvent | type |  |
 | ICodeDiffEditorProps | type |  |
 | ICodeEditorProps | type | Configure the editor value, appearance and instance callbacks. |
-| ICopyToClipboard | type |  |
+| ICopyToClipboard | type | Properties of \`kv-copy-to-clipboard\`. |
 | ICreateOptionState | type |  |
 | ICreateOptionState1 | type |  |
 | ICustomCss | type |  |
-| IDateTimeInput | type |  |
+| IDateTimeInput | type | Properties of \`kv-date-time-input\`. |
 | IDateTimeInputEvents | type |  |
 | IDateTimeRangeFormatter | type | Formatter configuration for displaying date/time ranges. |
-| IDescriptionList | type |  |
+| IDescriptionList | type | Properties of \`kv-description-list\`. |
 | IDescriptionListItem | type |  |
 | IDescriptionListItemPopover | type |  |
 | IDescriptionListItemToggletipConfig | type |  |
 | IDropdown | type |  |
-| IDropdownBase | type |  |
+| IDropdownBase | type | Properties of \`kv-dropdown-base\`. |
 | IDropdownBaseEvents | type |  |
 | IDropdownEvents | type |  |
 | IFontOptions | type |  |
@@ -1449,31 +1473,31 @@ Read the adjacent package.json for its version and installed declarations for si
 | IInputWrapper | type |  |
 | IInputWrapperEvents | type |  |
 | ILink | type |  |
-| IModalConfig | type |  |
+| IModalConfig | type | Properties of \`kv-modal\`. |
 | IModalController | type |  |
 | IModalEvents | type |  |
 | IMultiSelectDropdown | type |  |
 | IMultiSelectDropdownEvents | type |  |
 | IPortal | type |  |
 | IPortalEvents | type |  |
-| IRadio | type |  |
+| IRadio | type | Properties of \`kv-radio\`. |
 | IRadioEvents | type |  |
-| IRadioList | type |  |
+| IRadioList | type | Properties of \`kv-radio-list\`. |
 | IRadioListEvents | type |  |
 | IRadioListItem | type |  |
 | IRadioListItemEvents | type |  |
-| IRange | type |  |
+| IRange | type | Properties of \`kv-range\`. |
 | IRangeEvents | type |  |
 | IRelativeTimeDropdownOption | type |  |
 | IRelativeTimeInput | type |  |
-| IRelativeTimePicker | type |  |
+| IRelativeTimePicker | type | Properties of \`kv-relative-time-picker\`. |
 | IRelativeTimePickerEvents | type |  |
 | IRelativeTimePickerOption | type |  |
 | ISearch | type |  |
 | ISearchEvents | type |  |
-| ISelect | type |  |
-| ISelectCreateOption | type |  |
-| ISelectCreateOption1 | type |  |
+| ISelect | type | Properties of \`kv-select\`. |
+| ISelectCreateOption | type | Properties of \`kv-select-create-option\`. |
+| ISelectCreateOption1 | type | Properties of \`kv-select-create-option\`. |
 | ISelectCreateOptionEvents | type |  |
 | ISelectEvents | type |  |
 | ISelectMultiOption | type |  |
@@ -1491,24 +1515,25 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectedTabIndicatorConfig | type |  |
 | ISingleSelectDropdown | type |  |
 | ISingleSelectDropdownEvents | type |  |
-| IStepBar | type |  |
+| IStepBar | type | Properties of \`kv-step-bar\`. |
 | IStepBarEvents | type |  |
 | IStepBarStep | type |  |
 | IStepBarStep1 | type |  |
 | IStepIndicator | type |  |
 | IStepIndicatorEvents | type |  |
 | IStepProgressBar | type |  |
-| ISwitchButton | type |  |
+| ISwitchButton | type | Properties of \`kv-switch-button\`. |
 | ISwitchButtonEvents | type |  |
-| ITabNavigationConfig | type |  |
+| ITabNavigationConfig | type | Properties of \`kv-tab-navigation\`. |
 | ITabNavigationEvents | type |  |
 | ITabNavigationItem | type |  |
 | ITabNotification | type |  |
 | ITagStatus | type |  |
-| ITextField | type |  |
-| ITextField1 | type |  |
+| ITestId | type | The test id a component derives the test ids of its internal elements from. |
+| ITextField | type | Properties of \`kv-text-field\`. |
+| ITextField1 | type | Properties of \`kv-text-field\`. |
 | ITextFieldEvents | type |  |
-| ITimePicker | type |  |
+| ITimePicker | type | Properties of \`kv-time-picker\`. |
 | ITimePickerEvents | type |  |
 | ITimePickerRelativeTime | type |  |
 | ITimePickerSelectOption | type |  |
@@ -1519,28 +1544,28 @@ Read the adjacent package.json for its version and installed declarations for si
 | ITimePickerTimezone1 | type |  |
 | ITimezoneOffset | type |  |
 | ITimezoneOffset1 | type |  |
-| IToaster | type |  |
+| IToaster | type | Properties of \`kv-toaster\`. |
 | IToasterController | type |  |
 | IToasterEvents | type |  |
 | IToggleButton | type |  |
 | IToggleButtonEvents | type |  |
-| IToggleButtonGroup | type |  |
+| IToggleButtonGroup | type | Properties of \`kv-toggle-button-group\`. |
 | IToggleButtonGroupEvents | type |  |
-| IToggleSwitch | type |  |
+| IToggleSwitch | type | Properties of \`kv-toggle-switch\`. |
 | IToggleSwitchEvents | type |  |
 | IToggleSwitchOption | type |  |
-| IToggleTip | type |  |
+| IToggleTip | type | Properties of \`kv-toggle-tip\`. |
 | IToggleTipEvents | type |  |
-| ITooltip | type |  |
-| ITooltip1 | type |  |
+| ITooltip | type | Properties of \`kv-tooltip\`. |
+| ITooltip1 | type | Properties of \`kv-tooltip\`. |
 | ITooltipText | type |  |
 | ITypedDates | type |  |
-| IVirtualizedList | type |  |
-| IWizard | type |  |
+| IVirtualizedList | type | Properties of \`kv-virtualized-list\`. |
+| IWizard | type | Properties of \`kv-wizard\`. |
 | IWizardEvents | type |  |
 | IWizardFooter | type |  |
 | IWizardFooterEvents | type |  |
-| IWizardHeader | type |  |
+| IWizardHeader | type | Properties of \`kv-wizard-header\`. |
 | IWizardStep | type |  |
 | JSX | type |  |
 | KvAbsoluteTimePickerCustomEvent | type |  |
@@ -1616,9 +1641,11 @@ Read the adjacent package.json for its version and installed declarations for si
 | SingleTime | type |  |
 | StepState | type |  |
 | StyleMode | type |  |
+| TEST_ID_ATTRIBUTE | type | Attribute that carries a test id. Consumers set it on a component's host; components that derive test ids stamp \`<hostId>-<part>\` (or \`<hostId>-<part>-<key>\`) on their internal elements. See \`TEST_IDS.md\` for the convention and the full list of derived ids. |
 | TIMEZONES | type |  |
 | TOGGLE_TIP_Z_INDEX | value |  |
 | TOOLTIP_Z_INDEX | value |  |
+| TestIdAttributes | type | The \`data-test-id\` attribute to spread on an element, or no attribute at all when there is no id. |
 | TimeRange | type |  |
 | TimeRangeCalendarKeys | type | Type for time range calendar keys. |
 | TimestampRange | type |  |
@@ -1638,6 +1665,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | buildSelectedOptions | type |  |
 | buildSingleDateConfigRange | type |  |
 | buildStartDateEndDateConfigRange | type |  |
+| buildTestId | type | Builds the derived test id \`<hostId>-<part>\`, or \`<hostId>-<part>-<key>\` for a collection item. The host id is kept as the consumer wrote it; only the key is slugified. |
 | buildTimestampRange | type |  |
 | buildTimezoneByOffset | type |  |
 | calculateOffsetDate | type |  |
@@ -1673,6 +1701,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getFlattenSelectOptions | type |  |
 | getFlattenSelectOptionsArray | type |  |
 | getInitialFormData | value |  |
+| getItemTestIdAttributes | type | Same as \`getTestIdAttributes\`, for a collection item that accepts \`customAttributes\`. An explicit \`customAttributes['data-test-id']\` wins: the item keeps it where it already lands and no derived id is added, so an item never carries two ids. |
 | getMonthAndYearTitle | type |  |
 | getMonthName | type |  |
 | getNextEnabledIndex | type | Finds the enabled neighbor, wrapping and skipping disabled options. An unset origin starts at an end. |
@@ -1693,6 +1722,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | getSelectedCount | type |  |
 | getSelectedSelectableOptions | type |  |
 | getSlotElements | type |  |
+| getTestIdAttributes | type | Attributes to spread on an internal element, or on a child kv component's host, which then derives its own ids from it. |
 | getThemeMode | type | Gets the current theme mode. |
 | getTimezoneOffset | type |  |
 | getTimezonesNames | type |  |
@@ -1723,7 +1753,9 @@ Read the adjacent package.json for its version and installed declarations for si
 | searchString | type |  |
 | selectHelper | value |  |
 | setThemeMode | type | Dynamically sets the theme mode without requiring a page refresh. This updates the mode attribute on the body element, which triggers CSS custom properties to update across all components. |
+| slugifyTestIdKey | type | Lowercases a collection key and turns every character outside \`[a-z0-9-_.]\` into \`-\`, so any option value, tab key or date can be part of a CSS attribute selector. |
 | stringHelper | value |  |
+| testIdHelper | type |  |
 | toggleThemeMode | type | Toggles between light and dark theme modes. |
 | useFontsApi | type |  |
 | useModal | type |  |
@@ -2223,6 +2255,7 @@ Signature: ` ({ rootId, isOpen, ...otherProps }: ModalOverlayProps): ReactPortal
 | showCloseButton | no | boolean \| undefined |  | true | (optional) Defines if the modal shows the close button |
 | showOverlay | no | boolean \| undefined |  | true | (optional) Defines if the modal has an overlay background |
 | style | no | { [key: string]: any; } \| undefined |  | not declared |  |
+| testId | no | string \| undefined |  | not declared | (optional) Test id of the component, set with the \`data-test-id\` attribute. Internal elements get test ids derived from it; see \`TEST_IDS.md\`. |
 
 ### ToasterContainer
 
@@ -2243,5 +2276,6 @@ Signature: ` ({ rootId, isOpen, children, ...otherProps }: PropsWithChildren<Toa
 | onClickCloseButton | no | ((event: KvToasterCustomEvent&lt;MouseEvent&gt;) =&gt; void) \| undefined | (event: KvToasterCustomEvent&lt;MouseEvent&gt;): void | not declared | Emitted when close button is clicked |
 | onTtlExpired | no | ((event: KvToasterCustomEvent&lt;CloseEvent&gt;) =&gt; void) \| undefined | (event: KvToasterCustomEvent&lt;CloseEvent&gt;): void | not declared | Emitted when ttl is defined and expires |
 | rootId | no | string \| undefined |  | DEFAULT_ROOT_ID |  |
+| testId | no | string \| undefined |  | not declared | (optional) Test id of the component, set with the \`data-test-id\` attribute. Internal elements get test ids derived from it; see \`TEST_IDS.md\`. |
 | ttl | no | number \| undefined |  | not declared | (optional) Time to live of the toaster |
 | type | yes | EToasterType |  | not declared | (required) Type of toaster |
