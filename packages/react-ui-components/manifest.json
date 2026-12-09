@@ -3,7 +3,7 @@
   "package": "@kelvininc/react-ui-components",
   "versionSource": "package.json",
   "componentMetadata": "@kelvininc/ui-components/manifest.json",
-  "componentContentHash": "f1f3fe1ed29250b5d4515dfdd9deeec6971a7e02c1fd5923e1e56d112e3c6c73",
+  "componentContentHash": "7315b053d0985f28c5d4845bbbd01f966d92a74f640cb9aeac3e5bc10dbfa868",
   "entries": {
     ".": [
       {

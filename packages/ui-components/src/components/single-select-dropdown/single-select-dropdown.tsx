@@ -147,15 +147,15 @@ export class KvSingleSelectDropdown implements ISingleSelectDropdown, ISingleSel
 		filtered: Record<string, ISelectOption>;
 		flatten: Record<string, ISelectOption>;
 	};
-	/** The option value highlighted by keyboard navigation. This is independent of selection. Changes made by the list emit `highlightedOptionChange`. */
+	/** @inheritdoc */
 	@Prop({ mutable: true }) highlightedOption?: string;
-	/** Highlight the first enabled, selectable option when the list opens or its current highlight is no longer in the results. Default `false`. */
+	/** @inheritdoc */
 	@Prop() autoHighlightFirst = false;
-	/** With `shortcuts`, handle plain Escape, ArrowUp, ArrowDown and Enter from this element before its own handlers run, and stop the handled ones from reaching it: the arrows only while the list shows an enabled, selectable option, Enter only while an option is highlighted. Modified keys, IME composition and keys from unrelated elements are left alone. Without a target, shortcuts use the existing document listener. */
+	/** @inheritdoc */
 	@Prop() keyboardTarget?: HTMLElement;
-	/** Prevent pointer selection of an option from moving focus or the text caret. Option actions keep their normal focus behavior. Pair with `autoFocus={false}` on a dropdown. Default `false`. */
+	/** @inheritdoc */
 	@Prop() preserveFocus = false;
-	/** Emitted when navigation or result changes move the highlight, or clear it (`null`). Consumers can use the value to announce the active result while focus stays in an editor. */
+	/** @inheritdoc */
 	@Event() highlightedOptionChange: EventEmitter<string | null>;
 	@State() isCreateFormOpen: boolean = false;
 
