@@ -122,6 +122,11 @@
           "type": "color",
           "prefix": "color"
         },
+        "disabled-on-color": {
+          "value": "{color.gray.800}",
+          "type": "color",
+          "prefix": "color"
+        },
         "strong": {
           "value": "{color.gray.800}",
           "type": "color",
@@ -975,7 +980,7 @@
           "prefix": "color"
         },
         "strong": {
-          "value": "{color.gray.500}",
+          "value": "{color.gray.600}",
           "type": "color",
           "prefix": "color"
         }

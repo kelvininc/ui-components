@@ -166,6 +166,14 @@
   letter-spacing: 0;
 }
 
+@mixin label-s-regular {
+  font-family: Proxima Nova;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0;
+}
+
 @mixin numeric-m-semibold {
   font-family: Proxima Nova;
   font-weight: 600;
