@@ -62,10 +62,10 @@ pnpm install @kelvininc/react-ui-components --save
 
 ### Getting Started
 
-Include the fonts in `index.js` or `index.tsx`.
+Import the font stylesheet at the top of your global stylesheet. A JavaScript import of it can be dropped by webpack, because the package is marked as free of side effects.
 
-```tsx
-import "@kelvininc/react-ui-components/dist/assets/fonts/font-proxima-nova.css";
+```css
+@import '@kelvininc/react-ui-components/assets/fonts/font-inter.css';
 ```
 
 Now you are ready to use all available _Kelvin UI Components_. For example:

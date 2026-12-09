@@ -13,7 +13,7 @@ describe.each(['light', 'night'])('required label suffixes in %s', theme => {
 			const page = await newE2EPage();
 			await page.setContent(`<${row.tag} label="${row.label}" ${row.attribute}></${row.tag}>`);
 			await page.addStyleTag({ url: '/assets/styles/style-dictionary/tokens/index.css' });
-			await page.addStyleTag({ url: '/assets/fonts/font-proxima-nova.css' });
+			await page.addStyleTag({ url: '/assets/fonts/font-inter.css' });
 			await page.evaluate(
 				(theme, direction) => {
 					document.body.setAttribute('mode', theme);

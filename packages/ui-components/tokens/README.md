@@ -109,7 +109,7 @@ Figma styles exported as SCSS mixins for easy reuse.
 **Typography Mixins:**
 ```scss
 @mixin heading-xxl-semibold {
-  font-family: Proxima Nova;
+  font-family: Inter;
   font-weight: Semibold;
   font-size: 32px;
   line-height: 40px;
@@ -117,7 +117,7 @@ Figma styles exported as SCSS mixins for easy reuse.
 }
 
 @mixin body-m-regular {
-  font-family: Proxima Nova;
+  font-family: Inter;
   font-weight: Regular;
   font-size: 14px;
   line-height: 20px;
