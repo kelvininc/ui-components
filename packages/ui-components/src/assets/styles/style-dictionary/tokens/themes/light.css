@@ -23,7 +23,8 @@ body[mode="light"], [data-theme="light"] {
   --background-container-card-recommendation-default: var(--color-gray-50);
   --background-container-card-recommendation-subtle: var(--color-gray-100);
   --background-container-counter-default: var(--color-gray-300);
-  --background-container-counter-disabled: var(--color-gray-400);
+  --background-container-counter-disabled: var(--color-gray-300);
+  --background-container-counter-disabled-on-color: var(--color-gray-200);
   --background-container-counter-strong: var(--color-gray-50);
   --background-container-elevated-info-panel: var(--color-gray-300);
   --background-container-elevated-slider: var(--color-gray-50);
@@ -455,7 +456,7 @@ body[mode="light"], [data-theme="light"] {
   --text-container-accent-teal-default: var(--color-gray-50);
   --text-container-brand-default: var(--color-brand-500);
   --text-container-counter-default: var(--color-gray-500);
-  --text-container-counter-disabled: var(--color-gray-300);
+  --text-container-counter-disabled: var(--color-gray-400);
   --text-container-counter-strong: var(--color-gray-800);
   --text-container-elevated-info-panel-default: var(--color-gray-950);
   --text-container-elevated-info-panel-subtle: var(--color-gray-500);

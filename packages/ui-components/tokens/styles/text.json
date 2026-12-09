@@ -246,6 +246,19 @@
         "type": "typography",
         "prefix": "styles_text"
       }
+    },
+    "S": {
+      "Regular": {
+        "value": {
+          "fontFamily": "{font.family.proxima-nova}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{font-size.sm}",
+          "lineHeight": "{line-height.sm}",
+          "letterSpacing": "{letter-spacing.default}"
+        },
+        "type": "typography",
+        "prefix": "styles_text"
+      }
     }
   },
   "Numeric": {

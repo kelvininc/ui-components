@@ -68,6 +68,9 @@
 	.label-m-regular {
 		@include label-m-regular;
 	}
+	.label-s-regular {
+		@include label-s-regular;
+	}
 
 	/** NUMERIC **/
 	.numeric-m-semibold {
