@@ -240,6 +240,29 @@ describe('Single select dropdown with an external editor', () => {
 		await expect.poll(() => dropdown.highlightedOption).toBe('assets');
 	});
 
+	it('should highlight the first result after reopening when Escape closes the dropdown before it renders a new highlight', async () => {
+		const { screen, editor, dropdown } = await setUp({ filteredOptions: {} });
+		// Escape lands before the dropdown's next frame, while the list still auto-highlights its first row. The dropdown
+		// last rendered no highlight, which it holds again once closed.
+		const escapedBeforeRender = new Promise<string | null>(resolve =>
+			dropdown.addEventListener(
+				'highlightedOptionChange',
+				event =>
+					queueMicrotask(() => {
+						editor.element().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+						resolve(event.detail);
+					}),
+				{ once: true }
+			)
+		);
+		await screen.rerender(<EditorDropdown filteredOptions={{ tasks: OPTIONS.tasks }} />);
+		expect(await escapedBeforeRender).toBe('tasks');
+		await expect.poll(() => dropdown.isOpen).toBe(false);
+		await screen.rerender(<EditorDropdown isOpen={false} />);
+		await screen.rerender(<EditorDropdown isOpen />);
+		await expect.poll(() => dropdown.highlightedOption).toBe('assets');
+	});
+
 	it('should scroll a highlighted result into view beyond the virtualized rows', async () => {
 		const options = Object.fromEntries(Array.from({ length: 60 }, (_, index) => [String(index), { value: String(index), label: `Result ${index}` }]));
 		const { dropdown } = await setUp({ options });
