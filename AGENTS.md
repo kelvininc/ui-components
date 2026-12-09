@@ -68,6 +68,7 @@ cd apps/react-storybook && pnpm dev             # also: pnpm build
 - **Patches**: `patches/` holds the pnpm patch for `@pxtrn/storybook-addon-docs-stencil@8.0.0`. Don't delete it: install needs it.
 - **Post-install**: React components copy icon assets in a post-install script; Storybook runs it with `CUSTOM_INST=true`.
 - **Versions** are exact between packages (no semver ranges) and use `workspace:*` internally.
+- **Docs lint** checks only changed units. Without `--base` it compares with `HEAD`, so a committed branch passes locally and still fails CI, which runs `pnpm lint:docs --base origin/<base>`. `pnpm install` turns on Husky's hooks in `.husky/`: `pre-commit` runs the `HEAD` check on `git commit`, and `pre-push` runs CI's Lint job (`pnpm lint:docs --base origin/dev`, then `pnpm lint`) on `git push`. On a branch whose pull request targets another base, also run `pnpm lint:docs --base origin/<base>`. `--no-verify` skips a hook once.
 
 ## 🔄 Git Workflow
 

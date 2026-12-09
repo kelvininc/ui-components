@@ -1,0 +1,6 @@
+# Run CI's Lint job before a push, so a branch that would fail it stops here. CI compares
+# lint:docs with the pull request's base; this hook compares with origin/dev. The checks read the
+# working tree, so unstaged edits and untracked files count too. docs:check needs a package build,
+# so it runs only in CI. `git push --no-verify` skips this hook once.
+pnpm lint:docs --base origin/dev
+pnpm lint

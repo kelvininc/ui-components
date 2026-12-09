@@ -6,6 +6,7 @@
 	},
 	"scripts": {
 		"clean": "pnpm clean:apps && pnpm clean:packages && rm -rf node_modules .nx",
+		"prepare": "husky",
 		"clean:apps": "lerna run clean --scope @kelvininc/react-storybook",
 		"clean:packages": "lerna run clean --scope '{@kelvininc/ui-components,@kelvininc/react-ui-components}'",
 		"build": "lerna run build",
@@ -38,6 +39,7 @@
 		"@vitest/browser-playwright": "4.1.10",
 		"eslint-plugin-jsdoc": "61.5.0",
 		"eslint-plugin-tsdoc": "0.5.4",
+		"husky": "^9.1.7",
 		"jsdom": "^23.2.0",
 		"lerna": "^9.0.3",
 		"playwright": "^1.63.0",

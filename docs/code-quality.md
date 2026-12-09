@@ -40,6 +40,8 @@ The source-comment checks use eslint-plugin-jsdoc 61.5.0 and eslint-plugin-tsdoc
 | `docs:inventory`    | Report existing inline documentation gaps as JSON without failing the command.                                                                                                |
 | `test:docs:quality` | Test source-comment coverage, syntax and incremental selection.                                                                                                               |
 
+`pnpm install` turns on Husky's hooks in `.husky/`. `pre-commit` runs `lint:docs` on `git commit`, which checks the changes since `HEAD`. `pre-push` runs CI's Lint job on `git push`: `lint:docs --base origin/dev`, which also covers the branch's earlier commits, then `pnpm lint`. CI compares with the pull request's base, so on a branch whose pull request targets another base, also run `lint:docs --base origin/<base>`. Both hooks read the working tree, so unstaged and untracked files count too. `--no-verify` skips a hook once, and `HUSKY=0` turns the hooks off, as the release workflows do. Builds, type checks, tests and `docs:check`, which needs a package build, run only in CI.
+
 `docs:api` remains a compatibility alias where it already existed. Source-comment quality and generated catalog freshness have separate checks. Commit generated changes with their source; CI regenerates them and uses `docs:tracked` to detect omissions.
 
 `test:unit` selects Stencil spec tests and React unit tests. `test:e2e` selects core browser tests; Stencil compiles its browser fixture for that command. `test` runs both.

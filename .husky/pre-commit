@@ -1,0 +1,4 @@
+# Check the documentation of the units this commit changes. CI's Lint job runs the same check
+# against the pull request's base. It reads the working tree, so unstaged edits and untracked
+# files count too. `git commit --no-verify` skips this hook once.
+pnpm lint:docs
