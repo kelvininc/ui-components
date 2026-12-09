@@ -6,6 +6,7 @@
 	},
 	"scripts": {
 		"clean": "pnpm clean:apps && pnpm clean:packages && rm -rf node_modules .nx",
+		"prepare": "sh scripts/install-git-hooks.sh",
 		"clean:apps": "lerna run clean --scope @kelvininc/react-storybook",
 		"clean:packages": "lerna run clean --scope '{@kelvininc/ui-components,@kelvininc/react-ui-components}'",
 		"build": "lerna run build",
