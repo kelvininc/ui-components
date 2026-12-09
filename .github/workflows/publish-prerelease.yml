@@ -20,6 +20,10 @@ concurrency:
 permissions:
     contents: write # for checkout and tag
 
+env:
+    # Husky's hooks would lint the release commits and pushes; the release jobs don't need them.
+    HUSKY: 0
+
 jobs:
     publish:
         strategy:
