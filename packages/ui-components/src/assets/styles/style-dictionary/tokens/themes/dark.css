@@ -24,6 +24,7 @@ body[mode="night"], [data-theme="night"] {
   --background-container-card-recommendation-subtle: var(--color-gray-800);
   --background-container-counter-default: var(--color-gray-700);
   --background-container-counter-disabled: var(--color-gray-700);
+  --background-container-counter-disabled-on-color: var(--color-gray-800);
   --background-container-counter-strong: var(--color-gray-800);
   --background-container-elevated-info-panel: var(--color-gray-600);
   --background-container-elevated-slider: var(--color-gray-800);
@@ -168,7 +169,7 @@ body[mode="night"], [data-theme="night"] {
   --border-container-card-widgets-hover: var(--color-gray-50);
   --border-container-column-bar-default: rgba(26, 26, 26, 0);
   --border-container-divider-default: var(--color-gray-700);
-  --border-container-divider-strong: var(--color-gray-500);
+  --border-container-divider-strong: var(--color-gray-600);
   --border-container-elevated-default: var(--color-gray-700);
   --border-container-graphic-recommendation-default: rgba(64, 64, 64, 0);
   --border-container-impact-danger-default: var(--color-red-200);
