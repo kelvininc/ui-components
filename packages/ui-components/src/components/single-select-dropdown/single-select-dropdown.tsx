@@ -225,6 +225,21 @@ export class KvSingleSelectDropdown implements ISingleSelectDropdown, ISingleSel
 	private selectRef?: HTMLKvSelectMultiOptionsElement | null;
 	private dropdownRef?: HTMLKvDropdownElement;
 
+	/**
+	 * Stores the list and gives it the highlight this render passed when the two differ. Right after closing, before a
+	 * render turns the list's `autoHighlightFirst` off, the list can highlight a row that this dropdown ignores because it
+	 * is closed. The vdom passes a highlight only when it changes from the one last rendered, so without this the list
+	 * would keep that row highlighted, and select it on Enter, while `highlightedOption` reports none. Stencil calls a
+	 * `ref` after the element's other props, so the highlight reaches the list with the options this render gave it.
+	 *
+	 * @param element - The list, or `null` once it is removed.
+	 * @param highlightedOption - The highlight this render passed to the list.
+	 */
+	private setSelectRef = (element: HTMLKvSelectMultiOptionsElement | null | undefined, highlightedOption: string | undefined): void => {
+		this.selectRef = element;
+		if (element && element.highlightedOption !== highlightedOption) element.highlightedOption = highlightedOption;
+	};
+
 	private onOptionSelected = (event: CustomEvent<string>): void => {
 		event.stopPropagation();
 		const { detail: selectedOptionKey } = event;
@@ -425,6 +440,8 @@ export class KvSingleSelectDropdown implements ISingleSelectDropdown, ISingleSel
 
 	/** Renders a `kv-dropdown` whose list is a `kv-select-multi-options` with the dropdown's options, selection and slots. */
 	render() {
+		const highlightedOption = this.highlightedOption;
+
 		return (
 			<Host>
 				<kv-dropdown
@@ -445,7 +462,7 @@ export class KvSingleSelectDropdown implements ISingleSelectDropdown, ISingleSel
 					<slot name="dropdown-action" slot="dropdown-action" />
 					<div class={{ ...getClassMap(this.customClass), 'single-select-dropdown-slot': true }}>
 						<kv-select-multi-options
-							ref={element => (this.selectRef = element)}
+							ref={element => this.setSelectRef(element, highlightedOption)}
 							options={this.selectOptions.total}
 							filteredOptions={this.selectOptions.filtered}
 							selectedOptions={this.selectedOptions}
@@ -472,7 +489,7 @@ export class KvSingleSelectDropdown implements ISingleSelectDropdown, ISingleSel
 							counter={this.counter}
 							shortcuts={this.isOpen && this.shortcuts && !this.disabled}
 							keyboardTarget={this.keyboardTarget}
-							highlightedOption={this.highlightedOption}
+							highlightedOption={highlightedOption}
 							autoHighlightFirst={this.isOpen && this.autoHighlightFirst}
 							preserveFocus={this.preserveFocus}
 							onHighlightedOptionChange={this.onHighlightedOptionChange}
