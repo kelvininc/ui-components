@@ -299,8 +299,8 @@
   },
   "font": {
     "family": {
-      "proxima-nova": {
-        "value": "Proxima Nova",
+      "inter": {
+        "value": "Inter",
         "type": "string",
         "prefix": "foundations_(primitives)"
       }

@@ -1,4 +1,8 @@
 /*
+ * Deprecated: Kelvin's typeface is now Inter, loaded by font-inter.css.
+ * This file stays so that apps which still load it keep building.
+ */
+/*
  * The Typekit service used to deliver this font or fonts for use on websites
  * is provided by Adobe and is subject to these Terms of Use
  * http://www.adobe.com/products/eulas/tou_typekit. For font license
