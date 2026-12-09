@@ -1,0 +1,8 @@
+#!/bin/sh
+# Check the inline documentation of the changes since HEAD. CI's Lint job runs the same
+# check against the pull request's base: pnpm lint:docs --base origin/<base>.
+if ! command -v pnpm >/dev/null 2>&1; then
+	echo "pre-commit: pnpm is not on PATH, so the docs lint did not run." >&2
+	exit 0
+fi
+exec pnpm --silent lint:docs

@@ -40,6 +40,8 @@ The source-comment checks use eslint-plugin-jsdoc 61.5.0 and eslint-plugin-tsdoc
 | `docs:inventory`    | Report existing inline documentation gaps as JSON without failing the command.                                                                                                |
 | `test:docs:quality` | Test source-comment coverage, syntax and incremental selection.                                                                                                               |
 
+`.githooks/pre-commit` runs `lint:docs` on `git commit`. It reads the working tree, so unstaged and untracked files count too. `pnpm install` turns it on unless Git already has another hooks path or active hooks in `.git/hooks`; then it keeps those and prints how to add the check to them. CI runs it with `--base origin/<base>`, which also covers the branch's earlier commits.
+
 `docs:api` remains a compatibility alias where it already existed. Source-comment quality and generated catalog freshness have separate checks. Commit generated changes with their source; CI regenerates them and uses `docs:tracked` to detect omissions.
 
 `test:unit` selects Stencil spec tests and React unit tests. `test:e2e` selects core browser tests; Stencil compiles its browser fixture for that command. `test` runs both.
