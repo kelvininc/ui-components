@@ -7,6 +7,7 @@ import { KvTabItem } from '../../tab-item/tab-item';
 import { ETabItemType } from '../../tab-item/tab-item.types';
 import { ITabNavigationItem } from '../tab-navigation.types';
 import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
+import { BADGE_FONT_DESCRIPTION, TEXT_FONT_DESCRIPTION } from '../tab-navigation.config';
 
 describe('Tab Navigation (unit tests)', () => {
 	let page: SpecPage;
@@ -63,6 +64,28 @@ describe('Tab Navigation (unit tests)', () => {
 					label: 'Tab 1'
 				}
 			]);
+		});
+	});
+
+	describe('when the labels and badges use characters outside Latin', () => {
+		const tabs: ITabNavigationItem[] = [
+			{ tabKey: 'settings', label: 'Настройки', badge: 'Ω 3' },
+			{ tabKey: 'data', label: 'Data' }
+		];
+
+		beforeEach(async () => {
+			(document.fonts.load as jest.Mock).mockClear();
+			page = await newSpecPage({
+				components: [KvTabNavigation],
+				template: () => <kv-tab-navigation selectedTabKey="settings" tabs={tabs}></kv-tab-navigation>
+			});
+			await page.waitForChanges();
+		});
+
+		it('should load the font subsets that the labels and badges use before measuring them', () => {
+			expect(document.fonts.load).toHaveBeenCalledWith(TEXT_FONT_DESCRIPTION, expect.stringContaining('Настройки'));
+			expect(document.fonts.load).toHaveBeenCalledWith(TEXT_FONT_DESCRIPTION, expect.stringContaining('Data'));
+			expect(document.fonts.load).toHaveBeenCalledWith(BADGE_FONT_DESCRIPTION, expect.stringContaining('Ω 3'));
 		});
 	});
 

@@ -39,8 +39,7 @@ export class KvTabNavigation implements ITabNavigationConfig, ITabNavigationEven
 	@Watch('tabs')
 	@Watch('type')
 	async tabsChangeHandler() {
-		if (this.type === ETabItemType.Primary) {
-			this.tabsIndicatorConfig = await calculatePrimaryTabWidths(this.tabs);
+		if (this.type === ETabItemType.Primary && (await this.measureTabs())) {
 			this.applySelectedTabStyling();
 		}
 	}
@@ -50,9 +49,7 @@ export class KvTabNavigation implements ITabNavigationConfig, ITabNavigationEven
 	async tabSelectionChangeHandler() {
 		if (this.type === ETabItemType.Secondary) return;
 
-		if (isEmpty(this.tabsIndicatorConfig)) {
-			this.tabsIndicatorConfig = await calculatePrimaryTabWidths(this.tabs);
-		}
+		if (isEmpty(this.tabsIndicatorConfig) && !(await this.measureTabs())) return;
 
 		this.applySelectedTabStyling();
 	}
@@ -63,11 +60,26 @@ export class KvTabNavigation implements ITabNavigationConfig, ITabNavigationEven
 		width: '0px'
 	};
 
+	/** Measures the primary tabs once they have rendered and places the selected tab indicator. */
 	async componentDidLoad() {
-		if (this.type === ETabItemType.Primary) {
-			this.tabsIndicatorConfig = await calculatePrimaryTabWidths(this.tabs);
+		if (this.type === ETabItemType.Primary && (await this.measureTabs())) {
 			this.applySelectedTabStyling();
 		}
+	}
+
+	/**
+	 * Measures the current tabs and stores the result. Measuring waits for fonts, and labels in
+	 * other scripts load other font files, so an older measurement can finish after a newer one:
+	 * it is dropped when the tabs or the type changed in the meantime.
+	 * @returns Whether the measurement was stored.
+	 */
+	private async measureTabs(): Promise<boolean> {
+		const tabs = this.tabs;
+		const config = await calculatePrimaryTabWidths(tabs);
+		if (tabs !== this.tabs || this.type === ETabItemType.Secondary) return false;
+
+		this.tabsIndicatorConfig = config;
+		return true;
 	}
 
 	private applySelectedTabStyling() {

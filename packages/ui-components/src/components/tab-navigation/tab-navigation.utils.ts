@@ -1,9 +1,23 @@
 import { BADGE_FONT_DESCRIPTION, BADGE_PADDING_PX, TAB_ITEM_GAP_PX, TAB_ITEM_ICON_WIDTH_PX, TAB_ITEM_PADDING_PX, TEXT_FONT_DESCRIPTION } from './tab-navigation.config';
 import { ISelectedTabIndicatorConfig, ITabNavigationItem } from './tab-navigation.types';
 
+/**
+ * Measures the left offset and width of each primary tab, for the selected-tab indicator.
+ *
+ * Inter is split into Unicode-range subsets, and `document.fonts.load` only loads the subsets
+ * its text uses. Loading with the labels and badges makes the canvas measure them in Inter, not
+ * in a fallback font. The leading space keeps the Latin subset loading when there is no text.
+ * @param tabs - The tabs, in display order.
+ * @returns The indicator's left offset and width for each tab key, in pixels.
+ * @example
+ * ```ts
+ * const config = await calculatePrimaryTabWidths([{ tabKey: 'settings', label: 'Settings', badge: '3' }]);
+ * config.settings.left; // '0': the first tab starts the row
+ * ```
+ */
 export const calculatePrimaryTabWidths = async (tabs: ITabNavigationItem[]) => {
-	await document.fonts.load(TEXT_FONT_DESCRIPTION);
-	await document.fonts.load(BADGE_FONT_DESCRIPTION);
+	await document.fonts.load(TEXT_FONT_DESCRIPTION, ` ${tabs.map(({ label }) => label).join('')}`);
+	await document.fonts.load(BADGE_FONT_DESCRIPTION, ` ${tabs.map(({ badge }) => badge ?? '').join('')}`);
 
 	const textMeasuringCanvas = document.createElement('canvas');
 	const textCtx = textMeasuringCanvas.getContext('2d');
