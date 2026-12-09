@@ -192,17 +192,17 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		/** Option keys that slugify to another option's key, among every configured option, so no derived id names two options. */
 		ambiguousTestIdKeys: ReadonlySet<string>;
 	};
-	/** @inheritdoc */
+	/** The option value highlighted by keyboard navigation. This is independent of selection. Changes made by the list emit `highlightedOptionChange`. */
 	@Prop({ mutable: true }) highlightedOption?: string;
-	/** @inheritdoc */
+	/** Highlight the first enabled, selectable option when the list opens or its current highlight is no longer in the results. Default `false`. */
 	@Prop() autoHighlightFirst = false;
-	/** @inheritdoc */
+	/** With `shortcuts`, handle plain Escape, ArrowUp, ArrowDown and Enter from this element before its own handlers run, and stop the handled ones from reaching it: the arrows only while the list shows an enabled, selectable option, Enter only while an option is highlighted. Modified keys, IME composition and keys from unrelated elements are left alone. Without a target, shortcuts use the existing document listener. */
 	@Prop() keyboardTarget?: HTMLElement;
-	/** @inheritdoc */
+	/** Prevent pointer selection of an option from moving focus or the text caret. Option actions keep their normal focus behavior. Pair with `autoFocus={false}` on a dropdown. Default `false`. */
 	@Prop() preserveFocus = false;
 	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
 	@Prop({ attribute: 'data-test-id' }) testId?: string;
-	/** @inheritdoc */
+	/** Emitted when navigation or result changes move the highlight, or clear it (`null`). Consumers can use the value to announce the active result while focus stays in an editor. */
 	@Event() highlightedOptionChange: EventEmitter<string | null>;
 	@State() debouncedSearchValue?: string;
 	@State() isCreating: boolean = false;
@@ -367,6 +367,10 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		};
 	}
 
+	/**
+	 * Passes a key pressed in `keyboardTarget` to `handleKeyDown` in the capture phase, before the target's own
+	 * handlers run, so a key the list handles is cancelled and stopped there. Without a `keyboardTarget` it does nothing.
+	 */
 	@Listen('keydown', { target: 'document', capture: true })
 	handleTargetKeyDown(event: KeyboardEvent) {
 		if (this.keyboardTarget && event.composedPath().includes(this.keyboardTarget)) {
@@ -374,6 +378,10 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		}
 	}
 
+	/**
+	 * Passes a key pressed anywhere in the document to `handleKeyDown` while there is no `keyboardTarget`. With one,
+	 * only an Escape from inside the list comes through here; the target's keys come through `handleTargetKeyDown`.
+	 */
 	@Listen('keydown', { target: 'document' })
 	handleDocumentKeyDown(event: KeyboardEvent) {
 		if (isNil(this.keyboardTarget) || (event.key === 'Escape' && event.composedPath().includes(this.el))) this.handleKeyDown(event);
@@ -461,6 +469,11 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		this.buildSelectionOptions();
 	}
 
+	/**
+	 * Emits `createFormToggle` when the create form has opened or closed since the last render, then moves a pending
+	 * focus to the create form or to the search field (`keyboardTarget` when set). While the form is closed, it scrolls
+	 * the list to the highlighted option when the highlight, its index or the list element has changed.
+	 */
 	componentDidRender() {
 		// After the render, so that the create form is laid out when it reports being open
 		if (this.emittedCreateFormState !== this.isCreating) {

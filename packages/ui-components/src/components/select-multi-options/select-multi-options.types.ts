@@ -26,12 +26,17 @@ export interface IBuildSelectOptionsParams {
 	selectedCount?: number;
 }
 
+/**
+ * Keyboard navigation options for a select list: the highlighted option, the element whose keys drive the list, and
+ * focus on pointer selection. `kv-select-multi-options` and `kv-single-select-dropdown` take them;
+ * `kv-multi-select-dropdown` does not.
+ */
 export interface ISelectNavigationConfig {
 	/** The option value highlighted by keyboard navigation. This is independent of selection. Changes made by the list emit `highlightedOptionChange`. */
 	highlightedOption?: string;
 	/** Highlight the first enabled, selectable option when the list opens or its current highlight is no longer in the results. Default `false`. */
 	autoHighlightFirst?: boolean;
-	/** With `shortcuts`, capture plain Enter, ArrowUp, ArrowDown and Escape from this element before its own handlers run. Other elements, modified keys and IME composition are left alone. Without a target, shortcuts use the existing document listener. */
+	/** With `shortcuts`, handle plain Escape, ArrowUp, ArrowDown and Enter from this element before its own handlers run, and stop the handled ones from reaching it: the arrows only while the list shows an enabled, selectable option, Enter only while an option is highlighted. Modified keys, IME composition and keys from unrelated elements are left alone. Without a target, shortcuts use the existing document listener. */
 	keyboardTarget?: HTMLElement;
 	/** Prevent pointer selection of an option from moving focus or the text caret. Option actions keep their normal focus behavior. Pair with `autoFocus={false}` on a dropdown. Default `false`. */
 	preserveFocus?: boolean;
@@ -110,6 +115,7 @@ export interface ISelectMultiOptionsConfig extends ISelectNavigationConfig, ITes
 	clearHiddenSelection?: boolean;
 }
 
+/** The events of `kv-select-multi-options`, on which the single and multi select dropdowns build their own events. */
 export interface ISelectMultiOptionsEvents extends ISelectEvents {
 	/** Emitted when navigation or result changes move the highlight, or clear it (`null`). Consumers can use the value to announce the active result while focus stays in an editor. */
 	highlightedOptionChange: EventEmitter<string | null>;
