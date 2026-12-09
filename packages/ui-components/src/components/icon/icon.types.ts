@@ -130,8 +130,10 @@ export enum EIconName {
 	LockBox = 'kv-lock-box',
 	LogoKelvin = 'kv-logo-kelvin',
 	Magictip = 'kv-magictip',
+	/** A closed envelope, for email. Drawn on a 24 px grid. */
 	Mail = 'kv-mail',
 	Message = 'kv-message',
+	/** A microphone on a stand, for voice input. Drawn on a 20 px grid. */
 	Mic = 'kv-mic',
 	Minus = 'kv-minus',
 	Monitoring = 'kv-monitoring',
@@ -152,6 +154,7 @@ export enum EIconName {
 	Pallet = 'kv-pallet',
 	Pause = 'kv-pause',
 	Person = 'kv-person',
+	/** A person struck through by a diagonal line, for a deactivated user. Drawn on a 24 px grid. */
 	PersonOff = 'kv-person-off',
 	/** A pipe wrench (Material `plumbing`). Material Symbols filled, drawn on a 24 px grid. */
 	PipeWrench = 'kv-pipe-wrench',
@@ -161,6 +164,7 @@ export enum EIconName {
 	Plug = 'kv-plug',
 	/** The `ProcessManagement` flowchart without its gear, for a process. Drawn on a 24 px grid. */
 	Process = 'kv-process',
+	/** A flowchart of connected boxes with a gear, for managing processes. Drawn on a 24 px grid. */
 	ProcessManagement = 'kv-process-management',
 	/** An upright gas cylinder with a handle. Material Symbols filled, drawn on a 24 px grid. */
 	PropaneTank = 'kv-propane-tank',

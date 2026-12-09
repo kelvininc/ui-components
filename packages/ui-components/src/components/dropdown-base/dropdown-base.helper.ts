@@ -87,12 +87,31 @@ export const isTopmostOpenDropdown = (element: HTMLElement): boolean => {
 	return false;
 };
 
-/** Associates portaled content with its dropdown even after it moves to the document body. */
+/**
+ * Records which dropdown a portal belongs to, so content in the portal still finds its dropdown after the portal has
+ * moved itself to the document body. The record is weak: it doesn't keep a removed portal alive.
+ * @param portal - The `kv-portal` element that holds the dropdown's list.
+ * @param dropdown - The `kv-dropdown-base` host element that renders the portal.
+ * @example
+ * ```tsx
+ * <kv-portal ref={el => el && registerDropdownPortal(el, this.element)} />
+ * ```
+ */
 export const registerDropdownPortal = (portal: HTMLElement, dropdown: HTMLElement): void => {
 	portalOwners.set(portal, dropdown);
 };
 
-/** Standalone lists can handle Escape; dropdown content defers to the most recently opened dropdown. */
+/**
+ * Whether a list may act on an Escape key. A standalone list, in no dropdown's portal, always may. A list in a
+ * dropdown's portal may only while that dropdown is the most recently opened one still in the document.
+ * @param element - The list's host element, such as a `kv-select-multi-options`.
+ * @returns `true` when the element is in no registered dropdown portal, or when the dropdown of the nearest portal
+ * around it is the topmost open one; `false` otherwise.
+ * @example
+ * ```ts
+ * if (event.key === 'Escape' && !canHandleDropdownEscape(this.el)) return;
+ * ```
+ */
 export const canHandleDropdownEscape = (element: HTMLElement): boolean => {
 	let node: Node | null = element;
 	while (node !== null) {
