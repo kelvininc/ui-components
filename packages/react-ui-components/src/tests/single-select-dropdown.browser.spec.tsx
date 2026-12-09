@@ -17,6 +17,12 @@ const OPTIONS = {
 
 type DropdownProps = ComponentProps<typeof KvSingleSelectDropdown>;
 
+/**
+ * A single-select dropdown driven by a content-editable "Composer" editor, as a mention picker is: the editor is its
+ * action element and keyboard target, the popup opens above it with the first result highlighted, and an "Other field"
+ * input sits next to it. Props override those defaults, and `onEditorKey` receives each key that reaches the editor's
+ * own keydown handler.
+ */
 function EditorDropdown({ onEditorKey, ...props }: DropdownProps & { onEditorKey?: (key: string) => void }): React.JSX.Element {
 	const [editor, setEditor] = useState<HTMLDivElement | null>(null);
 	return (
@@ -51,6 +57,13 @@ function EditorDropdown({ onEditorKey, ...props }: DropdownProps & { onEditorKey
 	);
 }
 
+/**
+ * Renders {@link EditorDropdown} with `props`, waits until the dropdown has rendered, then focuses the editor with the
+ * caret after its text.
+ *
+ * @param props - The dropdown's props to override, and `onEditorKey`.
+ * @returns The render result, the editor's locator and the dropdown element.
+ */
 async function setUp(props: DropdownProps & { onEditorKey?: (key: string) => void } = {}) {
 	const screen = await render(<EditorDropdown {...props} />);
 	const editor = screen.getByRole('textbox', { name: 'Composer' });
