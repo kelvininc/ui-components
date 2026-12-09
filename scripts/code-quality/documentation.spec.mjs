@@ -47,6 +47,39 @@ test('should reject malformed TSDoc when an existing docblock changes', () => {
 	);
 });
 
+test('should accept the @inheritdoc block tag that copies an interface member docs', () => {
+	const code =
+		'/** A shape. */\nexport interface IProbe {\n\t/** The size. */\n\tsize: number;\n}\n\n/** A probe. */\nexport class Probe implements IProbe {\n\t/** @inheritdoc */\n\tsize = 1;\n}';
+
+	assert.deepEqual(checkDocumentation('src/probe.ts', code), []);
+});
+
+test('should reject an @inheritdoc spelling that TypeScript does not read', () => {
+	const code =
+		'/** A shape. */\nexport interface IProbe {\n\t/** The size. */\n\tsize: number;\n}\n\n/** A probe. */\nexport class Probe implements IProbe {\n\t/** @InheritDoc */\n\tsize = 1;\n}';
+
+	assert.ok(
+		checkDocumentation('src/probe.ts', code).some(
+			(item) =>
+				item.ruleId === 'tsdoc/syntax' &&
+				item.messageId === 'tsdoc-inline-tag-missing-braces'
+		)
+	);
+});
+
+test('should reject another inline tag written without braces', () => {
+	assert.ok(
+		checkDocumentation(
+			'src/value.ts',
+			'/** Read the value. @link Other */\nexport function value(): number { return 1; }'
+		).some(
+			(item) =>
+				item.ruleId === 'tsdoc/syntax' &&
+				item.messageId === 'tsdoc-inline-tag-missing-braces'
+		)
+	);
+});
+
 test('should select the surviving boundary when a change only deletes lines', () => {
 	assert.deepEqual(changedRanges('@@ -10,3 +10,0 @@'), [
 		{ from: 10, to: 11, deletion: true, docblockOnly: false }
