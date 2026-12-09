@@ -22,6 +22,8 @@ Import the font stylesheet at the top of your global stylesheet. A JavaScript im
 @import '@kelvininc/react-ui-components/assets/fonts/font-inter.css';
 ```
 
+Moving from Proxima Nova: import `font-inter.css` in place of `font-proxima-nova.css`, and change every place your app names Proxima Nova itself, such as its own `font-family` rules or a chart library's `fontFamily` option, to Inter. Text that still asks for Proxima Nova finds no font and falls back to another one.
+
 Now you are ready to use all available _Kelvin UI Components_. For example:
 
 ```tsx
