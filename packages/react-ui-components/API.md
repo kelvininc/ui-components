@@ -135,8 +135,8 @@ Read the adjacent package.json for its version and installed declarations for si
 | IModalConfig | type | Properties of \`kv-modal\`. |
 | IModalController | type |  |
 | IModalEvents | type |  |
-| IMultiSelectDropdown | type |  |
-| IMultiSelectDropdownEvents | type |  |
+| IMultiSelectDropdown | type | The props of \`kv-multi-select-dropdown\`: its trigger and dropdown, and the \`kv-select-multi-options\` configuration it passes to its list. The list's \`searchValue\`, \`clearHiddenSelection\` and keyboard navigation options are left out, and \`createOptionState\` is redeclared for the dropdown. \`ISingleSelectDropdown\` builds on it. |
+| IMultiSelectDropdownEvents | type | The events of \`kv-multi-select-dropdown\`: those of \`kv-select-multi-options\` except \`optionSelected\` and \`highlightedOptionChange\`, plus its open state and outside clicks. |
 | IPortal | type |  |
 | IPortalEvents | type |  |
 | IRadio | type | Properties of \`kv-radio\`. |
@@ -162,8 +162,8 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectMultiOption | type |  |
 | ISelectMultiOptions | type |  |
 | ISelectMultiOptionsConfig | type | The configuration of \`kv-select-multi-options\`, shared with the dropdowns that render it. |
-| ISelectMultiOptionsEvents | type |  |
-| ISelectNavigationConfig | type |  |
+| ISelectMultiOptionsEvents | type | The events of \`kv-select-multi-options\`, on which the single and multi select dropdowns build their own events. |
+| ISelectNavigationConfig | type | Keyboard navigation options for a select list: the highlighted option, the element whose keys drive the list, and focus on pointer selection. \`kv-select-multi-options\` and \`kv-single-select-dropdown\` take them; \`kv-multi-select-dropdown\` does not. |
 | ISelectOption | type |  |
 | ISelectOptionAction | type |  |
 | ISelectOptionEvents | type |  |
@@ -172,7 +172,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectSingleOption | type |  |
 | ISelectSingleOptions | type |  |
 | ISelectedTabIndicatorConfig | type |  |
-| ISingleSelectDropdown | type |  |
+| ISingleSelectDropdown | type | The props \`kv-single-select-dropdown\` implements: the trigger and list props of \`IMultiSelectDropdown\`, with one \`selectedOption\` in place of \`selectedOptions\`, single select options and no range selection, plus the keyboard navigation options of \`ISelectNavigationConfig\`. The component has no \`hideBadge\` or \`maxSelectable\` prop, which this type inherits, and adds \`showShortcuts\`. |
 | ISingleSelectDropdownEvents | type |  |
 | IStepBar | type | Properties of \`kv-step-bar\`. |
 | IStepBarEvents | type |  |
@@ -556,8 +556,8 @@ Read the adjacent package.json for its version and installed declarations for si
 | IModalConfig | type | Properties of \`kv-modal\`. |
 | IModalController | type |  |
 | IModalEvents | type |  |
-| IMultiSelectDropdown | type |  |
-| IMultiSelectDropdownEvents | type |  |
+| IMultiSelectDropdown | type | The props of \`kv-multi-select-dropdown\`: its trigger and dropdown, and the \`kv-select-multi-options\` configuration it passes to its list. The list's \`searchValue\`, \`clearHiddenSelection\` and keyboard navigation options are left out, and \`createOptionState\` is redeclared for the dropdown. \`ISingleSelectDropdown\` builds on it. |
+| IMultiSelectDropdownEvents | type | The events of \`kv-multi-select-dropdown\`: those of \`kv-select-multi-options\` except \`optionSelected\` and \`highlightedOptionChange\`, plus its open state and outside clicks. |
 | IPortal | type |  |
 | IPortalEvents | type |  |
 | IRadio | type | Properties of \`kv-radio\`. |
@@ -583,8 +583,8 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectMultiOption | type |  |
 | ISelectMultiOptions | type |  |
 | ISelectMultiOptionsConfig | type | The configuration of \`kv-select-multi-options\`, shared with the dropdowns that render it. |
-| ISelectMultiOptionsEvents | type |  |
-| ISelectNavigationConfig | type |  |
+| ISelectMultiOptionsEvents | type | The events of \`kv-select-multi-options\`, on which the single and multi select dropdowns build their own events. |
+| ISelectNavigationConfig | type | Keyboard navigation options for a select list: the highlighted option, the element whose keys drive the list, and focus on pointer selection. \`kv-select-multi-options\` and \`kv-single-select-dropdown\` take them; \`kv-multi-select-dropdown\` does not. |
 | ISelectOption | type |  |
 | ISelectOptionAction | type |  |
 | ISelectOptionEvents | type |  |
@@ -593,7 +593,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectSingleOption | type |  |
 | ISelectSingleOptions | type |  |
 | ISelectedTabIndicatorConfig | type |  |
-| ISingleSelectDropdown | type |  |
+| ISingleSelectDropdown | type | The props \`kv-single-select-dropdown\` implements: the trigger and list props of \`IMultiSelectDropdown\`, with one \`selectedOption\` in place of \`selectedOptions\`, single select options and no range selection, plus the keyboard navigation options of \`ISelectNavigationConfig\`. The component has no \`hideBadge\` or \`maxSelectable\` prop, which this type inherits, and adds \`showShortcuts\`. |
 | ISingleSelectDropdownEvents | type |  |
 | IStepBar | type | Properties of \`kv-step-bar\`. |
 | IStepBarEvents | type |  |
@@ -1058,8 +1058,8 @@ Read the adjacent package.json for its version and installed declarations for si
 | IModalConfig | type | Properties of \`kv-modal\`. |
 | IModalController | type |  |
 | IModalEvents | type |  |
-| IMultiSelectDropdown | type |  |
-| IMultiSelectDropdownEvents | type |  |
+| IMultiSelectDropdown | type | The props of \`kv-multi-select-dropdown\`: its trigger and dropdown, and the \`kv-select-multi-options\` configuration it passes to its list. The list's \`searchValue\`, \`clearHiddenSelection\` and keyboard navigation options are left out, and \`createOptionState\` is redeclared for the dropdown. \`ISingleSelectDropdown\` builds on it. |
+| IMultiSelectDropdownEvents | type | The events of \`kv-multi-select-dropdown\`: those of \`kv-select-multi-options\` except \`optionSelected\` and \`highlightedOptionChange\`, plus its open state and outside clicks. |
 | IPortal | type |  |
 | IPortalEvents | type |  |
 | IRadio | type | Properties of \`kv-radio\`. |
@@ -1085,8 +1085,8 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectMultiOption | type |  |
 | ISelectMultiOptions | type |  |
 | ISelectMultiOptionsConfig | type | The configuration of \`kv-select-multi-options\`, shared with the dropdowns that render it. |
-| ISelectMultiOptionsEvents | type |  |
-| ISelectNavigationConfig | type |  |
+| ISelectMultiOptionsEvents | type | The events of \`kv-select-multi-options\`, on which the single and multi select dropdowns build their own events. |
+| ISelectNavigationConfig | type | Keyboard navigation options for a select list: the highlighted option, the element whose keys drive the list, and focus on pointer selection. \`kv-select-multi-options\` and \`kv-single-select-dropdown\` take them; \`kv-multi-select-dropdown\` does not. |
 | ISelectOption | type |  |
 | ISelectOptionAction | type |  |
 | ISelectOptionEvents | type |  |
@@ -1095,7 +1095,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectSingleOption | type |  |
 | ISelectSingleOptions | type |  |
 | ISelectedTabIndicatorConfig | type |  |
-| ISingleSelectDropdown | type |  |
+| ISingleSelectDropdown | type | The props \`kv-single-select-dropdown\` implements: the trigger and list props of \`IMultiSelectDropdown\`, with one \`selectedOption\` in place of \`selectedOptions\`, single select options and no range selection, plus the keyboard navigation options of \`ISelectNavigationConfig\`. The component has no \`hideBadge\` or \`maxSelectable\` prop, which this type inherits, and adds \`showShortcuts\`. |
 | ISingleSelectDropdownEvents | type |  |
 | IStepBar | type | Properties of \`kv-step-bar\`. |
 | IStepBarEvents | type |  |
@@ -1479,8 +1479,8 @@ Read the adjacent package.json for its version and installed declarations for si
 | IModalConfig | type | Properties of \`kv-modal\`. |
 | IModalController | type |  |
 | IModalEvents | type |  |
-| IMultiSelectDropdown | type |  |
-| IMultiSelectDropdownEvents | type |  |
+| IMultiSelectDropdown | type | The props of \`kv-multi-select-dropdown\`: its trigger and dropdown, and the \`kv-select-multi-options\` configuration it passes to its list. The list's \`searchValue\`, \`clearHiddenSelection\` and keyboard navigation options are left out, and \`createOptionState\` is redeclared for the dropdown. \`ISingleSelectDropdown\` builds on it. |
+| IMultiSelectDropdownEvents | type | The events of \`kv-multi-select-dropdown\`: those of \`kv-select-multi-options\` except \`optionSelected\` and \`highlightedOptionChange\`, plus its open state and outside clicks. |
 | IPortal | type |  |
 | IPortalEvents | type |  |
 | IRadio | type | Properties of \`kv-radio\`. |
@@ -1506,8 +1506,8 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectMultiOption | type |  |
 | ISelectMultiOptions | type |  |
 | ISelectMultiOptionsConfig | type | The configuration of \`kv-select-multi-options\`, shared with the dropdowns that render it. |
-| ISelectMultiOptionsEvents | type |  |
-| ISelectNavigationConfig | type |  |
+| ISelectMultiOptionsEvents | type | The events of \`kv-select-multi-options\`, on which the single and multi select dropdowns build their own events. |
+| ISelectNavigationConfig | type | Keyboard navigation options for a select list: the highlighted option, the element whose keys drive the list, and focus on pointer selection. \`kv-select-multi-options\` and \`kv-single-select-dropdown\` take them; \`kv-multi-select-dropdown\` does not. |
 | ISelectOption | type |  |
 | ISelectOptionAction | type |  |
 | ISelectOptionEvents | type |  |
@@ -1516,7 +1516,7 @@ Read the adjacent package.json for its version and installed declarations for si
 | ISelectSingleOption | type |  |
 | ISelectSingleOptions | type |  |
 | ISelectedTabIndicatorConfig | type |  |
-| ISingleSelectDropdown | type |  |
+| ISingleSelectDropdown | type | The props \`kv-single-select-dropdown\` implements: the trigger and list props of \`IMultiSelectDropdown\`, with one \`selectedOption\` in place of \`selectedOptions\`, single select options and no range selection, plus the keyboard navigation options of \`ISelectNavigationConfig\`. The component has no \`hideBadge\` or \`maxSelectable\` prop, which this type inherits, and adds \`showShortcuts\`. |
 | ISingleSelectDropdownEvents | type |  |
 | IStepBar | type | Properties of \`kv-step-bar\`. |
 | IStepBarEvents | type |  |

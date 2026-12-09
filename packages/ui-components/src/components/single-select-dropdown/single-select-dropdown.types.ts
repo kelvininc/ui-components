@@ -11,6 +11,12 @@ export interface ISelectSingleOption
 
 export type ISelectSingleOptions = Record<string, ISelectSingleOption>;
 
+/**
+ * The props `kv-single-select-dropdown` implements: the trigger and list props of `IMultiSelectDropdown`, with one
+ * `selectedOption` in place of `selectedOptions`, single select options and no range selection, plus the keyboard
+ * navigation options of `ISelectNavigationConfig`. The component has no `hideBadge` or `maxSelectable` prop, which
+ * this type inherits, and adds `showShortcuts`.
+ */
 export interface ISingleSelectDropdown extends Omit<IMultiSelectDropdown, 'selectedOptions' | 'options' | 'filteredOptions' | 'rangeSelection'>, ISelectNavigationConfig {
 	/** (optional) The value of the selected option */
 	selectedOption?: string;
