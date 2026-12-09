@@ -192,17 +192,17 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		/** Option keys that slugify to another option's key, among every configured option, so no derived id names two options. */
 		ambiguousTestIdKeys: ReadonlySet<string>;
 	};
-	/** The option value highlighted by keyboard navigation. This is independent of selection. Changes made by the list emit `highlightedOptionChange`. */
+	/** @inheritdoc */
 	@Prop({ mutable: true }) highlightedOption?: string;
-	/** Highlight the first enabled, selectable option when the list opens or its current highlight is no longer in the results. Default `false`. */
+	/** @inheritdoc */
 	@Prop() autoHighlightFirst = false;
-	/** With `shortcuts`, handle plain Escape, ArrowUp, ArrowDown and Enter from this element before its own handlers run, and stop the handled ones from reaching it: the arrows only while the list shows an enabled, selectable option, Enter only while an option is highlighted. Modified keys, IME composition and keys from unrelated elements are left alone. Without a target, shortcuts use the existing document listener. */
+	/** @inheritdoc */
 	@Prop() keyboardTarget?: HTMLElement;
-	/** Prevent pointer selection of an option from moving focus or the text caret. Option actions keep their normal focus behavior. Pair with `autoFocus={false}` on a dropdown. Default `false`. */
+	/** @inheritdoc */
 	@Prop() preserveFocus = false;
 	/** (optional) Test id of the component, set with the `data-test-id` attribute. Internal elements get test ids derived from it; see `TEST_IDS.md`. */
 	@Prop({ attribute: 'data-test-id' }) testId?: string;
-	/** Emitted when navigation or result changes move the highlight, or clear it (`null`). Consumers can use the value to announce the active result while focus stays in an editor. */
+	/** @inheritdoc */
 	@Event() highlightedOptionChange: EventEmitter<string | null>;
 	@State() debouncedSearchValue?: string;
 	@State() isCreating: boolean = false;
