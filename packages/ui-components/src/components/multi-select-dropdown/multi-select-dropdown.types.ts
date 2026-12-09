@@ -5,6 +5,11 @@ import { ICreateOptionState, ISelectMultiOptionsConfig, ISelectMultiOptionsEvent
 import { EComponentSize, ICustomCss } from '../../types';
 import { ComputePositionConfig } from '@floating-ui/dom';
 
+/**
+ * The props of `kv-multi-select-dropdown`: its trigger and dropdown, and the `kv-select-multi-options` configuration
+ * it passes to its list. The list's `searchValue`, `clearHiddenSelection` and keyboard navigation options are left
+ * out, and `createOptionState` is redeclared for the dropdown. `ISingleSelectDropdown` builds on it.
+ */
 export interface IMultiSelectDropdown
 	extends ICustomCss,
 		Omit<ISelectMultiOptionsConfig, 'searchValue' | 'createOptionState' | 'clearHiddenSelection' | keyof ISelectNavigationConfig> {
@@ -71,6 +76,7 @@ export interface IMultiSelectDropdown
 	createOptionState?: ICreateOptionState;
 }
 
+/** The events of `kv-multi-select-dropdown`: those of `kv-select-multi-options` except `optionSelected` and `highlightedOptionChange`, plus its open state and outside clicks. */
 export interface IMultiSelectDropdownEvents extends Omit<ISelectMultiOptionsEvents, 'optionSelected' | 'highlightedOptionChange'> {
 	/** Emitted when the dropdown open state changes */
 	openStateChange: EventEmitter<boolean>;

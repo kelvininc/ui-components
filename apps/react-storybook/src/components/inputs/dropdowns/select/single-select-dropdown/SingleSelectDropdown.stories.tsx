@@ -601,6 +601,11 @@ export const AddOptionColorPicker: StoryObj<AddOptionColorPickerArgs> = {
 	}
 };
 
+/**
+ * A textarea that drives a single select dropdown through `keyboardTarget`: typing filters the options, the dropdown
+ * takes Up, Down, Enter and Escape while focus stays in the textarea, a selection replaces the text with the option's
+ * label, and a live region announces the highlighted option.
+ */
 const ExternalEditorExample = (): React.JSX.Element => {
 	const [editor, setEditor] = useState<HTMLTextAreaElement | null>(null);
 	const [value, setValue] = useState("");
@@ -668,6 +673,7 @@ const ExternalEditorExample = (): React.JSX.Element => {
 	);
 };
 
+/** An editor's suggestion list: a dropdown that opens above a textarea and takes its navigation keys while the textarea keeps focus. */
 export const ExternalEditor: Story = {
 	render: () => <ExternalEditorExample />,
 	parameters: {
