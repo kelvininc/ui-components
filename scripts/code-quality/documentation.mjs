@@ -190,6 +190,16 @@ const requireDocumentation = {
 	}
 };
 
+/**
+ * Tell whether a diagnostic is TSDoc's missing-braces error for the `@inheritDoc` or `@inheritdoc` block tag. TypeScript
+ * reads those two spellings and copies the docs of the interface member a class member implements, which is how
+ * Stencil documents component props. TSDoc only defines the braced inline form, which TypeScript leaves as literal text.
+ */
+const isInheritDocBlockTag = (message) =>
+	message.ruleId === 'tsdoc/syntax' &&
+	message.messageId === 'tsdoc-inline-tag-missing-braces' &&
+	/"@inherit(?:Doc|doc)"/.test(message.message);
+
 /** Include authored JS/TS only; generated sources and dependency/build directories have separate owners. */
 export const isAuthored = (filename) =>
 	/\.(?:[cm]?js|jsx|tsx?)$/.test(filename) &&
@@ -224,7 +234,7 @@ export const checkDocumentation = (filename, text, ranges) => {
 			filename
 		);
 	const isTypeScript = /\.tsx?$/.test(filename);
-	const messages = lint.verify(
+	const reported = lint.verify(
 		text,
 		{
 			parser: 'workspace-typescript',
@@ -272,6 +282,7 @@ export const checkDocumentation = (filename, text, ranges) => {
 		},
 		{ filename: path.join(root, filename), allowInlineConfig: false }
 	);
+	const messages = reported.filter((message) => !isInheritDocBlockTag(message));
 
 	if (!ranges || messages.some((message) => message.fatal)) {
 		return messages;

@@ -3,7 +3,7 @@
   "package": "@kelvininc/react-ui-components",
   "versionSource": "package.json",
   "componentMetadata": "@kelvininc/ui-components/manifest.json",
-  "componentContentHash": "365f75164e2a0f1fa4a4770a322e8cd430fcb51f467609a52da58325e69f97f9",
+  "componentContentHash": "7315b053d0985f28c5d4845bbbd01f966d92a74f640cb9aeac3e5bc10dbfa868",
   "entries": {
     ".": [
       {
@@ -649,12 +649,12 @@
       {
         "name": "IMultiSelectDropdown",
         "kind": "type",
-        "description": ""
+        "description": "The props of `kv-multi-select-dropdown`: its trigger and dropdown, and the `kv-select-multi-options` configuration\nit passes to its list. The list's `searchValue`, `clearHiddenSelection` and keyboard navigation options are left\nout, and `createOptionState` is redeclared for the dropdown. `ISingleSelectDropdown` builds on it."
       },
       {
         "name": "IMultiSelectDropdownEvents",
         "kind": "type",
-        "description": ""
+        "description": "The events of `kv-multi-select-dropdown`: those of `kv-select-multi-options` except `optionSelected` and `highlightedOptionChange`, plus its open state and outside clicks."
       },
       {
         "name": "IPortal",
@@ -784,12 +784,12 @@
       {
         "name": "ISelectMultiOptionsEvents",
         "kind": "type",
-        "description": ""
+        "description": "The events of `kv-select-multi-options`, on which the single and multi select dropdowns build their own events."
       },
       {
         "name": "ISelectNavigationConfig",
         "kind": "type",
-        "description": ""
+        "description": "Keyboard navigation options for a select list: the highlighted option, the element whose keys drive the list, and\nfocus on pointer selection. `kv-select-multi-options` and `kv-single-select-dropdown` take them;\n`kv-multi-select-dropdown` does not."
       },
       {
         "name": "ISelectOption",
@@ -834,7 +834,7 @@
       {
         "name": "ISingleSelectDropdown",
         "kind": "type",
-        "description": ""
+        "description": "The props `kv-single-select-dropdown` implements: the trigger and list props of `IMultiSelectDropdown`, with one\n`selectedOption` in place of `selectedOptions`, single select options and no range selection, plus the keyboard\nnavigation options of `ISelectNavigationConfig`. The component has no `hideBadge` or `maxSelectable` prop, which\nthis type inherits, and adds `showShortcuts`."
       },
       {
         "name": "ISingleSelectDropdownEvents",
@@ -2731,12 +2731,12 @@
       {
         "name": "IMultiSelectDropdown",
         "kind": "type",
-        "description": ""
+        "description": "The props of `kv-multi-select-dropdown`: its trigger and dropdown, and the `kv-select-multi-options` configuration\nit passes to its list. The list's `searchValue`, `clearHiddenSelection` and keyboard navigation options are left\nout, and `createOptionState` is redeclared for the dropdown. `ISingleSelectDropdown` builds on it."
       },
       {
         "name": "IMultiSelectDropdownEvents",
         "kind": "type",
-        "description": ""
+        "description": "The events of `kv-multi-select-dropdown`: those of `kv-select-multi-options` except `optionSelected` and `highlightedOptionChange`, plus its open state and outside clicks."
       },
       {
         "name": "IPortal",
@@ -2866,12 +2866,12 @@
       {
         "name": "ISelectMultiOptionsEvents",
         "kind": "type",
-        "description": ""
+        "description": "The events of `kv-select-multi-options`, on which the single and multi select dropdowns build their own events."
       },
       {
         "name": "ISelectNavigationConfig",
         "kind": "type",
-        "description": ""
+        "description": "Keyboard navigation options for a select list: the highlighted option, the element whose keys drive the list, and\nfocus on pointer selection. `kv-select-multi-options` and `kv-single-select-dropdown` take them;\n`kv-multi-select-dropdown` does not."
       },
       {
         "name": "ISelectOption",
@@ -2916,7 +2916,7 @@
       {
         "name": "ISingleSelectDropdown",
         "kind": "type",
-        "description": ""
+        "description": "The props `kv-single-select-dropdown` implements: the trigger and list props of `IMultiSelectDropdown`, with one\n`selectedOption` in place of `selectedOptions`, single select options and no range selection, plus the keyboard\nnavigation options of `ISelectNavigationConfig`. The component has no `hideBadge` or `maxSelectable` prop, which\nthis type inherits, and adds `showShortcuts`."
       },
       {
         "name": "ISingleSelectDropdownEvents",
@@ -5218,12 +5218,12 @@
       {
         "name": "IMultiSelectDropdown",
         "kind": "type",
-        "description": ""
+        "description": "The props of `kv-multi-select-dropdown`: its trigger and dropdown, and the `kv-select-multi-options` configuration\nit passes to its list. The list's `searchValue`, `clearHiddenSelection` and keyboard navigation options are left\nout, and `createOptionState` is redeclared for the dropdown. `ISingleSelectDropdown` builds on it."
       },
       {
         "name": "IMultiSelectDropdownEvents",
         "kind": "type",
-        "description": ""
+        "description": "The events of `kv-multi-select-dropdown`: those of `kv-select-multi-options` except `optionSelected` and `highlightedOptionChange`, plus its open state and outside clicks."
       },
       {
         "name": "IPortal",
@@ -5353,12 +5353,12 @@
       {
         "name": "ISelectMultiOptionsEvents",
         "kind": "type",
-        "description": ""
+        "description": "The events of `kv-select-multi-options`, on which the single and multi select dropdowns build their own events."
       },
       {
         "name": "ISelectNavigationConfig",
         "kind": "type",
-        "description": ""
+        "description": "Keyboard navigation options for a select list: the highlighted option, the element whose keys drive the list, and\nfocus on pointer selection. `kv-select-multi-options` and `kv-single-select-dropdown` take them;\n`kv-multi-select-dropdown` does not."
       },
       {
         "name": "ISelectOption",
@@ -5403,7 +5403,7 @@
       {
         "name": "ISingleSelectDropdown",
         "kind": "type",
-        "description": ""
+        "description": "The props `kv-single-select-dropdown` implements: the trigger and list props of `IMultiSelectDropdown`, with one\n`selectedOption` in place of `selectedOptions`, single select options and no range selection, plus the keyboard\nnavigation options of `ISelectNavigationConfig`. The component has no `hideBadge` or `maxSelectable` prop, which\nthis type inherits, and adds `showShortcuts`."
       },
       {
         "name": "ISingleSelectDropdownEvents",
@@ -7300,12 +7300,12 @@
       {
         "name": "IMultiSelectDropdown",
         "kind": "type",
-        "description": ""
+        "description": "The props of `kv-multi-select-dropdown`: its trigger and dropdown, and the `kv-select-multi-options` configuration\nit passes to its list. The list's `searchValue`, `clearHiddenSelection` and keyboard navigation options are left\nout, and `createOptionState` is redeclared for the dropdown. `ISingleSelectDropdown` builds on it."
       },
       {
         "name": "IMultiSelectDropdownEvents",
         "kind": "type",
-        "description": ""
+        "description": "The events of `kv-multi-select-dropdown`: those of `kv-select-multi-options` except `optionSelected` and `highlightedOptionChange`, plus its open state and outside clicks."
       },
       {
         "name": "IPortal",
@@ -7435,12 +7435,12 @@
       {
         "name": "ISelectMultiOptionsEvents",
         "kind": "type",
-        "description": ""
+        "description": "The events of `kv-select-multi-options`, on which the single and multi select dropdowns build their own events."
       },
       {
         "name": "ISelectNavigationConfig",
         "kind": "type",
-        "description": ""
+        "description": "Keyboard navigation options for a select list: the highlighted option, the element whose keys drive the list, and\nfocus on pointer selection. `kv-select-multi-options` and `kv-single-select-dropdown` take them;\n`kv-multi-select-dropdown` does not."
       },
       {
         "name": "ISelectOption",
@@ -7485,7 +7485,7 @@
       {
         "name": "ISingleSelectDropdown",
         "kind": "type",
-        "description": ""
+        "description": "The props `kv-single-select-dropdown` implements: the trigger and list props of `IMultiSelectDropdown`, with one\n`selectedOption` in place of `selectedOptions`, single select options and no range selection, plus the keyboard\nnavigation options of `ISelectNavigationConfig`. The component has no `hideBadge` or `maxSelectable` prop, which\nthis type inherits, and adds `showShortcuts`."
       },
       {
         "name": "ISingleSelectDropdownEvents",

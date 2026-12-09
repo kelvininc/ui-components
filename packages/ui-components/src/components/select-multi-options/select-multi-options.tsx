@@ -367,6 +367,10 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		};
 	}
 
+	/**
+	 * Passes a key pressed in `keyboardTarget` to `handleKeyDown` in the capture phase, before the target's own
+	 * handlers run, so a key the list handles is cancelled and stopped there. Without a `keyboardTarget` it does nothing.
+	 */
 	@Listen('keydown', { target: 'document', capture: true })
 	handleTargetKeyDown(event: KeyboardEvent) {
 		if (this.keyboardTarget && event.composedPath().includes(this.keyboardTarget)) {
@@ -374,6 +378,10 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		}
 	}
 
+	/**
+	 * Passes a key pressed anywhere in the document to `handleKeyDown` while there is no `keyboardTarget`. With one,
+	 * only an Escape from inside the list comes through here; the target's keys come through `handleTargetKeyDown`.
+	 */
 	@Listen('keydown', { target: 'document' })
 	handleDocumentKeyDown(event: KeyboardEvent) {
 		if (isNil(this.keyboardTarget) || (event.key === 'Escape' && event.composedPath().includes(this.el))) this.handleKeyDown(event);
@@ -461,6 +469,11 @@ export class KvSelectMultiOptions implements ISelectMultiOptionsConfig, ISelectM
 		this.buildSelectionOptions();
 	}
 
+	/**
+	 * Emits `createFormToggle` when the create form has opened or closed since the last render, then moves a pending
+	 * focus to the create form or to the search field (`keyboardTarget` when set). While the form is closed, it scrolls
+	 * the list to the highlighted option when the highlight, its index or the list element has changed.
+	 */
 	componentDidRender() {
 		// After the render, so that the create form is laid out when it reports being open
 		if (this.emittedCreateFormState !== this.isCreating) {
