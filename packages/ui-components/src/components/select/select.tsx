@@ -1,4 +1,4 @@
-import { Component, Host, h, Prop, Event, EventEmitter, Element, Fragment, Method, State, Listen } from '@stencil/core';
+import { Component, Host, h, Prop, Event, EventEmitter, Element, Fragment, Method, forceUpdate } from '@stencil/core';
 import { isNil, omitBy } from 'lodash-es';
 import { CLEAR_SELECTION_LABEL, SELECT_ALL_LABEL } from './select.config';
 import { ISelect, ISelectEvents } from './select.types';
@@ -90,14 +90,14 @@ export class KvSelect implements ISelect, ISelectEvents {
 		);
 	}
 
-	/** Redraws when what the slots hold changes: the header actions row shows only while its slot holds something */
-	@State() slotRevision = 0;
+	/**
+	 * Redraws when the header actions slot gets or loses content, so the actions row shows only while the slot holds
+	 * something. `slotchange` fires on the slot itself and doesn't leave this shadow root, so the slot listens, not the
+	 * host. A slot that a wrapper forwards into this one passes its own `slotchange` through this slot too.
+	 */
+	private onActionsSlotChange = (): void => forceUpdate(this);
 
-	@Listen('slotchange')
-	onSlotChange() {
-		this.slotRevision++;
-	}
-
+	/** Whether the header actions slot holds content that isn't `hidden`, read again on every render. */
 	private get hasActionsSlot() {
 		return hasSlottedContent(this.el, 'select-header-actions');
 	}
@@ -152,7 +152,7 @@ export class KvSelect implements ISelect, ISelectEvents {
 												{this.hasActionsSlot && <div class="divider" />}
 											</Fragment>
 										)}
-										<slot name="select-header-actions" />
+										<slot name="select-header-actions" onSlotchange={this.onActionsSlotChange} />
 									</div>
 									<slot name="select-header-label" />
 								</div>
@@ -166,6 +166,12 @@ export class KvSelect implements ISelect, ISelectEvents {
 						<slot name="select-footer" />
 					</div>
 				</div>
+				{/* Without the actions row, the slot still takes content added later, hidden until the row is drawn */}
+				{!hasLabels && (
+					<div hidden>
+						<slot name="select-header-actions" onSlotchange={this.onActionsSlotChange} />
+					</div>
+				)}
 			</Host>
 		);
 	}
