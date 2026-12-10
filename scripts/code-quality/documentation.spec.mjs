@@ -51,7 +51,9 @@ test('should accept the @inheritdoc block tag that copies an interface member do
 	const code =
 		'/** A shape. */\nexport interface IProbe {\n\t/** The size. */\n\tsize: number;\n}\n\n/** A probe. */\nexport class Probe implements IProbe {\n\t/** @inheritdoc */\n\tsize = 1;\n}';
 
-	assert.deepEqual(checkDocumentation('src/probe.ts', code), []);
+	for (const tag of ['@inheritdoc', '@inheritDoc']) {
+		assert.deepEqual(checkDocumentation('src/probe.ts', code.replace('@inheritdoc', tag)), []);
+	}
 });
 
 test('should reject an @inheritdoc spelling that TypeScript does not read', () => {
