@@ -1,0 +1,3 @@
+# Check the commit message against commitlint.config.js, the Conventional Commits rules AGENTS.md
+# describes. `git commit --no-verify` skips this hook and pre-commit for one commit.
+pnpm exec commitlint --edit "$1"

@@ -68,7 +68,7 @@ cd apps/react-storybook && pnpm dev             # also: pnpm build
 - **Patches**: `patches/` holds the pnpm patch for `@pxtrn/storybook-addon-docs-stencil@8.0.0`. Don't delete it: install needs it.
 - **Post-install**: React components copy icon assets in a post-install script; Storybook runs it with `CUSTOM_INST=true`.
 - **Versions** are exact between packages (no semver ranges) and use `workspace:*` internally.
-- **Docs lint** checks only changed units. Without `--base` it compares with `HEAD`, so a committed branch passes locally and still fails CI, which runs `pnpm lint:docs --base origin/<base>`. `pnpm install` turns on Husky's hooks in `.husky/`: `pre-commit` runs the `HEAD` check on `git commit`, and `pre-push` runs CI's Lint job (`pnpm lint:docs --base origin/dev`, then `pnpm lint`) on `git push`. On a branch whose pull request targets another base, also run `pnpm lint:docs --base origin/<base>`. `--no-verify` skips a hook once.
+- **Docs lint** checks only changed units. Without `--base` it compares with `HEAD`, so a committed branch passes locally and still fails CI, which runs `pnpm lint:docs --base origin/<base>`. `pnpm install` turns on Husky's hooks in `.husky/`: `pre-commit` runs the `HEAD` check on `git commit`, and `pre-push` runs CI's Lint job (`pnpm lint:docs --base origin/dev`, then `pnpm lint`) on `git push`. On a branch whose pull request targets another base, also run `pnpm lint:docs --base origin/<base>`. `--no-verify` skips the hooks of one commit or push.
 
 ## 🔄 Git Workflow
 
@@ -77,7 +77,7 @@ cd apps/react-storybook && pnpm dev             # also: pnpm build
 
 ### Commit Messages
 
-This project follows the [Conventional Commits](https://conventionalcommits.org/) specification. All commits are validated by commitlint.
+This project follows the [Conventional Commits](https://conventionalcommits.org/) specification. The `commit-msg` hook checks every commit message with commitlint; `git commit --no-verify` skips it, and the pre-commit docs check, for that commit.
 
 **Format**: `<type>(<scope>): <subject>`
 
@@ -100,8 +100,8 @@ This project follows the [Conventional Commits](https://conventionalcommits.org/
 - Omit scope for global changes
 
 **Breaking Changes:**
-- Use `!` after type/scope or add `BREAKING CHANGE:` in commit body
-- Example: `refactor(icon)!: remove legacy icons`
+- Add a `BREAKING CHANGE:` footer. The release (`lerna version --conventional-commits`, Angular preset) bumps the major version only for that footer; it doesn't read `!`.
+- Also put `!` after type/scope, as the history does: `refactor(icon)!: remove legacy icons`
 
 **Optional Elements:**
 - Issue reference: `[KFE-2506]` at the end of subject
