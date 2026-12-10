@@ -34,6 +34,7 @@
 		"test:e2e": "pnpm --filter @kelvininc/ui-components test:e2e"
 	},
 	"devDependencies": {
+		"@commitlint/cli": "^19.8.1",
 		"@commitlint/config-conventional": "^19.5.0",
 		"@types/node": "^24.0.0",
 		"@vitest/browser-playwright": "4.1.10",
