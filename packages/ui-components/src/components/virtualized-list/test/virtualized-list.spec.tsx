@@ -34,6 +34,13 @@ describe('Virtualized List (test ids)', () => {
 		it('should not add any test id', () => {
 			expect(getTestIds(page.root)).toEqual([]);
 		});
+
+		it('should render the rows again when the render callback changes', async () => {
+			page.root.renderItem = (index: number) => <span>{`Row ${index}`}</span>;
+			await page.waitForChanges();
+
+			expect(Array.from(page.root.shadowRoot.querySelectorAll('.item'), item => item.textContent)).toEqual(['Row 0', 'Row 1', 'Row 2']);
+		});
 	});
 
 	describe('when the host has a test id', () => {
@@ -93,6 +100,14 @@ describe('Virtualized List (test ids)', () => {
 			await page.waitForChanges();
 
 			expect(getTestIds(page.root)).toEqual(['list-item-pump', 'list-item-valve']);
+		});
+
+		it('should drop the ids of rows whose key becomes ambiguous when the same number of items arrives with a new render callback', async () => {
+			keys.splice(0, keys.length, 'pump', 'Pump');
+			page.root.renderItem = (index: number) => <span>{keys[index]}</span>;
+			await page.waitForChanges();
+
+			expect(getTestIds(page.root)).toEqual([]);
 		});
 	});
 

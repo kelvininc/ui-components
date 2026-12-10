@@ -56,15 +56,15 @@ export class KvVirtualizedList implements IVirtualizedList {
 		this.totalHeight = this.itemHeight * this.itemCount;
 	}
 
-	@Watch('renderItem')
-	renderItemHandle() {
-		this.updateVisibleElements();
-	}
-
-	/** Marks the rows' test ids stale when the host id, or the keys they derive from, change; `componentWillRender` refreshes them. */
+	/**
+	 * Marks the rows stale when the host id, the item count or an item callback changes; `componentWillRender` refreshes
+	 * their test ids and rebuilds them. A new `renderItem` refreshes the ids too: the consumer can keep `getItemKey` while
+	 * the items it reads change.
+	 */
 	@Watch('testId')
 	@Watch('itemCount')
 	@Watch('getItemKey')
+	@Watch('renderItem')
 	markTestIdsStale() {
 		this.testIdsStale = true;
 	}
@@ -75,12 +75,12 @@ export class KvVirtualizedList implements IVirtualizedList {
 
 	/** The keys more than one item shares, which get no derived id; `undefined` when the host has no test id. */
 	private ambiguousItemKeys?: ReadonlySet<string>;
-	/** Whether the host id, item count or key provider changed since the rows' test ids were last derived. */
+	/** Whether the host id, item count or an item callback changed since the rows were last built. */
 	private testIdsStale = true;
 
 	/**
-	 * Refreshes the ambiguous keys, and the rendered rows' test ids, once per update that changed them. Doing it here
-	 * rather than in the watchers waits for every prop of the same update, such as `itemCount` with a new `getItemKey`.
+	 * Refreshes the ambiguous keys and rebuilds the rendered rows once per update that changed them. Doing it here rather
+	 * than in the watchers waits for every prop of the same update, such as `itemCount` with a new `getItemKey`.
 	 */
 	componentWillRender() {
 		if (!this.testIdsStale) return;
@@ -91,7 +91,7 @@ export class KvVirtualizedList implements IVirtualizedList {
 			? undefined
 			: getAmbiguousTestIdKeys(Array.from({ length: this.itemCount ?? 0 }, (_, index) => this.getItemKey(index)));
 
-		// The rows are first built after load; later ones are rebuilt so their ids follow the change
+		// The rows are first built after load; later ones are rebuilt so their content and ids follow the change
 		if (this.elements !== undefined) {
 			this.updateVisibleElements();
 		}
