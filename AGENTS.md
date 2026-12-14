@@ -61,6 +61,16 @@ cd packages/react-ui-components && pnpm build  # also: pnpm build:watch, pnpm te
 cd apps/react-storybook && pnpm dev             # also: pnpm build
 ```
 
+## Naming conventions
+
+- Use `camelCase` for values and functions, `PascalCase` for types, interfaces and classes (`Asset`, without `I` or `T` prefixes), and `UPPER_SNAKE_CASE` for fixed module constants (`MAX_RETRY_COUNT`).
+- Use domain nouns for values (`asset`, `assets`, `assetsById`, `assetCount`) and verbs for functions (`fetchAssets`). Include units where ambiguous (`timeoutMs`).
+- Name booleans and predicates affirmatively. Use `isActive` for state, `hasErrors` for presence, `canEdit` for capability and `shouldRefetch` for decisions. Avoid double negatives like `!isNotVisible`.
+- Preserve public API names, generated identifiers and framework contracts.
+- In React, use `AssetTable` and `AssetTableProps`, `useAssets` for hooks, `[isOpen, setIsOpen]` for state and `tableRef` for refs. Pair callback props with local handlers (`onAssetSelect={handleAssetSelect}`). Keep familiar props such as `disabled` and `open`.
+- Follow [Stencil component patterns](docs/component-patterns.md) for tags and bindings (`kv-badge`, `KvBadge`). Run `pnpm exec eslint src --ext .ts,.tsx` from `packages/ui-components` to see warnings.
+- ESLint warns on identifier casing and interface prefixes. Review boolean meaning, units, collection names and constant scope manually.
+
 ## ⚠️ Rules and gotchas
 
 - **Styling** uses design tokens, preferring component semantic tokens, then semantic tokens, then core primitives. The legacy `kv-color()`, `@include kv-font-*` and `$spacing-*` helpers still compile but are being phased out. Follow the `design-tokens` skill.

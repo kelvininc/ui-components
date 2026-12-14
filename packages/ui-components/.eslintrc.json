@@ -3,9 +3,18 @@
 		"project": "./tsconfig.json"
 	},
 	"env": { "jest": true },
-	"plugins": ["jest", "prettier"],
+	"plugins": ["@typescript-eslint", "jest", "prettier"],
 	"extends": ["plugin:@stencil-community/recommended", "plugin:jest/recommended", "plugin:prettier/recommended"],
 	"rules": {
+		"@typescript-eslint/naming-convention": [
+			"warn",
+			{ "selector": "typeLike", "format": ["PascalCase"] },
+			{ "selector": "interface", "format": ["PascalCase"], "custom": { "regex": "^I[A-Z]", "match": false } },
+			{ "selector": "variable", "modifiers": ["destructured"], "format": null },
+			{ "selector": "variable", "format": ["camelCase", "UPPER_CASE", "PascalCase"] },
+			{ "selector": "function", "format": ["camelCase", "PascalCase"] },
+			{ "selector": "parameter", "format": ["camelCase"], "leadingUnderscore": "allow" }
+		],
 		"@stencil-community/required-prefix": ["error", ["kv-"]],
 		"jest/no-focused-tests": "error",
 		"jest/no-test-prefixes": "off",
