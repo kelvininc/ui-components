@@ -92,7 +92,7 @@ describe.each(ADDITIONAL_NAME_SHAPES)('additional property headings: $name', row
 });
 
 describe.each([StyleMode.Light, StyleMode.Night])('section typography in %s', theme => {
-	it('uses Kelvin heading tokens and a 20px field gap', async () => {
+	it('should prefer Proxima Nova with Inter as fallback and keep the field gap when rendering a section', async () => {
 		setThemeMode(theme);
 		try {
 			const screen = await render(<KvSchemaForm schema={SECTION_HEADING_SHAPES[0].schema} />);
@@ -101,7 +101,7 @@ describe.each([StyleMode.Light, StyleMode.Night])('section typography in %s', th
 			expect(faces.length).toBeGreaterThan(0);
 			const heading = screen.getByRole('heading', { name: 'Connection' }).element();
 			const style = getComputedStyle(heading);
-			expect(style.fontFamily).toBe('Inter');
+			expect(style.fontFamily).toBe('"Proxima Nova", Inter, sans-serif');
 			expect([style.fontSize, style.fontWeight, style.lineHeight, style.letterSpacing, style.textTransform]).toEqual(['14px', '700', '20px', '1.5px', 'uppercase']);
 			expect(getComputedStyle(screen.container.querySelector('[data-schema-form-object]')!).rowGap).toBe('20px');
 		} finally {

@@ -4,9 +4,8 @@ import { ISelectedTabIndicatorConfig, ITabNavigationItem } from './tab-navigatio
 /**
  * Measures the left offset and width of each primary tab, for the selected-tab indicator.
  *
- * Inter is split into Unicode-range subsets, and `document.fonts.load` only loads the subsets
- * its text uses. Loading with the labels and badges makes the canvas measure them in Inter, not
- * in a fallback font. The leading space keeps the Latin subset loading when there is no text.
+ * The label and badge text determines which Unicode subsets of Inter to load for fallback.
+ * The leading space requests the Latin subset even when there is no text.
  * @param tabs - The tabs, in display order.
  * @returns The indicator's left offset and width for each tab key, in pixels.
  * @example
@@ -16,8 +15,16 @@ import { ISelectedTabIndicatorConfig, ITabNavigationItem } from './tab-navigatio
  * ```
  */
 export const calculatePrimaryTabWidths = async (tabs: ITabNavigationItem[]) => {
-	await document.fonts.load(TEXT_FONT_DESCRIPTION, ` ${tabs.map(({ label }) => label).join('')}`);
-	await document.fonts.load(BADGE_FONT_DESCRIPTION, ` ${tabs.map(({ badge }) => badge ?? '').join('')}`);
+	try {
+		await Promise.all([
+			document.fonts.load(TEXT_FONT_DESCRIPTION, ` ${tabs.map(({ label }) => label).join('')}`),
+			document.fonts.load(BADGE_FONT_DESCRIPTION, ` ${tabs.map(({ badge }) => badge ?? '').join('')}`)
+		]);
+	} catch (error) {
+		// A failed face can reject load() while the fallback is still downloading.
+		console.warn('Could not load a tab font. Measuring with the available fonts.', error);
+		await document.fonts.ready;
+	}
 
 	const textMeasuringCanvas = document.createElement('canvas');
 	const textCtx = textMeasuringCanvas.getContext('2d');

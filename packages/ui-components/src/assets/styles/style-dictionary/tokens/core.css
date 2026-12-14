@@ -61,6 +61,8 @@
   --color-yellow-500: #f7a900;
   --color-yellow-600: #e09a00;
   --font-family-inter: Inter;
+  --font-family-primary: Proxima Nova, Inter, sans-serif;
+  --font-family-proxima-nova: Proxima Nova;
   --font-weight-bold: 700;
   --font-weight-light: 300;
   --font-weight-regular: 400;

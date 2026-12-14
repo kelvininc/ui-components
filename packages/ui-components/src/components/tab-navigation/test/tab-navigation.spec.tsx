@@ -8,12 +8,14 @@ import { ETabItemType } from '../../tab-item/tab-item.types';
 import { ITabNavigationItem } from '../tab-navigation.types';
 import { getTestIds, queryTestId } from '../../../utils/testing/test-ids';
 import { BADGE_FONT_DESCRIPTION, TEXT_FONT_DESCRIPTION } from '../tab-navigation.config';
+import { calculatePrimaryTabWidths } from '../tab-navigation.utils';
 
 describe('Tab Navigation (unit tests)', () => {
 	let page: SpecPage;
 	let component: KvTabNavigation;
 
 	const tabsMock = cloneDeep(TAB_ITEMS);
+	const fonts = { load: jest.fn().mockResolvedValue([]), ready: Promise.resolve() };
 	const mockIntersectionObserver = jest.fn(() => ({
 		observe: () => null,
 		disconnect: () => null
@@ -21,11 +23,7 @@ describe('Tab Navigation (unit tests)', () => {
 
 	beforeAll(() => {
 		Object.defineProperty(global, 'IntersectionObserver', { value: mockIntersectionObserver });
-		Object.defineProperty(document, 'fonts', {
-			value: {
-				load: jest.fn().mockResolvedValue([])
-			}
-		});
+		Object.defineProperty(document, 'fonts', { value: fonts });
 	});
 
 	describe('when rendering with required props', () => {
@@ -74,7 +72,7 @@ describe('Tab Navigation (unit tests)', () => {
 		];
 
 		beforeEach(async () => {
-			(document.fonts.load as jest.Mock).mockClear();
+			fonts.load.mockClear();
 			page = await newSpecPage({
 				components: [KvTabNavigation],
 				template: () => <kv-tab-navigation selectedTabKey="settings" tabs={tabs}></kv-tab-navigation>
@@ -87,6 +85,30 @@ describe('Tab Navigation (unit tests)', () => {
 			expect(document.fonts.load).toHaveBeenCalledWith(TEXT_FONT_DESCRIPTION, expect.stringContaining('Data'));
 			expect(document.fonts.load).toHaveBeenCalledWith(BADGE_FONT_DESCRIPTION, expect.stringContaining('Ω 3'));
 		});
+	});
+
+	it('should wait for the fallback before measuring tabs when the primary font fails to load', async () => {
+		const failure = new Error('Proxima Nova unavailable');
+		fonts.load.mockRejectedValueOnce(failure);
+		let finishLoading: () => void;
+		fonts.ready = new Promise<void>(resolve => {
+			finishLoading = resolve;
+		});
+		const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+		const createElement = jest.spyOn(document, 'createElement');
+		try {
+			const measurement = calculatePrimaryTabWidths([{ tabKey: 'settings', label: 'Settings', badge: '3' }]);
+			await new Promise(resolve => setImmediate(resolve));
+			expect(warn).toHaveBeenCalledWith(expect.any(String), failure);
+			expect(createElement).not.toHaveBeenCalledWith('canvas');
+
+			finishLoading();
+			await measurement;
+			expect(createElement).toHaveBeenCalledWith('canvas');
+		} finally {
+			createElement.mockRestore();
+			warn.mockRestore();
+		}
 	});
 
 	describe('when rendering with required props and notifications', () => {
