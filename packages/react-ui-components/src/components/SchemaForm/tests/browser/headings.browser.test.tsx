@@ -1,4 +1,4 @@
-import { setThemeMode, StyleMode } from '@kelvininc/ui-components';
+import { CHART_FONT_FAMILY, setThemeMode, StyleMode } from '@kelvininc/ui-components';
 import React from 'react';
 import { describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-react';
@@ -101,7 +101,7 @@ describe.each([StyleMode.Light, StyleMode.Night])('section typography in %s', th
 			expect(faces.length).toBeGreaterThan(0);
 			const heading = screen.getByRole('heading', { name: 'Connection' }).element();
 			const style = getComputedStyle(heading);
-			expect(style.fontFamily).toBe('"Proxima Nova", Inter, sans-serif');
+			expect(style.fontFamily).toBe(CHART_FONT_FAMILY);
 			expect([style.fontSize, style.fontWeight, style.lineHeight, style.letterSpacing, style.textTransform]).toEqual(['14px', '700', '20px', '1.5px', 'uppercase']);
 			expect(getComputedStyle(screen.container.querySelector('[data-schema-form-object]')!).rowGap).toBe('20px');
 		} finally {

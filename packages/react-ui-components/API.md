@@ -7,6 +7,7 @@ Read the adjacent package.json for its version and installed declarations for si
 
 | Export | Kind | Description |
 | --- | --- | --- |
+| CHART_FONT_FAMILY | value | Matches the primary font token for charts and canvas measurements that need a literal font stack. |
 | COPY_TOOLTIP | type |  |
 | CUSTOM_TIME_RANGE_KEY | type | Custom interval key for time range picker. |
 | CodeDiffEditorOptions | type |  |
@@ -428,6 +429,7 @@ Read the adjacent package.json for its version and installed declarations for si
 
 | Export | Kind | Description |
 | --- | --- | --- |
+| CHART_FONT_FAMILY | value | Matches the primary font token for charts and canvas measurements that need a literal font stack. |
 | COPY_TOOLTIP | type |  |
 | CUSTOM_TIME_RANGE_KEY | type | Custom interval key for time range picker. |
 | CodeDiffEditorOptions | type |  |
@@ -930,6 +932,7 @@ Read the adjacent package.json for its version and installed declarations for si
 
 | Export | Kind | Description |
 | --- | --- | --- |
+| CHART_FONT_FAMILY | value | Matches the primary font token for charts and canvas measurements that need a literal font stack. |
 | COPY_TOOLTIP | type |  |
 | CUSTOM_TIME_RANGE_KEY | type | Custom interval key for time range picker. |
 | CodeDiffEditorOptions | type |  |
@@ -1351,6 +1354,7 @@ Read the adjacent package.json for its version and installed declarations for si
 
 | Export | Kind | Description |
 | --- | --- | --- |
+| CHART_FONT_FAMILY | value | Matches the primary font token for charts and canvas measurements that need a literal font stack. |
 | COPY_TOOLTIP | type |  |
 | CUSTOM_TIME_RANGE_KEY | type | Custom interval key for time range picker. |
 | CodeDiffEditorOptions | type |  |

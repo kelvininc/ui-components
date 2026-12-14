@@ -7,6 +7,11 @@
   "entries": {
     ".": [
       {
+        "name": "CHART_FONT_FAMILY",
+        "kind": "value",
+        "description": "Matches the primary font token for charts and canvas measurements that need a literal font stack."
+      },
+      {
         "name": "COPY_TOOLTIP",
         "kind": "type",
         "description": ""
@@ -2088,6 +2093,11 @@
       }
     ],
     "./client": [
+      {
+        "name": "CHART_FONT_FAMILY",
+        "kind": "value",
+        "description": "Matches the primary font token for charts and canvas measurements that need a literal font stack."
+      },
       {
         "name": "COPY_TOOLTIP",
         "kind": "type",
@@ -4576,6 +4586,11 @@
     ],
     "./server": [
       {
+        "name": "CHART_FONT_FAMILY",
+        "kind": "value",
+        "description": "Matches the primary font token for charts and canvas measurements that need a literal font stack."
+      },
+      {
         "name": "COPY_TOOLTIP",
         "kind": "type",
         "description": ""
@@ -6657,6 +6672,11 @@
       }
     ],
     "./shared": [
+      {
+        "name": "CHART_FONT_FAMILY",
+        "kind": "value",
+        "description": "Matches the primary font token for charts and canvas measurements that need a literal font stack."
+      },
       {
         "name": "COPY_TOOLTIP",
         "kind": "type",

@@ -69,7 +69,9 @@ Import both font stylesheets at the top of your global stylesheet. Webpack can d
 @import '@kelvininc/react-ui-components/assets/fonts/font-inter.css';
 ```
 
-Proxima Nova loads from Adobe Fonts. If it is unavailable, the browser uses the bundled Inter files. For app styles and charts that set their own font, use `'Proxima Nova', Inter, sans-serif`.
+Proxima Nova loads from Adobe Fonts. If it is unavailable, the browser uses the bundled Inter files.
+
+For charts and canvas measurements in TypeScript, import `CHART_FONT_FAMILY` from `@kelvininc/react-ui-components`. In CSS, use `font-family: var(--font-family-primary)` with Kelvin's design tokens loaded.
 
 Now you are ready to use all available _Kelvin UI Components_. For example:
 

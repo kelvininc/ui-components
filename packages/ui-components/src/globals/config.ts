@@ -6,6 +6,9 @@ export const DEFAULT_CONFIG: UIComponentsConfig = {
 	symbolsFileName: 'svg-symbols.svg'
 };
 
+/** Matches the primary font token for charts and canvas measurements that need a literal font stack. */
+export const CHART_FONT_FAMILY = '"Proxima Nova", Inter, sans-serif';
+
 export const DEFAULT_PORTAL_Z_INDEX = 9005;
 export const DEFAULT_DROPDOWN_Z_INDEX = DEFAULT_PORTAL_Z_INDEX - 1;
 // Toggle tip over Dropdown
