@@ -3,6 +3,10 @@
 <!-- Auto Generated Below -->
 
 
+## Overview
+
+Moves slotted content to the document body and positions it relative to its reference element.
+
 ## Properties
 
 | Property     | Attribute     | Description                                                                                | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Default               |
