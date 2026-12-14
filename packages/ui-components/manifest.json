@@ -10854,7 +10854,7 @@
     },
     "kv-portal": {
       "source": "src/components/portal/portal.tsx",
-      "description": "",
+      "description": "Moves slotted content to the document body and positions it relative to its reference element.",
       "encapsulation": "shadow",
       "props": [
         {
@@ -25442,5 +25442,5 @@
       "parts": []
     }
   },
-  "contentHash": "7315b053d0985f28c5d4845bbbd01f966d92a74f640cb9aeac3e5bc10dbfa868"
+  "contentHash": "8beed8d8d2ea16e5d6b57f2415073bdb3b33e73562104975342c9e8d5c1010b0"
 }

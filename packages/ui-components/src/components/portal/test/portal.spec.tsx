@@ -58,6 +58,24 @@ describe('Portal (unit tests)', () => {
 		});
 	});
 
+	it('should stay behind the trigger when waiting for the opening delay', async () => {
+		page = await newSpecPage({ components: [KvPortal], html: '<kv-portal show delay="1000"></kv-portal>' });
+
+		expect(getPortalElement(page).style.zIndex).toBe(`${PORTAL_Z_INDEX.hidden}`);
+	});
+
+	it('should stay closed when the reference changes and the portal closes during the delay', async () => {
+		page = await newSpecPage({ components: [KvPortal], html: '<kv-portal delay="10"></kv-portal>' });
+		const portal = page.root as HTMLKvPortalElement;
+		portal.reference = page.doc.createElement('button');
+		portal.show = true;
+		portal.reference = page.doc.createElement('button');
+		portal.show = false;
+		await new Promise(resolve => window.setTimeout(resolve, portal.delay));
+
+		expect(getPortalElement(page).style.zIndex).toBe(`${PORTAL_Z_INDEX.hidden}`);
+	});
+
 	describe('when closed', () => {
 		beforeEach(async () => {
 			await openPortal(undefined);

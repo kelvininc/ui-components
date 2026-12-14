@@ -5,6 +5,7 @@ import { isNil } from 'lodash-es';
 import { DEFAULT_OFFSET, DEFAULT_SHIFT_CONFIG, getArrowElementPositionConfig, OFFSET_WITH_ARROW, PORTAL_Z_INDEX } from './portal.config';
 import { mergeComputePositionConfigs } from '../../utils/floating-ui.helper';
 
+/** Moves slotted content to the document body and positions it relative to its reference element. */
 @Component({
 	tag: 'kv-portal',
 	styleUrl: 'portal.scss',
@@ -167,18 +168,25 @@ export class KvPortal implements IPortal, IPortalEvents {
 		}
 	}
 
+	/** Keeps the unpositioned portal behind its trigger during the delay so it cannot interrupt hover. */
 	private showPortalContent() {
 		if (!this.portal) return;
 
-		this.portal.style.zIndex = `${this.getZIndex()}`;
-		if (this.delay) {
-			this.timeoutId = window.setTimeout(() => {
-				this.visible = true;
-				this.calculatePosition();
-			}, this.delay);
-		} else {
+		// A new reference can request another opening before the first delay expires.
+		window.clearTimeout(this.timeoutId);
+
+		/** Raises and positions the portal when its content becomes visible. */
+		const reveal = () => {
+			this.timeoutId = undefined;
+			this.portal.style.zIndex = `${this.getZIndex()}`;
 			this.visible = true;
 			this.calculatePosition();
+		};
+
+		if (this.delay) {
+			this.timeoutId = window.setTimeout(reveal, this.delay);
+		} else {
+			reveal();
 		}
 	}
 
