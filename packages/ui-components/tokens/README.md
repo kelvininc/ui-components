@@ -104,21 +104,21 @@ Specific tokens for UI components (buttons, inputs, cards, etc.).
 
 ### 4. Style Mixins (SCSS)
 
-Figma styles exported as SCSS mixins for easy reuse.
+The text styles in `styles/text.json` use `{font.family.primary}`. Keep this reference when updating Figma text styles. The temporary stack lives in `core/primary-font.json` so a Figma variable sync preserves it. CSS consumers can use `var(--font-family-primary)`.
 
 **Typography Mixins:**
 ```scss
 @mixin heading-xxl-semibold {
-  font-family: Inter;
-  font-weight: Semibold;
+  font-family: Proxima Nova, Inter, sans-serif;
+  font-weight: 600;
   font-size: 32px;
   line-height: 40px;
   letter-spacing: 0px;
 }
 
 @mixin body-m-regular {
-  font-family: Inter;
-  font-weight: Regular;
+  font-family: Proxima Nova, Inter, sans-serif;
+  font-weight: 400;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: 0px;

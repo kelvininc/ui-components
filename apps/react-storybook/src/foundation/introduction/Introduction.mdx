@@ -62,13 +62,14 @@ pnpm install @kelvininc/react-ui-components --save
 
 ### Getting Started
 
-Import the font stylesheet at the top of your global stylesheet. A JavaScript import of it can be dropped by webpack, because the package is marked as free of side effects.
+Import both font stylesheets at the top of your global stylesheet. Webpack can drop JavaScript imports of these files because the package declares no side effects.
 
 ```css
+@import '@kelvininc/react-ui-components/assets/fonts/font-proxima-nova.css';
 @import '@kelvininc/react-ui-components/assets/fonts/font-inter.css';
 ```
 
-Moving from Proxima Nova: import `font-inter.css` in place of `font-proxima-nova.css`, and change every place your app names Proxima Nova itself, such as its own `font-family` rules or a chart library's `fontFamily` option, to Inter. Text that still asks for Proxima Nova finds no font and falls back to another one.
+Proxima Nova loads from Adobe Fonts. If it is unavailable, the browser uses the bundled Inter files. For app styles and charts that set their own font, use `'Proxima Nova', Inter, sans-serif`.
 
 Now you are ready to use all available _Kelvin UI Components_. For example:
 

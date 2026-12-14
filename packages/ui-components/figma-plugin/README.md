@@ -51,7 +51,9 @@ Plugin to export Figma variables and styles to DTCG (Design Tokens Community Gro
    - `tokens/components/` - component tokens
    - `tokens/styles/` - Figma styles (paint.json, text.json, effect.json)
 
-8. Run `pnpm tokens:build` to generate the CSS
+8. While Proxima Nova is the primary font, replace `{font.family.inter}` or literal `Inter` in the exported `tokens/styles/text.json` font families with `{font.family.primary}`. Keep `tokens/core/primary-font.json` and the Inter primitive for fallback.
+
+9. Run `pnpm tokens:build` and check that the typography mixins use `Proxima Nova, Inter, sans-serif`.
 
 ## Output Format
 

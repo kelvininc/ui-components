@@ -1,0 +1,14 @@
+{
+  "font": {
+    "family": {
+      "primary": {
+        "value": "{font.family.proxima-nova}, {font.family.inter}, sans-serif",
+        "type": "string"
+      },
+      "proxima-nova": {
+        "value": "Proxima Nova",
+        "type": "string"
+      }
+    }
+  }
+}
