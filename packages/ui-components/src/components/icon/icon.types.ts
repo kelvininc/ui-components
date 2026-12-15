@@ -98,6 +98,8 @@ export enum EIconName {
 	Flowchart = 'kv-flowchart',
 	/** A forklift truck. Material Symbols filled, drawn on a 24 px grid. */
 	Forklift = 'kv-forklift',
+	/** A clockwise arrow around the number 30, for skipping forward 30 seconds. Material Symbols filled, drawn on a 24 px grid. */
+	Forward30 = 'kv-forward-30',
 	Fullscreen = 'kv-fullscreen',
 	/** A gas meter with a drop on its face. Material Symbols filled, drawn on a 24 px grid. */
 	GasMeter = 'kv-gas-meter',
@@ -160,6 +162,8 @@ export enum EIconName {
 	PipeWrench = 'kv-pipe-wrench',
 	Plan = 'kv-plan',
 	Play = 'kv-play',
+	/** A play triangle cut out of a solid circle. Material Symbols filled, drawn on a 24 px grid. */
+	PlayCircle = 'kv-play-circle',
 	/** A power plug. Material Symbols filled, drawn on a 24 px grid. */
 	Plug = 'kv-plug',
 	/** The `ProcessManagement` flowchart without its gear, for a process. Drawn on a 24 px grid. */
@@ -176,6 +180,8 @@ export enum EIconName {
 	/** Two branches with arrows, for rebasing. Drawn on a 20 px grid at nearly full height. */
 	Rebase = 'kv-rebase',
 	Refresh = 'kv-refresh',
+	/** A counterclockwise arrow around the number 30, for skipping back 30 seconds. Material Symbols filled, drawn on a 24 px grid. */
+	Replay30 = 'kv-replay-30',
 	Reply = 'kv-reply',
 	Reset = 'kv-reset',
 	ResetZoom = 'kv-reset-zoom',
@@ -211,6 +217,8 @@ export enum EIconName {
 	Star = 'kv-star',
 	Status = 'kv-status',
 	StatusMixed = 'kv-status-mixed',
+	/** A stop square cut out of a solid circle. Material Symbols filled, drawn on a 24 px grid. */
+	StopCircle = 'kv-stop-circle',
 	Success = 'kv-success',
 	SuccessStar = 'kv-success-star',
 	SupervisedUser = 'kv-supervised-user',
