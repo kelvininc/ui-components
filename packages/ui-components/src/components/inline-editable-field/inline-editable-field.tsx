@@ -4,6 +4,7 @@ import { EActionButtonType } from '../action-button/action-button.types';
 import { EIconName } from '../icon/icon.types';
 import { DEFAULT_MAX_LENGTH, DELAYED_BLUR_MS } from './inline-editable-field.config';
 import { TEST_ID_ATTRIBUTE, buildTestId, getTestIdAttributes } from '../../utils/test-id.helper';
+import { isImeComposition } from '../../utils/keyboard-event.helper';
 
 /** Makes its single slotted element editable in place, with discard and save actions shown while editing. */
 @Component({
@@ -82,7 +83,7 @@ export class KvInlineEditableField {
 
 	@Listen('keydown', { target: 'document' })
 	handleKeyDown(event: KeyboardEvent) {
-		if (!this.isEditing || this.disabled || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+		if (!this.isEditing || this.disabled || event.defaultPrevented || isImeComposition(event) || event.altKey || event.ctrlKey || event.metaKey) return;
 
 		switch (event.key) {
 			case 'Escape':

@@ -72,6 +72,60 @@ describe('KvInlineEditableField (unit tests)', () => {
 
 			expect(save).not.toHaveBeenCalled();
 		});
+
+		describe('on a plain Enter', () => {
+			/** The slotted element being edited. */
+			const getSlot = () => page.root.querySelector('.inline-editable-field-slot') as HTMLElement;
+
+			/** Types `text` into the field, presses Enter and returns the values it emitted. */
+			const typeAndPressEnter = (text: string, init: KeyboardEventInit = {}) => {
+				const edited = jest.spyOn(component.contentEdited, 'emit');
+				getSlot().innerText = text;
+				component.handleKeyDown(new KeyboardEvent('keydown', { key: 'Enter', cancelable: true, ...init }));
+				return edited.mock.calls.map(([value]) => value);
+			};
+
+			it('should save a changed value', () => {
+				expect(typeAndPressEnter('Connected')).toEqual(['Connected']);
+			});
+
+			it('should save from the numeric keypad', () => {
+				expect(typeAndPressEnter('Connected', { code: 'NumpadEnter' })).toEqual(['Connected']);
+			});
+
+			it('should save a value at the maximum length', () => {
+				page.root.maxLength = 9;
+				expect(typeAndPressEnter('Connected')).toEqual(['Connected']);
+			});
+
+			it('should save on the Enter after a composition ended', () => {
+				expect(typeAndPressEnter('接続', { isComposing: false, keyCode: 13 })).toEqual(['接続']);
+			});
+
+			it.each([
+				['an unchanged value', 'Connection'],
+				['an emptied value', '']
+			])('should leave editing without saving %s', (_, text) => {
+				const blur = jest.spyOn(getSlot(), 'blur');
+
+				expect(typeAndPressEnter(text)).toEqual([]);
+				expect(blur).toHaveBeenCalled();
+			});
+		});
+
+		it.each([{ isComposing: true }, { keyCode: 229 }])('should leave an Enter confirming an IME composition (%p) to it', init => {
+			const save = jest.spyOn(component as unknown as { saveChanges: () => void }, 'saveChanges');
+			component.handleKeyDown(new KeyboardEvent('keydown', { key: 'Enter', ...init }));
+
+			expect(save).not.toHaveBeenCalled();
+		});
+
+		it.each([{ isComposing: true }, { keyCode: 229 }])('should leave an Escape cancelling an IME composition (%p) to it', init => {
+			const blur = jest.spyOn(page.root.querySelector('.inline-editable-field-slot') as HTMLElement, 'blur');
+			component.handleKeyDown(new KeyboardEvent('keydown', { key: 'Escape', ...init }));
+
+			expect(blur).not.toHaveBeenCalled();
+		});
 	});
 });
 
